@@ -1,132 +1,322 @@
-import { useState } from 'react'
-import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { useState, useEffect, useMemo } from 'react'
+import { ChevronRightIcon } from '@heroicons/react/24/outline'
+
+// Configuration constants
+const CAROUSEL_CONFIG = {
+  AUTO_ROTATE_INTERVAL: 7000, // 7 seconds
+  TRANSITION_DURATION: 1000   // 1 second fade
+} as const
+
+// CDN base URL
+const CDN_BASE_URL = 'https://play-mafia.sfo3.cdn.digitaloceanspaces.com/carousel' as const
+
+// Button gradient color mappings
+const BUTTON_GRADIENTS = {
+  red: 'bg-gradient-to-r from-red-600 hover:from-red-700 to-red-700 hover:to-red-800',
+  orange: 'bg-gradient-to-r from-orange-600 hover:from-orange-700 to-yellow-600 hover:to-yellow-700',
+  blue: 'bg-gradient-to-r from-blue-600 hover:from-blue-700 to-blue-700 hover:to-blue-800',
+  green: 'bg-gradient-to-r from-green-600 hover:from-green-700 to-green-700 hover:to-green-800',
+  purple: 'bg-gradient-to-r from-purple-600 hover:from-purple-700 to-purple-700 hover:to-purple-800',
+  gray: 'bg-gradient-to-r from-gray-600 hover:from-gray-700 to-gray-700 hover:to-gray-800'
+} as const
+
+// Carousel slides data
+const SLIDES_DATA = [
+  {
+    id: 1,
+    title: "Become the master of smuggling",
+    subtitle: "Dominate the smuggling routes. Make trade deals across continents & withdraw your profits!",
+    buttonText: "Trade & Earn now!",
+    buttonColor: "red" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/narc.png`
+  },
+  {
+    id: 2,
+    title: "Become a casino owner",
+    subtitle: "Own Roulettes, Slotmachines or Jackpot wheels. Grow into a Casino mogul and take home all the profits",
+    buttonText: "Spin the wheel!",
+    buttonColor: "orange" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/roulette.jpg`
+  },
+  {
+    id: 3,
+    title: "Join a crime family & control the underworld",
+    subtitle: "Find a family that wants to protect you. What can you bring to the table? Why should they make you a made man!",
+    buttonText: "Find your family",
+    buttonColor: "blue" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/family.jpg`
+  },
+  {
+    id: 4,
+    title: "Travel the world, Where will you reign?",
+    subtitle: "More than 11 destinations across 3 continents! Take your part of the metaverse",
+    buttonText: "Travel the metaverse",
+    buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/travel1.jpg`
+  },
+  {
+    id: 5,
+    title: "Travel across 3 continents",
+    subtitle: "More than 11 destinations across 3 continents! Take your part of the metaverse",
+    buttonText: "Explore now!",
+    buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/travel2.jpg`
+  },
+  {
+    id: 6,
+    title: "Settle in & Build your Metaverse empire",
+    subtitle: "Develop your buildings and businesses to become a powerhouse in the underworld",
+    buttonText: "Build now!",
+    buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/house.png`
+  },
+  {
+    id: 7,
+    title: "Keep your friends close & your enemies closer",
+    subtitle: "Make sure to have a family to protect you, otherwise you might be inviting to the next funeral",
+    buttonText: "Find your home",
+    buttonColor: "purple" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/funeral.png`
+  },
+  {
+    id: 8,
+    title: "Plan, execute & Kill - Strategy is everything",
+    subtitle: "Move through the game with caution. You might make enemies at every turn. Be ruthless, be a mobster!",
+    buttonText: "Start killing now!",
+    buttonColor: "red" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/planning.jpg`
+  },
+  {
+    id: 9,
+    title: "Weekly payouts to top ranked players",
+    subtitle: "Only the top ranked players receives a weekly payout from the vault! Don't miss out",
+    buttonText: "$X in the vaults",
+    buttonColor: "blue" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/vault.jpg`
+  },
+  {
+    id: 10,
+    title: "Rob other players & Withdraw crypto",
+    subtitle: "Rob the protocol or rob other players. If you are successful you can run away with your rewards!",
+    buttonText: "Take your chance!",
+    buttonColor: "red" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/rob.jpg`
+  },
+  {
+    id: 11,
+    title: "Watch out! or you will end up in jail",
+    subtitle: "Watch out, the police might catch you, and you will end up serving your time in jail",
+    buttonText: "Avoid getting caught!",
+    buttonColor: "red" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/jail.png`
+  },
+  {
+    id: 12,
+    title: "Team up with your friends. Win together!",
+    subtitle: "Having friends is important. Don't wander into the world of mobsters alone!",
+    buttonText: "Team up now!",
+    buttonColor: "gray" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/friends.jpg`
+  },
+  {
+    id: 13,
+    title: "Take your enemies assets! Cash out in crypto",
+    subtitle: "Steal your enemies assets and run away with all the money! Real mobsters don't get caught",
+    buttonText: "Become a mobster!",
+    buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/steal.jpg`
+  },
+  {
+    id: 14,
+    title: "Start your journey! A family awaits you.",
+    subtitle: "Go on journey of a lifetime. Meet new friends, raid your enemies together and build your reputation!",
+    buttonText: "Get started now!",
+    buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/journey.png`
+  },
+  {
+    id: 15,
+    title: "Join 5,000+ players - Daily missions to complete",
+    subtitle: "Everyone has a humble beginning. Build your way up and claim what is yours!",
+    buttonText: "Start earning now!",
+    buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/beginning.jpg`
+  },
+  {
+    id: 16,
+    title: "Build up your arsenal - Guns, armor and transport!",
+    subtitle: "Having weapons, armor and transports can make the difference going into a battle! Start equipping now!",
+    buttonText: "Setup your equipment",
+    buttonColor: "orange" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/arsenal.jpg`
+  },
+  {
+    id: 17,
+    title: "$500,000+ in the vault - Earn your part!",
+    subtitle: "Being a successful mobster comes with money & glory",
+    buttonText: "Earn now!",
+    buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/vault2.jpg`
+  },
+  {
+    id: 18,
+    title: "Protect your family, at all cost!",
+    subtitle: "Your family is the most valuable. Fight alongside your fellow mobsters and protect what is yours!",
+    buttonText: "Start your journey",
+    buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/fire.png`
+  },
+  {
+    id: 19,
+    title: "Make partnerships & strike new deals!",
+    subtitle: "Communication is key! Make deals, partnerships and more to sustain your dominant position",
+    buttonText: "Become a mobster",
+    buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
+    image: `${CDN_BASE_URL}/deals.jpg`
+  }
+] as const
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [currentSlide, setCurrentSlide] = useState(0)
 
-  const categories = [
-    {
-      name: 'Recent',
-      posts: [
-        {
-          id: 1,
-          title: 'Welcome to your new app!',
-          content: 'This is a demo of Vite + React + TailwindCSS + HeadlessUI',
-        },
-        {
-          id: 2,
-          title: 'TailwindCSS is working',
-          content: 'You can see the beautiful styling powered by TailwindCSS.',
-        },
-      ],
-    },
-    {
-      name: 'Popular',
-      posts: [
-        {
-          id: 1,
-          title: 'HeadlessUI Components',
-          content: 'These tabs are powered by HeadlessUI for accessible components.',
-        },
-        {
-          id: 2,
-          title: 'Modern Development Stack',
-          content: 'Fast development with Vite, type safety with TypeScript.',
-        },
-      ],
-    },
-    {
-      name: 'Trending',
-      posts: [
-        {
-          id: 1,
-          title: 'Ready to build',
-          content: 'Your development environment is now ready to go!',
-        },
-      ],
-    },
-  ]
+  // Use the extracted slides data
+  const slides = useMemo(() => SLIDES_DATA, [])
+  const totalSlides = slides.length
+
+  // Get button gradient classes based on color
+  const getButtonGradient = (color: keyof typeof BUTTON_GRADIENTS) => {
+    return BUTTON_GRADIENTS[color] || BUTTON_GRADIENTS.red
+  }
+
+  // Auto-rotate carousel every 7 seconds (slower for 19 slides)
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % totalSlides)
+    }, CAROUSEL_CONFIG.AUTO_ROTATE_INTERVAL)
+
+    return () => clearInterval(interval)
+  }, [totalSlides])
+
+  // Preload images for smooth transitions
+  useEffect(() => {
+    slides.forEach((slide) => {
+      const img = new Image()
+      img.src = slide.image
+    })
+  }, [slides])
 
   return (
-    <div className="bg-gradient-to-br from-indigo-50 to-white min-h-screen">
-      <div className="mx-auto p-8 container">
-        {/* Header Section */}
-        <div className="mb-12 text-center">
-          <div className="flex justify-center items-center gap-8 mb-8">
-            <a href="https://vite.dev" target="_blank" rel="noopener noreferrer">
-              <img src={viteLogo} className="hover:drop-shadow-lg h-20 transition-all duration-300" alt="Vite logo" />
+    <div className="bg-black min-h-screen text-white">
+      {/* Header */}
+      <header className="z-10 relative px-4 md:px-8 py-4">
+        <nav className="flex justify-between items-center mx-auto max-w-7xl">
+          {/* Logo */}
+          <div className="flex items-center space-x-3">
+            <div className="flex justify-center items-center bg-white rounded-full w-10 h-10">
+              <span className="font-bold text-black text-xl">M</span>
+            </div>
+            <span className="font-bold text-2xl tracking-wider">MAFIA</span>
+          </div>
+
+          {/* Navigation Menu */}
+          <div className="hidden md:flex items-center space-x-8">
+            <a href="#" className="flex items-center space-x-1 text-gray-300 hover:text-white transition-colors">
+              <span>📚</span>
+              <span>Documentation</span>
             </a>
-            <a href="https://react.dev" target="_blank" rel="noopener noreferrer">
-              <img src={reactLogo} className="h-20 transition-all animate-spin-slow hover:animate-spin duration-300" alt="React logo" />
+            <a href="#" className="flex items-center space-x-1 text-gray-300 hover:text-white transition-colors">
+              <span>⛓️</span>
+              <span>Blockchains</span>
+              <ChevronRightIcon className="w-4 h-4 rotate-90" />
+            </a>
+            <a href="#" className="flex items-center space-x-1 text-gray-300 hover:text-white transition-colors">
+              <span>📊</span>
+              <span>Analytics</span>
+              <ChevronRightIcon className="w-4 h-4 rotate-90" />
+            </a>
+            <a href="#" className="flex items-center space-x-1 text-gray-300 hover:text-white transition-colors">
+              <span>👥</span>
+              <span>Social</span>
+              <ChevronRightIcon className="w-4 h-4 rotate-90" />
+            </a>
+            <a href="#" className="flex items-center space-x-1 text-gray-300 hover:text-white transition-colors">
+              <span>🤝</span>
+              <span>Partners</span>
+              <ChevronRightIcon className="w-4 h-4 rotate-90" />
             </a>
           </div>
-          <h1 className="bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 mb-4 font-bold text-transparent text-5xl">
-            Vite + React + TailwindCSS + HeadlessUI
-          </h1>
-          <p className="mx-auto max-w-2xl text-gray-600 text-xl">
-            A modern frontend development stack with beautiful UI components and utility-first CSS.
-          </p>
-        </div>
 
-        {/* Interactive Counter */}
-        <div className="bg-white shadow-xl mx-auto mb-12 p-8 rounded-2xl max-w-md">
-          <h2 className="mb-4 font-semibold text-gray-800 text-2xl text-center">Interactive Counter</h2>
-          <div className="text-center">
-            <button 
-              onClick={() => setCount((count) => count + 1)}
-              className="bg-indigo-600 hover:bg-indigo-700 shadow-lg hover:shadow-xl px-6 py-3 rounded-lg font-semibold text-white hover:scale-105 transition-colors duration-200 transform"
+          {/* Launch App Button */}
+          <button className="bg-gradient-to-r from-purple-600 hover:from-purple-700 to-pink-600 hover:to-pink-700 px-6 py-2 rounded-lg font-semibold hover:scale-105 transition-all duration-200 transform">
+            Launch App
+          </button>
+        </nav>
+      </header>
+
+      {/* Hero Section with Carousel */}
+      <main className="relative">
+        <div className="relative h-screen overflow-hidden">
+          {/* Background Image Carousel */}
+          <div className="absolute inset-0">
+            {slides.map((slide, index) => (
+              <div
+                key={slide.id}
+                className={`absolute inset-0 transition-opacity duration-1000 ${index === currentSlide ? 'opacity-100' : 'opacity-0'
+                  }`}
+              >
+                {/* Actual game background images from CDN */}
+                <div
+                  className="absolute inset-0 bg-cover bg-no-repeat bg-center"
+                  style={{ backgroundImage: `url(${slide.image})` }}
+                >
+                  <div className="absolute inset-0 bg-black bg-opacity-50"></div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Content Overlay */}
+          <div className="z-10 relative flex items-center h-full">
+            <div className="mx-auto px-4 md:px-8 w-full max-w-7xl">
+              <div className="max-w-2xl">
+                <h1 className="mb-6 font-bold text-5xl md:text-7xl leading-tight">
+                  {slides[currentSlide].title}
+                </h1>
+                <p className="mb-8 text-gray-300 text-xl md:text-2xl leading-relaxed">
+                  {slides[currentSlide].subtitle}
+                </p>
+                <button className={`${getButtonGradient(slides[currentSlide].buttonColor)} shadow-2xl px-8 py-4 rounded-lg font-bold text-lg hover:scale-105 transition-all duration-200 transform`}>
+                  {slides[currentSlide].buttonText}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Carousel Navigation Dots */}
+          <div className="right-8 bottom-8 z-20 absolute">
+            <div className="flex space-x-3">
+              {slides.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentSlide(index)}
+                  className={`w-3 h-3 rounded-full transition-all duration-200 ${index === currentSlide
+                    ? 'bg-white scale-125'
+                    : 'bg-white bg-opacity-50 hover:bg-opacity-75'
+                    }`}
+                />
+              ))}
+            </div>
+
+            {/* Next Button */}
+            <button
+              onClick={() => setCurrentSlide((prev) => (prev + 1) % totalSlides)}
+              className="flex justify-center items-center bg-black bg-opacity-30 hover:bg-opacity-50 ml-4 rounded-full w-10 h-10 transition-all duration-200"
             >
-              Count is {count}
+              <ChevronRightIcon className="w-5 h-5 text-white" />
             </button>
-            <p className="mt-4 text-gray-500">
-              Edit <code className="bg-gray-100 px-2 py-1 rounded text-sm">src/App.tsx</code> and save to test HMR
-            </p>
           </div>
         </div>
-
-        {/* HeadlessUI Tabs Example */}
-        <div className="bg-white shadow-xl p-8 rounded-2xl">
-          <h2 className="mb-6 font-semibold text-gray-800 text-2xl">HeadlessUI Tabs Component</h2>
-          <TabGroup>
-            <TabList className="flex space-x-1 bg-indigo-100 p-1 rounded-xl">
-              {categories.map((category) => (
-                <Tab
-                  key={category.name}
-                  className="data-[hover]:bg-white/[0.12] data-[selected]:bg-white data-[selected]:data-[hover]:bg-white ring-opacity-60 data-[selected]:shadow py-2.5 rounded-lg data-[focus]:outline-1 data-[focus]:outline-white focus:outline-none ring-white focus:ring-2 ring-offset-2 ring-offset-indigo-400 w-full font-medium text-indigo-700 text-sm leading-5"
-                >
-                  {category.name}
-                </Tab>
-              ))}
-            </TabList>
-            <TabPanels className="mt-6">
-              {categories.map((category, idx) => (
-                <TabPanel
-                  key={idx}
-                  className="bg-gray-50 ring-opacity-60 p-6 rounded-xl focus:outline-none ring-white focus:ring-2 ring-offset-2 ring-offset-indigo-400"
-                >
-                  <div className="space-y-4">
-                    {category.posts.map((post) => (
-                      <div key={post.id} className="bg-white shadow p-4 rounded-lg">
-                        <h3 className="mb-2 font-semibold text-gray-800 text-lg">{post.title}</h3>
-                        <p className="text-gray-600">{post.content}</p>
-                      </div>
-                    ))}
-                  </div>
-                </TabPanel>
-              ))}
-            </TabPanels>
-          </TabGroup>
-        </div>
-
-        {/* Footer */}
-        <div className="mt-12 text-center">
-          <p className="text-gray-500">
-            Click on the Vite and React logos to learn more
-          </p>
-        </div>
-      </div>
+      </main>
     </div>
   )
 }
