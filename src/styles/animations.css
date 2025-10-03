@@ -1,0 +1,15 @@
+/* Split text animation styles */
+.split-word {
+  display: inline-block !important;
+  white-space: nowrap !important;
+  vertical-align: top !important;
+}
+
+.split-char {
+  display: inline-block !important;
+  position: relative !important;
+}
+
+.split-parent {
+  line-height: inherit;
+}
