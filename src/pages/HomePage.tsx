@@ -1,6 +1,8 @@
 import { Button } from '@headlessui/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import AnimatedText from '../components/AnimatedText'
+import Header from '../components/Header'
+import VideoPopup from '../components/VideoPopup'
 import { BUTTON_GRADIENTS, SLIDES_DATA } from '../consts/Slides'
 
 // Configuration constants
@@ -13,6 +15,7 @@ export default function HomePage() {
   const [currentDotIndex, setCurrentDotIndex] = useState(0) // Track which dot (0-5)
   const [randomSlideMapping, setRandomSlideMapping] = useState<number[]>([]) // Maps dots to random slides
   const [imageLoaded, setImageLoaded] = useState<Record<number, boolean>>({})
+  const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false)
 
   // Use the extracted slides data
   const slides = useMemo(() => SLIDES_DATA, [])
@@ -33,6 +36,16 @@ export default function HomePage() {
   const getButtonGradient = (color: keyof typeof BUTTON_GRADIENTS) => {
     return BUTTON_GRADIENTS[color] || BUTTON_GRADIENTS.red
   }
+
+  // Video popup handlers
+  const openVideoPopup = useCallback(() => {
+    setIsVideoPopupOpen(true)
+  }, [])
+
+  const closeVideoPopup = useCallback(() => {
+    setIsVideoPopupOpen(false)
+  }, [])
+
 
   // Generate new random slide mapping for the 6 dots
   const generateRandomMapping = useCallback(() => {
@@ -57,14 +70,16 @@ export default function HomePage() {
     })
   }, [totalDots, generateRandomMapping])
 
-  // Auto-rotate carousel to next dot every 70 seconds
+  // Auto-rotate carousel to next dot every 5 seconds (pause when video popup is open)
   useEffect(() => {
+    if (isVideoPopupOpen) return // Don't start interval when popup is open
+
     const interval = setInterval(() => {
       moveToNextDot()
     }, CAROUSEL_CONFIG.AUTO_ROTATE_INTERVAL)
 
     return () => clearInterval(interval)
-  }, [moveToNextDot])
+  }, [moveToNextDot, isVideoPopupOpen])
 
   // Preload images for smooth transitions with better error handling
   useEffect(() => {
@@ -90,7 +105,9 @@ export default function HomePage() {
   }, [slides])
 
   return (
-    <div className="relative h-screen overflow-hidden">
+    <>
+      <Header onWatchVideoClick={openVideoPopup} />
+      <div className="relative h-screen overflow-hidden">
       {/* Background Image Carousel */}
       <div className="absolute inset-0">
         {slides.map((slide, index) => (
@@ -188,6 +205,20 @@ export default function HomePage() {
           </Button>
         </div>
       </div>
-    </div>
+      </div>
+
+      <VideoPopup 
+        isOpen={isVideoPopupOpen}
+        onClose={closeVideoPopup}
+        video={{
+          provider: 'youtube',
+          videoId: 'oEb8WyTnUa8',
+          autoplay: true,
+          controls: true
+        }}
+        size="lg"
+        title="Mafia Game Trailer"
+      />
+    </>
   )
 }

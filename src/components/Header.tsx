@@ -8,8 +8,11 @@ import { TbDeviceAnalytics } from "react-icons/tb";
 import { BsYoutube } from "react-icons/bs";
 import { CHAIN_LOGOS_URL } from '../consts/Link';
 
+interface HeaderProps {
+  onWatchVideoClick: () => void;
+}
 
-export default function Header() {
+export default function Header({ onWatchVideoClick }: HeaderProps) {
   return (
     <header className="top-0 right-0 left-0 z-100 fixed px-4 md:px-8 py-4">
       <nav className="flex justify-between items-center mx-auto max-w-[1440px]">
@@ -21,10 +24,13 @@ export default function Header() {
 
         {/* Navigation Menu */}
         <div className="hidden md:flex items-center space-x-8">
-          <a href="#" className="flex items-center space-x-1 font-poppins font-normal text-gray-300 hover:text-white transition-colors">
+          <button 
+            onClick={onWatchVideoClick}
+            className="flex items-center space-x-1 font-poppins font-normal text-gray-300 hover:text-white transition-colors cursor-pointer"
+          >
             <BsYoutube className="fill-[#ea1111] mr-1 w-4 h-4" />
             <span>Watch video</span>
-          </a>
+          </button>
 
           <a href="#" className="flex items-center space-x-1 font-poppins font-normal text-gray-300 hover:text-white transition-colors">
             <SiGitbook className="w-4 h-4" />

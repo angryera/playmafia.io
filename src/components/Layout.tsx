@@ -1,5 +1,4 @@
 import { type ReactNode } from 'react'
-import Header from './Header'
 
 interface LayoutProps {
   children: ReactNode
@@ -8,7 +7,6 @@ interface LayoutProps {
 export default function Layout({ children }: LayoutProps) {
   return (
     <div className="bg-black min-h-screen text-white">
-      <Header />
       <main className="relative">
         {children}
       </main>
