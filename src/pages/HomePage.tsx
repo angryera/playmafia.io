@@ -2,6 +2,7 @@ import { Button } from '@headlessui/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import AnimatedText from '../components/AnimatedText'
 import Header from '../components/Header'
+import PressLogos from '../components/PressLogos'
 import VideoPopup from '../components/VideoPopup'
 import { BUTTON_GRADIENTS, SLIDES_DATA } from '../consts/Slides'
 
@@ -107,107 +108,111 @@ export default function HomePage() {
   return (
     <>
       <Header onWatchVideoClick={openVideoPopup} />
-      <div className="relative h-screen overflow-hidden">
-      {/* Background Image Carousel */}
-      <div className="absolute inset-0">
-        {slides.map((slide, index) => (
-          <div
-            key={slide.id}
-            className={`absolute inset-0 transition-opacity duration-1000 ${index === currentSlideIndex ? 'opacity-100' : 'opacity-0'}`}
-          >
-            {/* Actual game background images from CDN */}
+      <div className="relative h-[85vh] overflow-hidden">
+        {/* Background Image Carousel */}
+        <div className="absolute inset-0">
+          {slides.map((slide, index) => (
             <div
-              className="absolute inset-0 bg-cover bg-no-repeat bg-center"
-              style={{
-                backgroundImage: `url(${slide.image})`,
-              }}
+              key={slide.id}
+              className={`absolute inset-0 transition-opacity duration-1000 ${index === currentSlideIndex ? 'opacity-100' : 'opacity-0'}`}
             >
-              {/* Dark overlay for text readability */}
-              <div className="absolute inset-0"
+              {/* Actual game background images from CDN */}
+              <div
+                className="absolute inset-0 bg-cover bg-no-repeat bg-center"
                 style={{
-                  background: "linear-gradient(126deg,rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.8) 30%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0) 100%)"
+                  backgroundImage: `url(${slide.image})`,
                 }}
-              ></div>
+              >
+                {/* Dark overlay for text readability */}
+                <div className="absolute inset-0"
+                  style={{
+                    background: "linear-gradient(126deg,rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.8) 30%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0) 100%)"
+                  }}
+                ></div>
 
-              {/* Fallback pattern if image doesn't load */}
-              {imageLoaded[index] === false && (
-                <div className="absolute inset-0 bg-gradient-to-br from-gray-800 via-gray-900 to-black opacity-80"></div>
-              )}
+                {/* Fallback pattern if image doesn't load */}
+                {imageLoaded[index] === false && (
+                  <div className="absolute inset-0 bg-gradient-to-br from-gray-800 via-gray-900 to-black opacity-80"></div>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Content Overlay */}
-      <div className="z-10 relative flex items-center h-full">
-        <div className="mx-auto px-4 md:px-8 w-full max-w-[1440px]">
-          <div className="max-w-xl">
-            <AnimatedText
-              key={`title-${currentSlideIndex}-${animationTrigger}`}
-              text={slides[currentSlideIndex]?.title || ''}
-              tag="h1"
-              className="mb-6 font-bold text-4xl md:text-5xl leading-tight"
-              splitType="chars"
-              delay={50}
-              duration={0.8}
-              from={{ opacity: 0, y: 50, rotationX: 90 }}
-              to={{ opacity: 1, y: 0, rotationX: 0 }}
-              ease="power3.out"
-              trigger={animationTrigger}
-              onAnimationComplete={() => {/* Title animation complete */ }}
-            />
-            <AnimatedText
-              key={`subtitle-${currentSlideIndex}-${animationTrigger}`}
-              text={slides[currentSlideIndex]?.subtitle || ''}
-              tag="p"
-              className="mb-8 text-gray-300 text-lg md:text-xl leading-relaxed"
-              splitType="words"
-              delay={30}
-              animationDelay={1200} // Wait 1.2s for title to mostly complete
-              duration={0.6}
-              from={{ opacity: 0, y: 30 }}
-              to={{ opacity: 1, y: 0 }}
-              ease="power2.out"
-              trigger={animationTrigger}
-            />
-            <Button className={`${getButtonGradient(slides[currentSlideIndex]?.buttonColor || 'red')} shadow-2xl px-8 py-4 rounded-lg font-bold text-lg transition-all duration-200 transform cursor-pointer`}>
-              {slides[currentSlideIndex]?.buttonText}
-            </Button>
-          </div>
-        </div>
-      </div>
-
-      {/* Carousel Navigation Dots - Show 6 dots */}
-      <div className="right-8 bottom-8 z-20 absolute flex items-center bg-black/50 px-4 py-1 rounded-3xl">
-        <div className="flex items-center gap-3">
-          {Array.from({ length: totalDots }, (_, index) => (
-            <Button
-              key={index}
-              onClick={() => setCurrentDotIndex(index)}
-              className={`w-3.5 h-3.5 rounded-full transition-all duration-200 ${index === currentDotIndex
-                ? 'bg-white border-[1.5px] border-white'
-                : 'bg-transparent border-[1.5px] border-white'
-                }`}
-            />
           ))}
         </div>
 
-        {/* Next Button */}
-        <div className="flex justify-center">
-          <Button
-            onClick={moveToNextDot}
-            className="flex justify-center items-center rounded-full w-8 h-8 transition-all duration-200"
-            title="Next Slide"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
-              <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
-            </svg>
-          </Button>
+        {/* Content Overlay */}
+        <div className="z-10 relative flex items-center h-full">
+          <div className="mx-auto px-4 md:px-8 w-full max-w-[1440px]">
+            <div className="max-w-xl">
+              <AnimatedText
+                key={`title-${currentSlideIndex}-${animationTrigger}`}
+                text={slides[currentSlideIndex]?.title || ''}
+                tag="h1"
+                className="mb-6 font-bold text-4xl md:text-5xl leading-tight"
+                splitType="chars"
+                delay={50}
+                duration={0.8}
+                from={{ opacity: 0, y: 50, rotationX: 90 }}
+                to={{ opacity: 1, y: 0, rotationX: 0 }}
+                ease="power3.out"
+                trigger={animationTrigger}
+                onAnimationComplete={() => {/* Title animation complete */ }}
+              />
+              <AnimatedText
+                key={`subtitle-${currentSlideIndex}-${animationTrigger}`}
+                text={slides[currentSlideIndex]?.subtitle || ''}
+                tag="p"
+                className="mb-8 text-gray-300 text-lg md:text-xl leading-relaxed"
+                splitType="words"
+                delay={30}
+                animationDelay={1200} // Wait 1.2s for title to mostly complete
+                duration={0.6}
+                from={{ opacity: 0, y: 30 }}
+                to={{ opacity: 1, y: 0 }}
+                ease="power2.out"
+                trigger={animationTrigger}
+              />
+              <Button className={`${getButtonGradient(slides[currentSlideIndex]?.buttonColor || 'red')} shadow-2xl px-8 py-4 rounded-lg font-bold text-lg transition-all duration-200 transform cursor-pointer`}>
+                {slides[currentSlideIndex]?.buttonText}
+              </Button>
+            </div>
+          </div>
         </div>
-      </div>
+
+        {/* Carousel Navigation Dots - Show 6 dots */}
+        <div className="right-8 bottom-8 z-20 absolute flex items-center bg-black/50 px-4 py-1 rounded-3xl">
+          <div className="flex items-center gap-3">
+            {Array.from({ length: totalDots }, (_, index) => (
+              <Button
+                key={index}
+                onClick={() => setCurrentDotIndex(index)}
+                className={`w-3.5 h-3.5 rounded-full transition-all duration-200 ${index === currentDotIndex
+                  ? 'bg-white border-[1.5px] border-white'
+                  : 'bg-transparent border-[1.5px] border-white'
+                  }`}
+              />
+            ))}
+          </div>
+
+          {/* Next Button */}
+          <div className="flex justify-center">
+            <Button
+              onClick={moveToNextDot}
+              className="flex justify-center items-center rounded-full w-8 h-8 transition-all duration-200"
+              title="Next Slide"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
+                <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+              </svg>
+            </Button>
+          </div>
+        </div>
+
+        <div className="right-0 bottom-0 left-0 absolute bg-gradient-to-t from-black to-transparent h-40"></div>
       </div>
 
-      <VideoPopup 
+      <PressLogos />
+
+      <VideoPopup
         isOpen={isVideoPopupOpen}
         onClose={closeVideoPopup}
         video={{
