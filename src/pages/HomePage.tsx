@@ -1,10 +1,11 @@
+import { Button } from '@headlessui/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { BUTTON_GRADIENTS, SLIDES_DATA } from '../consts/Slides'
 import AnimatedText from '../components/AnimatedText'
+import { BUTTON_GRADIENTS, SLIDES_DATA } from '../consts/Slides'
 
 // Configuration constants
 const CAROUSEL_CONFIG = {
-  AUTO_ROTATE_INTERVAL: 70000, // 7 seconds
+  AUTO_ROTATE_INTERVAL: 5000, // 7 seconds
   TRANSITION_DURATION: 1000   // 1 second fade
 } as const
 
@@ -152,9 +153,9 @@ export default function HomePage() {
               ease="power2.out"
               trigger={animationTrigger}
             />
-            <button className={`${getButtonGradient(slides[currentSlideIndex]?.buttonColor || 'red')} shadow-2xl px-8 py-4 rounded-lg font-bold text-lg transition-all duration-200 transform cursor-pointer`}>
+            <Button className={`${getButtonGradient(slides[currentSlideIndex]?.buttonColor || 'red')} shadow-2xl px-8 py-4 rounded-lg font-bold text-lg transition-all duration-200 transform cursor-pointer`}>
               {slides[currentSlideIndex]?.buttonText}
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -163,7 +164,7 @@ export default function HomePage() {
       <div className="right-8 bottom-8 z-20 absolute flex items-center bg-black/50 px-4 py-1 rounded-3xl">
         <div className="flex items-center gap-3">
           {Array.from({ length: totalDots }, (_, index) => (
-            <button
+            <Button
               key={index}
               onClick={() => setCurrentDotIndex(index)}
               className={`w-3.5 h-3.5 rounded-full transition-all duration-200 ${index === currentDotIndex
@@ -176,7 +177,7 @@ export default function HomePage() {
 
         {/* Next Button */}
         <div className="flex justify-center">
-          <button
+          <Button
             onClick={moveToNextDot}
             className="flex justify-center items-center rounded-full w-8 h-8 transition-all duration-200"
             title="Next Slide"
@@ -184,7 +185,7 @@ export default function HomePage() {
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
               <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
             </svg>
-          </button>
+          </Button>
         </div>
       </div>
     </div>

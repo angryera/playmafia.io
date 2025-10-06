@@ -1,6 +1,7 @@
+import { CDN_BASE_URL } from "./Link";
+
 // CDN base URL
-const CDN_BASE_URL =
-  "https://play-mafia.sfo3.cdn.digitaloceanspaces.com/carousel" as const;
+const SLIDE_IMAGE_LINK = `${CDN_BASE_URL}/carousel` as const;
 
 // Carousel slides data
 export const SLIDES_DATA = [
@@ -11,7 +12,7 @@ export const SLIDES_DATA = [
       "Dominate the smuggling routes. Make trade deals across continents & withdraw your profits!",
     buttonText: "Trade & Earn now!",
     buttonColor: "red" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/narc.png`,
+    image: `${SLIDE_IMAGE_LINK}/narc.png`,
   },
   {
     id: 2,
@@ -20,7 +21,7 @@ export const SLIDES_DATA = [
       "Own Roulettes, Slotmachines or Jackpot wheels. Grow into a Casino mogul and take home all the profits",
     buttonText: "Spin the wheel!",
     buttonColor: "orange" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/roulette.jpg`,
+    image: `${SLIDE_IMAGE_LINK}/roulette.jpg`,
   },
   {
     id: 3,
@@ -29,7 +30,7 @@ export const SLIDES_DATA = [
       "Find a family that wants to protect you. What can you bring to the table? Why should they make you a made man!",
     buttonText: "Find your family",
     buttonColor: "blue" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/family.jpg`,
+    image: `${SLIDE_IMAGE_LINK}/family.jpg`,
   },
   {
     id: 4,
@@ -38,7 +39,7 @@ export const SLIDES_DATA = [
       "More than 11 destinations across 3 continents! Take your part of the metaverse",
     buttonText: "Travel the metaverse",
     buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/travel1.jpg`,
+    image: `${SLIDE_IMAGE_LINK}/travel1.jpg`,
   },
   {
     id: 5,
@@ -47,7 +48,7 @@ export const SLIDES_DATA = [
       "More than 11 destinations across 3 continents! Take your part of the metaverse",
     buttonText: "Explore now!",
     buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/travel2.jpg`,
+    image: `${SLIDE_IMAGE_LINK}/travel2.jpg`,
   },
   {
     id: 6,
@@ -56,7 +57,7 @@ export const SLIDES_DATA = [
       "Develop your buildings and businesses to become a powerhouse in the underworld",
     buttonText: "Build now!",
     buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/house.png`,
+    image: `${SLIDE_IMAGE_LINK}/house.png`,
   },
   {
     id: 7,
@@ -65,7 +66,7 @@ export const SLIDES_DATA = [
       "Make sure to have a family to protect you, otherwise you might be inviting to the next funeral",
     buttonText: "Find your home",
     buttonColor: "purple" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/funeral.png`,
+    image: `${SLIDE_IMAGE_LINK}/funeral.png`,
   },
   {
     id: 8,
@@ -74,7 +75,7 @@ export const SLIDES_DATA = [
       "Move through the game with caution. You might make enemies at every turn. Be ruthless, be a mobster!",
     buttonText: "Start killing now!",
     buttonColor: "red" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/planning.jpg`,
+    image: `${SLIDE_IMAGE_LINK}/planning.jpg`,
   },
   {
     id: 9,
@@ -83,7 +84,7 @@ export const SLIDES_DATA = [
       "Only the top ranked players receives a weekly payout from the vault! Don't miss out",
     buttonText: "$X in the vaults",
     buttonColor: "blue" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/vault.jpg`,
+    image: `${SLIDE_IMAGE_LINK}/vault.jpg`,
   },
   {
     id: 10,
@@ -92,7 +93,7 @@ export const SLIDES_DATA = [
       "Rob the protocol or rob other players. If you are successful you can run away with your rewards!",
     buttonText: "Take your chance!",
     buttonColor: "red" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/rob.jpg`,
+    image: `${SLIDE_IMAGE_LINK}/rob.jpg`,
   },
   {
     id: 11,
@@ -101,7 +102,7 @@ export const SLIDES_DATA = [
       "Watch out, the police might catch you, and you will end up serving your time in jail",
     buttonText: "Avoid getting caught!",
     buttonColor: "red" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/jail.png`,
+    image: `${SLIDE_IMAGE_LINK}/jail.png`,
   },
   {
     id: 12,
@@ -110,7 +111,7 @@ export const SLIDES_DATA = [
       "Having friends is important. Don't wander into the world of mobsters alone!",
     buttonText: "Team up now!",
     buttonColor: "gray" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/friends.jpg`,
+    image: `${SLIDE_IMAGE_LINK}/friends.jpg`,
   },
   {
     id: 13,
@@ -119,7 +120,7 @@ export const SLIDES_DATA = [
       "Steal your enemies assets and run away with all the money! Real mobsters don't get caught",
     buttonText: "Become a mobster!",
     buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/steal.jpg`,
+    image: `${SLIDE_IMAGE_LINK}/steal.jpg`,
   },
   {
     id: 14,
@@ -128,7 +129,7 @@ export const SLIDES_DATA = [
       "Go on journey of a lifetime. Meet new friends, raid your enemies together and build your reputation!",
     buttonText: "Get started now!",
     buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/journey.png`,
+    image: `${SLIDE_IMAGE_LINK}/journey.png`,
   },
   {
     id: 15,
@@ -137,7 +138,7 @@ export const SLIDES_DATA = [
       "Everyone has a humble beginning. Build your way up and claim what is yours!",
     buttonText: "Start earning now!",
     buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/beginning.jpg`,
+    image: `${SLIDE_IMAGE_LINK}/beginning.jpg`,
   },
   {
     id: 16,
@@ -146,7 +147,7 @@ export const SLIDES_DATA = [
       "Having weapons, armor and transports can make the difference going into a battle! Start equipping now!",
     buttonText: "Setup your equipment",
     buttonColor: "orange" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/arsenal.jpg`,
+    image: `${SLIDE_IMAGE_LINK}/arsenal.jpg`,
   },
   {
     id: 17,
@@ -154,7 +155,7 @@ export const SLIDES_DATA = [
     subtitle: "Being a successful mobster comes with money & glory",
     buttonText: "Earn now!",
     buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/vault2.jpg`,
+    image: `${SLIDE_IMAGE_LINK}/vault2.jpg`,
   },
   {
     id: 18,
@@ -163,7 +164,7 @@ export const SLIDES_DATA = [
       "Your family is the most valuable. Fight alongside your fellow mobsters and protect what is yours!",
     buttonText: "Start your journey",
     buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/fire.png`,
+    image: `${SLIDE_IMAGE_LINK}/fire.png`,
   },
   {
     id: 19,
@@ -172,7 +173,7 @@ export const SLIDES_DATA = [
       "Communication is key! Make deals, partnerships and more to sustain your dominant position",
     buttonText: "Become a mobster",
     buttonColor: "green" as keyof typeof BUTTON_GRADIENTS,
-    image: `${CDN_BASE_URL}/deals.jpg`,
+    image: `${SLIDE_IMAGE_LINK}/deals.jpg`,
   },
 ] as const;
 

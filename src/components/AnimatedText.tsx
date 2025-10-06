@@ -58,7 +58,6 @@ const AnimatedText: React.FC<AnimatedTextProps> = ({
         if (!elementRef) return;
 
         const el = elementRef;
-        console.log('AnimatedText processing:', text, 'element text content:', el.textContent);
 
         // Clean up previous split text instance
         if ((el as HTMLElement & { _splitTextInstance?: GSAPSplitText })._splitTextInstance) {

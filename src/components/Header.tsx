@@ -1,21 +1,31 @@
+import { Button, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { ChevronRightIcon } from '@heroicons/react/24/outline';
-import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
+import { FaPlus } from "react-icons/fa6";
 import { FiLink, FiRadio } from "react-icons/fi";
-import { SiBnbchain, SiGitbook, SiDiscord, SiYoutube, SiTelegram } from "react-icons/si";
+import { LuLayoutGrid } from "react-icons/lu";
+import { SiBnbchain, SiDiscord, SiGitbook, SiTelegram, SiYoutube } from "react-icons/si";
 import { TbDeviceAnalytics } from "react-icons/tb";
+import { BsYoutube } from "react-icons/bs";
+import { CHAIN_LOGOS_URL } from '../consts/Link';
+
 
 export default function Header() {
   return (
     <header className="top-0 right-0 left-0 z-100 fixed px-4 md:px-8 py-4">
-      <nav className="flex justify-between items-center mx-auto max-w-7xl">
+      <nav className="flex justify-between items-center mx-auto max-w-[1440px]">
         {/* Logo */}
         <div className="flex items-center space-x-3">
-          <img src={`/assets/imgs/logo.png`} alt="Logo" className="w-15 h-15" />
-          <span className="font-bold text-2xl tracking-wider">MAFIA</span>
+          <img src={`/assets/imgs/logo.png`} alt="Logo" className="border-[#262626] border-2 rounded-full w-20 h-20" />
+          <span className="font-bold text-4xl tracking-wider">MAFIA</span>
         </div>
 
         {/* Navigation Menu */}
         <div className="hidden md:flex items-center space-x-8">
+          <a href="#" className="flex items-center space-x-1 font-poppins font-normal text-gray-300 hover:text-white transition-colors">
+            <BsYoutube className="fill-[#ea1111] mr-1 w-4 h-4" />
+            <span>Watch video</span>
+          </a>
+
           <a href="#" className="flex items-center space-x-1 font-poppins font-normal text-gray-300 hover:text-white transition-colors">
             <SiGitbook className="w-4 h-4" />
             <span>Documentation</span>
@@ -38,7 +48,7 @@ export default function Header() {
                 <span>Social</span>
                 <ChevronRightIcon className="w-4 h-4 rotate-90" />
               </MenuButton>
-              
+
               <MenuItems className="top-full right-0 z-50 absolute bg-white shadow-lg mt-2 py-2 border border-gray-200 rounded-lg focus:outline-none w-56">
                 <MenuItem>
                   {({ focus }) => (
@@ -95,9 +105,78 @@ export default function Header() {
           </a>
         </div>
 
-        <button className="bg-[#151719] hover:bg-[#151719]/80 px-6 py-2 rounded-lg font-semibold transition-all duration-200 cursor-pointer">
-          Launch App
-        </button>
+        <Button className="flex items-center gap-2 space-x-2 bg-gradient-to-b from-[#47a87d] hover:from-[#47a87d]/90 to-[#58d1c9] hover:to-[#58d1c9]/90 px-6 py-2 rounded-lg h-full font-semibold transition-all duration-200 cursor-pointer">
+          <FaPlus className="w-4 h-4" />
+          New Player
+        </Button>
+
+        <div className="relative">
+          <Menu as="div" className="relative">
+            <MenuButton className="flex items-center gap-2 bg-[#151719] hover:bg-[#151719]/80 px-4 py-2 rounded-lg outline-none focus:not-data-focus:outline-none font-semibold text-[#7b7b7b] transition-all duration-200 cursor-pointer">
+              <LuLayoutGrid className="w-4 h-4" />
+              Launch App
+              <ChevronRightIcon className="w-4 h-4 rotate-90" />
+            </MenuButton>
+
+            <MenuItems className="top-full right-0 z-50 absolute bg-[#151719] shadow-2xl mt-2 py-2 rounded-lg focus:outline-none w-40">
+              <MenuItem>
+                {({ focus }) => (
+                  <a
+                    href="#"
+                    className={`flex items-center gap-2 px-4 py-3 text-sm transition-colors cursor-pointer ${focus ? 'bg-[#2a2d31]' : ''
+                      }`}
+                  >
+                    <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="size-5" />
+                    <div>
+                      <div className="font-semibold text-white">BNBChain</div>
+                    </div>
+                  </a>
+                )}
+              </MenuItem>
+              <MenuItem>
+                {({ focus }) => (
+                  <a
+                    href="#"
+                    className={`flex items-center gap-2 px-4 py-3 text-sm transition-colors ${focus ? 'bg-[#2a2d31]' : ''
+                      }`}
+                  >
+                    <img src={`${CHAIN_LOGOS_URL}/pls.png`} className="size-5" />
+                    <div>
+                      <div className="font-semibold text-white">Pulsechain</div>
+                    </div>
+                  </a>
+                )}
+              </MenuItem>
+              <MenuItem>
+                {({ focus }) => (
+                  <a
+                    href="#"
+                    className={`flex items-center gap-2 px-4 py-3 text-sm transition-colors grayscale-100 cursor-pointer ${focus ? 'bg-[#2a2d31]' : ''}`}
+                  >
+                    <img src={`${CHAIN_LOGOS_URL}/base.png`} className="size-5" />
+                    <div>
+                      <div className="font-semibold text-[#666666]">Base</div>
+                    </div>
+                  </a>
+                )}
+              </MenuItem>
+              <MenuItem>
+                {({ focus }) => (
+                  <a
+                    href="#"
+                    className={`flex items-center gap-2 px-4 py-3 text-sm transition-colors  grayscale-100 cursor-pointer ${focus ? 'bg-[#2a2d31]' : ''
+                      }`}
+                  >
+                    <img src={`${CHAIN_LOGOS_URL}/monad.png`} className="size-5" />
+                    <div>
+                      <div className="font-semibold text-[#666666]">Monad</div>
+                    </div>
+                  </a>
+                )}
+              </MenuItem>
+            </MenuItems>
+          </Menu>
+        </div>
       </nav>
     </header>
   )
