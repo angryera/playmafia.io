@@ -1,11 +1,10 @@
-import { Button, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
+import { Button, Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { ChevronRightIcon } from '@heroicons/react/24/outline';
 import { FaPlus } from "react-icons/fa6";
-import { FiLink, FiRadio } from "react-icons/fi";
+import { FiRadio } from "react-icons/fi";
 import { LuLayoutGrid } from "react-icons/lu";
-import { SiBnbchain, SiDiscord, SiGitbook, SiTelegram, SiYoutube } from "react-icons/si";
-import { TbDeviceAnalytics } from "react-icons/tb";
-import { BsYoutube } from "react-icons/bs";
+import { SiDiscord, SiGitbook, SiTelegram, SiX, SiYoutube } from "react-icons/si";
+
 import { CHAIN_LOGOS_URL } from '../consts/Link';
 
 interface HeaderProps {
@@ -26,89 +25,255 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
         <div className="hidden md:flex items-center space-x-8">
           <button
             onClick={onWatchVideoClick}
-            className="flex items-center space-x-1 font-poppins font-normal text-gray-300 hover:text-white transition-colors cursor-pointer"
+            className="flex items-center space-x-1 font-alata font-normal text-gray-300 hover:text-white transition-colors cursor-pointer"
           >
-            <BsYoutube className="fill-[#ea1111] mr-1 w-4 h-4" />
+            <img src={`/assets/imgs/icons/youtube.png`} alt="Youtube" className="w-4 h-4" />
             <span>Watch video</span>
           </button>
 
-          <a href="#" className="flex items-center space-x-1 font-poppins font-normal text-gray-300 hover:text-white transition-colors">
-            <SiGitbook className="w-4 h-4" />
+          <a href="#" className="flex items-center space-x-1 font-alata font-normal text-gray-300 hover:text-white transition-colors">
+            <SiGitbook className="w-4 h-4 text-[#545454]" />
             <span>Documentation</span>
           </a>
-          <a href="#" className="flex items-center space-x-1 font-poppins font-normal text-gray-300 hover:text-white transition-colors">
-            <SiBnbchain className="w-4 h-4" />
-            <span>Blockchains</span>
-            <ChevronRightIcon className="w-4 h-4 rotate-90" />
-          </a>
-          <a href="#" className="flex items-center space-x-1 font-poppins font-normal text-gray-300 hover:text-white transition-colors">
-            <TbDeviceAnalytics className="w-4 h-4" />
-            <span>Analytics</span>
-            <ChevronRightIcon className="w-4 h-4 rotate-90" />
-          </a>
+          <div className="relative">
+            <Popover className="relative">
+              <PopoverButton className="flex items-center space-x-1 outline-none focus:not-data-focus:outline-none font-alata font-normal text-gray-300 hover:text-white transition-colors">
+                <img src={`/assets/imgs/icons/blockchains.png`} alt="Blockchains" className="w-4 h-4" />
+                <span>Blockchains</span>
+                <ChevronRightIcon className="w-4 h-4 rotate-90" />
+              </PopoverButton>
+
+              <PopoverPanel className="top-full left-0 z-50 absolute bg-white shadow-lg mt-2 py-2 border border-gray-200 rounded-lg focus:outline-none w-48">
+                <a
+                  href="#"
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                >
+                  <div className="flex items-center">
+                    <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="mr-3 w-5 h-5" />
+                  </div>
+                  <div className="flex flex-col items-start">
+                    <div className="font-bold text-gray-900">BNBChain</div>
+                    <div className="flex items-center">
+                      <div className="bg-green-500 mr-1 rounded-full w-2 h-2"></div>
+                      <span className="text-gray-500 text-xs">Live</span>
+                    </div>
+                  </div>
+                </a>
+                <a
+                  href="#"
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                >
+                  <div className="flex items-center">
+                    <img src={`${CHAIN_LOGOS_URL}/pls.png`} className="mr-3 w-5 h-5" />
+                  </div>
+
+                  <div className="flex flex-col items-start">
+                    <div className="font-bold text-gray-900">Pulsechain</div>
+                    <div className="flex items-center">
+                      <div className="bg-green-500 mr-1 rounded-full w-2 h-2"></div>
+                      <span className="text-gray-500 text-xs">Live</span>
+                    </div>
+                  </div>
+                </a>
+                <a
+                  href="#"
+                  className="flex items-center hover:bg-gray-50 grayscale px-4 py-3 text-sm transition-colors"
+                >
+                  <div className="flex items-center">
+                    <img src={`${CHAIN_LOGOS_URL}/base.png`} className="mr-3 w-5 h-5" />
+                  </div>
+
+                  <div className="flex flex-col items-start">
+                    <div className="font-bold text-gray-900">BASE</div>
+                    <div className="flex items-center">
+                      <div className="bg-gray-400 mr-1 rounded-full w-2 h-2"></div>
+                      <span className="text-gray-500 text-xs">Pending</span>
+                    </div>
+                  </div>
+                </a>
+                <a
+                  href="#"
+                  className="flex items-center hover:bg-gray-50 grayscale px-4 py-3 text-sm transition-colors"
+                >
+                  <div className="flex items-center">
+                    <img src={`${CHAIN_LOGOS_URL}/monad.png`} className="mr-3 w-5 h-5" />
+                  </div>
+
+                  <div className="flex flex-col items-start">
+                    <div className="font-bold text-gray-600">Monad</div>
+                    <div className="flex items-center">
+                      <div className="bg-gray-400 mr-1 rounded-full w-2 h-2"></div>
+                      <span className="text-gray-500 text-xs">Pending</span>
+                    </div>
+                  </div>
+                </a>
+              </PopoverPanel>
+            </Popover>
+          </div>
+          <div className="relative">
+            <Popover className="relative">
+              <PopoverButton className="flex items-center space-x-1 outline-none focus:not-data-focus:outline-none font-alata font-normal text-gray-300 hover:text-white transition-colors">
+                <img src={`/assets/imgs/icons/analytics.png`} alt="Analytics" className="w-4 h-4" />
+                <span>Analytics</span>
+                <ChevronRightIcon className="w-4 h-4 rotate-90" />
+              </PopoverButton>
+
+              <PopoverPanel className="top-full left-0 z-50 absolute bg-white shadow-lg mt-2 py-2 border border-gray-200 rounded-lg focus:outline-none w-48">
+                <a
+                  href="#"
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                >
+                  <div className="flex items-center">
+                    <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="mr-3 w-5 h-5" />
+                  </div>
+                  <div className="flex flex-col items-start">
+                    <div className="font-bold text-gray-900">BNB chain</div>
+                    <div className="text-gray-500 text-xs">Dune Analytics</div>
+                  </div>
+                </a>
+                <a
+                  href="#"
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                >
+                  <div className="flex items-center">
+                    <img src={`${CHAIN_LOGOS_URL}/base.png`} className="mr-3 w-5 h-5" />
+                  </div>
+                  <div className="flex flex-col items-start">
+                    <div className="font-bold text-gray-900">BASE</div>
+                    <div className="text-gray-500 text-xs">Dune Analytics</div>
+                  </div>
+                </a>
+                <a
+                  href="#"
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                >
+                  <div className="flex items-center">
+                    <img src={`${CHAIN_LOGOS_URL}/monad.png`} className="mr-3 w-5 h-5" />
+                  </div>
+                  <div className="flex flex-col items-start">
+                    <div className="font-bold text-gray-900">Monad</div>
+                    <div className="text-gray-500 text-xs">Dune Analytics</div>
+                  </div>
+                </a>
+              </PopoverPanel>
+            </Popover>
+          </div>
 
           <div className="relative">
-            <Menu as="div" className="relative">
-              <MenuButton className="flex items-center space-x-1 outline-none focus:not-data-focus:outline-none font-poppins font-normal text-gray-300 hover:text-white transition-colors">
-                <FiRadio className="w-4 h-4" />
+            <Popover className="relative">
+              <PopoverButton className="flex items-center space-x-1 outline-none focus:not-data-focus:outline-none font-alata font-normal text-gray-300 hover:text-white transition-colors">
+                <FiRadio className="w-4 h-4 text-[#545454]" />
                 <span>Social</span>
                 <ChevronRightIcon className="w-4 h-4 rotate-90" />
-              </MenuButton>
+              </PopoverButton>
 
-              <MenuItems className="top-full right-0 z-50 absolute bg-white shadow-lg mt-2 py-2 border border-gray-200 rounded-lg focus:outline-none w-56">
-                <MenuItem>
-                  {({ focus }) => (
-                    <a
-                      href="#"
-                      className={`flex items-center px-4 py-3 text-sm ${focus ? 'bg-gray-50' : ''
-                        }`}
-                    >
-                      <SiDiscord className="mr-3 w-5 h-5 text-[#5865F2]" />
-                      <div>
-                        <div className="font-semibold text-gray-900">Discord</div>
-                        <div className="text-gray-500 text-xs">Community server</div>
-                      </div>
-                    </a>
-                  )}
-                </MenuItem>
-                <MenuItem>
-                  {({ focus }) => (
-                    <a
-                      href="#"
-                      className={`flex items-center px-4 py-3 text-sm ${focus ? 'bg-gray-50' : ''
-                        }`}
-                    >
-                      <SiYoutube className="mr-3 w-5 h-5 text-[#FF0000]" />
-                      <div>
-                        <div className="font-semibold text-gray-900">Youtube</div>
-                        <div className="text-gray-500 text-xs">Streams and videos</div>
-                      </div>
-                    </a>
-                  )}
-                </MenuItem>
-                <MenuItem>
-                  {({ focus }) => (
-                    <a
-                      href="#"
-                      className={`flex items-center px-4 py-3 text-sm ${focus ? 'bg-gray-50' : ''
-                        }`}
-                    >
-                      <SiTelegram className="mr-3 w-5 h-5 text-[#0088CC]" />
-                      <div>
-                        <div className="font-semibold text-gray-900">Telegram</div>
-                        <div className="text-gray-500 text-xs">Official support</div>
-                      </div>
-                    </a>
-                  )}
-                </MenuItem>
-              </MenuItems>
-            </Menu>
+              <PopoverPanel className="top-full right-0 z-50 absolute bg-white shadow-lg mt-2 py-2 border border-gray-200 rounded-lg focus:outline-none w-56">
+                <a
+                  href="#"
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                >
+                  <SiDiscord className="mr-3 w-5 h-5 text-[#5865F2]" />
+                  <div>
+                    <div className="font-semibold text-gray-900">Discord</div>
+                    <div className="text-gray-500 text-xs">Community server</div>
+                  </div>
+                </a>
+                <a
+                  href="#"
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                >
+                  <SiYoutube className="mr-3 w-5 h-5 text-[#FF0000]" />
+                  <div>
+                    <div className="font-semibold text-gray-900">Youtube</div>
+                    <div className="text-gray-500 text-xs">Streams and videos</div>
+                  </div>
+                </a>
+                <a
+                  href="#"
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                >
+                  <SiTelegram className="mr-3 w-5 h-5 text-[#0088CC]" />
+                  <div>
+                    <div className="font-semibold text-gray-900">Telegram</div>
+                    <div className="text-gray-500 text-xs">Official support</div>
+                  </div>
+                </a>
+                <a
+                  href="#"
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                >
+                  <SiX className="mr-3 w-5 h-5 text-[#000000]" />
+                  <div>
+                    <div className="font-semibold text-gray-900">X</div>
+                    <div className="text-gray-500 text-xs">Game updates</div>
+                  </div>
+                </a>
+              </PopoverPanel>
+            </Popover>
           </div>
-          <a href="#" className="flex items-center space-x-1 font-poppins font-normal text-gray-300 hover:text-white transition-colors">
-            <FiLink className="w-4 h-4" />
-            <span>Partners</span>
-            <ChevronRightIcon className="w-4 h-4 rotate-90" />
-          </a>
+
+          <div className="relative">
+            <Popover className="relative">
+              <PopoverButton className="flex items-center space-x-1 outline-none focus:not-data-focus:outline-none font-alata font-normal text-gray-300 hover:text-white transition-colors">
+                <img src={`/assets/imgs/icons/info.png`} alt="Other" className="w-4 h-4" />
+                <span>Other</span>
+                <ChevronRightIcon className="w-4 h-4 rotate-90" />
+              </PopoverButton>
+
+              <PopoverPanel className="top-full right-0 z-50 absolute bg-white shadow-lg mt-2 py-2 border border-gray-200 rounded-lg focus:outline-none w-50">
+                <a
+                  href="#"
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                >
+                  <img src={`/assets/imgs/icons/game_support.png`} alt="Game Support" className="mr-3 w-5 h-5 text-gray-600" />
+                  <div>
+                    <div className="font-bold text-gray-900">Game Support</div>
+                    <div className="text-gray-500 text-xs">Open portal</div>
+                  </div>
+                </a>
+                <a
+                  href="#"
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                >
+                  <img src={`/assets/imgs/icons/updates.png`} alt="Updates" className="mr-3 w-5 h-5 text-gray-600" />
+                  <div>
+                    <div className="font-bold text-gray-900">Updates</div>
+                    <div className="text-gray-500 text-xs">Change log</div>
+                  </div>
+                </a>
+                <a
+                  href="#"
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                >
+                  <img src={`/assets/imgs/icons/roadmap.png`} alt="Roadmap" className="mr-3 w-5 h-5 text-gray-600" />
+                  <div>
+                    <div className="font-bold text-gray-900">Road map</div>
+                    <div className="text-gray-500 text-xs">Future</div>
+                  </div>
+                </a>
+                <a
+                  href="#"
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                >
+                  <img src={`/assets/imgs/icons/presskit.png`} alt="Press kit" className="mr-3 w-5 h-5 text-gray-600" />
+                  <div>
+                    <div className="font-bold text-gray-900">Press kit</div>
+                    <div className="text-gray-500 text-xs">Marketing</div>
+                  </div>
+                </a>
+                <a
+                  href="#"
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                >
+                  <img src={`/assets/imgs/icons/tos.png`} alt="Terms of service" className="mr-3 w-5 h-5 text-gray-600" />
+                  <div>
+                    <div className="font-bold text-gray-900">Terms of service</div>
+                    <div className="text-gray-500 text-xs">Sign up</div>
+                  </div>
+                </a>
+              </PopoverPanel>
+            </Popover>
+          </div>
         </div>
 
         <Button className="flex items-center gap-2 space-x-2 bg-gradient-to-b from-[#47a87d] hover:from-[#47a87d]/90 to-[#58d1c9] hover:to-[#58d1c9]/90 px-6 py-2 rounded-lg h-full font-semibold transition-all duration-200 cursor-pointer">
@@ -117,71 +282,52 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
         </Button>
 
         <div className="relative">
-          <Menu as="div" className="relative">
-            <MenuButton className="flex items-center gap-2 bg-[#151719] hover:bg-[#151719]/80 px-4 py-2 rounded-lg outline-none focus:not-data-focus:outline-none font-semibold text-[#7b7b7b] transition-all duration-200 cursor-pointer">
+          <Popover className="relative">
+            <PopoverButton className="flex items-center gap-2 bg-[#151719] hover:bg-[#151719]/80 px-4 py-2 rounded-lg outline-none focus:not-data-focus:outline-none font-semibold text-[#7b7b7b] transition-all duration-200 cursor-pointer">
               <LuLayoutGrid className="w-4 h-4" />
               Launch App
               <ChevronRightIcon className="w-4 h-4 rotate-90" />
-            </MenuButton>
+            </PopoverButton>
 
-            <MenuItems className="top-full right-0 z-50 absolute bg-[#151719] shadow-2xl mt-2 py-2 rounded-lg focus:outline-none w-40">
-              <MenuItem>
-                {({ focus }) => (
-                  <a
-                    href="#"
-                    className={`flex items-center gap-2 px-4 py-3 text-sm transition-colors cursor-pointer ${focus ? 'bg-[#2a2d31]' : ''
-                      }`}
-                  >
-                    <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="size-5" />
-                    <div>
-                      <div className="font-semibold text-white">BNBChain</div>
-                    </div>
-                  </a>
-                )}
-              </MenuItem>
-              <MenuItem>
-                {({ focus }) => (
-                  <a
-                    href="#"
-                    className={`flex items-center gap-2 px-4 py-3 text-sm transition-colors ${focus ? 'bg-[#2a2d31]' : ''
-                      }`}
-                  >
-                    <img src={`${CHAIN_LOGOS_URL}/pls.png`} className="size-5" />
-                    <div>
-                      <div className="font-semibold text-white">Pulsechain</div>
-                    </div>
-                  </a>
-                )}
-              </MenuItem>
-              <MenuItem>
-                {({ focus }) => (
-                  <a
-                    href="#"
-                    className={`flex items-center gap-2 px-4 py-3 text-sm transition-colors grayscale-100 cursor-pointer ${focus ? 'bg-[#2a2d31]' : ''}`}
-                  >
-                    <img src={`${CHAIN_LOGOS_URL}/base.png`} className="size-5" />
-                    <div>
-                      <div className="font-semibold text-[#666666]">Base</div>
-                    </div>
-                  </a>
-                )}
-              </MenuItem>
-              <MenuItem>
-                {({ focus }) => (
-                  <a
-                    href="#"
-                    className={`flex items-center gap-2 px-4 py-3 text-sm transition-colors  grayscale-100 cursor-pointer ${focus ? 'bg-[#2a2d31]' : ''
-                      }`}
-                  >
-                    <img src={`${CHAIN_LOGOS_URL}/monad.png`} className="size-5" />
-                    <div>
-                      <div className="font-semibold text-[#666666]">Monad</div>
-                    </div>
-                  </a>
-                )}
-              </MenuItem>
-            </MenuItems>
-          </Menu>
+            <PopoverPanel className="top-full right-0 z-50 absolute bg-[#151719] shadow-2xl mt-2 py-2 rounded-lg focus:outline-none w-40">
+              <a
+                href="#"
+                className="flex items-center gap-2 hover:bg-[#2a2d31] px-4 py-3 text-sm transition-colors cursor-pointer"
+              >
+                <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="size-5" />
+                <div>
+                  <div className="font-semibold text-white">BNBChain</div>
+                </div>
+              </a>
+              <a
+                href="#"
+                className="flex items-center gap-2 hover:bg-[#2a2d31] px-4 py-3 text-sm transition-colors"
+              >
+                <img src={`${CHAIN_LOGOS_URL}/pls.png`} className="size-5" />
+                <div>
+                  <div className="font-semibold text-white">Pulsechain</div>
+                </div>
+              </a>
+              <a
+                href="#"
+                className="flex items-center gap-2 hover:bg-[#2a2d31] grayscale-100 px-4 py-3 text-sm transition-colors cursor-pointer"
+              >
+                <img src={`${CHAIN_LOGOS_URL}/base.png`} className="size-5" />
+                <div>
+                  <div className="font-semibold text-[#666666]">Base</div>
+                </div>
+              </a>
+              <a
+                href="#"
+                className="flex items-center gap-2 hover:bg-[#2a2d31] grayscale-100 px-4 py-3 text-sm transition-colors cursor-pointer"
+              >
+                <img src={`${CHAIN_LOGOS_URL}/monad.png`} className="size-5" />
+                <div>
+                  <div className="font-semibold text-[#666666]">Monad</div>
+                </div>
+              </a>
+            </PopoverPanel>
+          </Popover>
         </div>
       </nav>
     </header>

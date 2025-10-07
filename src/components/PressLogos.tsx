@@ -49,7 +49,7 @@ export default function PressLogos() {
                                 <img
                                     src={`${PRESS_LOGOS_URL}/${logo}`}
                                     alt={logo.replace('.png', '').replace(/([A-Z])/g, ' $1').trim()}
-                                    className="w-auto h-16 object-contain hover:scale-110 transition-all duration-300"
+                                    className="w-auto h-24 object-contain hover:scale-110 transition-all duration-300"
                                 />
                             </div>
                         ))}
@@ -73,7 +73,7 @@ export default function PressLogos() {
                                 <img
                                     src={`${PRESS_LOGOS_URL}/${logo}`}
                                     alt={logo.replace('.png', '').replace(/([A-Z])/g, ' $1').trim()}
-                                    className="w-auto h-16 object-contain hover:scale-110 transition-all duration-300"
+                                    className="w-auto h-24 object-contain hover:scale-110 transition-all duration-300"
                                 />
                             </div>
                         ))}
