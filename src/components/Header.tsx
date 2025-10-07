@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Button, Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { ChevronRightIcon } from '@heroicons/react/24/outline';
 import { FaPlus } from "react-icons/fa6";
@@ -6,13 +7,23 @@ import { LuLayoutGrid } from "react-icons/lu";
 import { SiDiscord, SiGitbook, SiTelegram, SiX, SiYoutube } from "react-icons/si";
 
 import { CHAIN_LOGOS_URL } from '../consts/Link';
+import TermsOfService from './TermsOfService';
 
 interface HeaderProps {
   onWatchVideoClick: () => void;
 }
 
 export default function Header({ onWatchVideoClick }: HeaderProps) {
+  const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
+
   return (
+    <>
+      {/* Terms of Service Modal */}
+      <TermsOfService 
+        isOpen={isTermsModalOpen} 
+        onClose={() => setIsTermsModalOpen(false)} 
+      />
+    
     <header className="top-0 right-0 left-0 z-100 fixed bg-gradient-to-b from-black via-black/80 to-transparent px-4 md:px-8 py-4">
       <nav className="flex justify-between items-center mx-auto max-w-[1440px]">
         {/* Logo */}
@@ -248,16 +259,16 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                     <div className="text-gray-500 text-xs">Marketing</div>
                   </div>
                 </a>
-                <a
-                  href="#"
-                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                <button
+                  onClick={() => setIsTermsModalOpen(true)}
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors"
                 >
                   <img src={`/assets/imgs/icons/tos.png`} alt="Terms of service" className="mr-3 w-5 h-5 text-gray-600" />
                   <div>
                     <div className="font-bold text-gray-900">Terms of service</div>
                     <div className="text-gray-500 text-xs">Sign up</div>
                   </div>
-                </a>
+                </button>
               </PopoverPanel>
             </Popover>
           </div>
@@ -318,5 +329,6 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
         </div>
       </nav>
     </header>
+    </>
   )
 }
