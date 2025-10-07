@@ -31,7 +31,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
             <span>Watch video</span>
           </button>
 
-          <a href="#" className="flex items-center space-x-1 font-alata font-normal text-gray-300 hover:text-white transition-colors">
+          <a href="https://docs.playmafia.io" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-1 font-alata font-normal text-gray-300 hover:text-white transition-colors">
             <SiGitbook className="w-4 h-4 text-[#545454]" />
             <span>Documentation</span>
           </a>
@@ -44,10 +44,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
               </PopoverButton>
 
               <PopoverPanel className="top-full left-0 z-50 absolute bg-white shadow-lg mt-2 py-2 border border-gray-200 rounded-lg focus:outline-none w-48">
-                <a
-                  href="#"
-                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
-                >
+                <div className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors">
                   <div className="flex items-center">
                     <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="mr-3 w-5 h-5" />
                   </div>
@@ -58,11 +55,8 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                       <span className="text-gray-500 text-xs">Live</span>
                     </div>
                   </div>
-                </a>
-                <a
-                  href="#"
-                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
-                >
+                </div>
+                <div className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors">
                   <div className="flex items-center">
                     <img src={`${CHAIN_LOGOS_URL}/pls.png`} className="mr-3 w-5 h-5" />
                   </div>
@@ -74,11 +68,8 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                       <span className="text-gray-500 text-xs">Live</span>
                     </div>
                   </div>
-                </a>
-                <a
-                  href="#"
-                  className="flex items-center hover:bg-gray-50 grayscale px-4 py-3 text-sm transition-colors"
-                >
+                </div>
+                <div className="flex items-center hover:bg-gray-50 grayscale px-4 py-3 text-sm transition-colors">
                   <div className="flex items-center">
                     <img src={`${CHAIN_LOGOS_URL}/base.png`} className="mr-3 w-5 h-5" />
                   </div>
@@ -90,11 +81,8 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                       <span className="text-gray-500 text-xs">Pending</span>
                     </div>
                   </div>
-                </a>
-                <a
-                  href="#"
-                  className="flex items-center hover:bg-gray-50 grayscale px-4 py-3 text-sm transition-colors"
-                >
+                </div>
+                <div className="flex items-center hover:bg-gray-50 grayscale px-4 py-3 text-sm transition-colors">
                   <div className="flex items-center">
                     <img src={`${CHAIN_LOGOS_URL}/monad.png`} className="mr-3 w-5 h-5" />
                   </div>
@@ -106,7 +94,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                       <span className="text-gray-500 text-xs">Pending</span>
                     </div>
                   </div>
-                </a>
+                </div>
               </PopoverPanel>
             </Popover>
           </div>
@@ -120,7 +108,9 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
 
               <PopoverPanel className="top-full left-0 z-50 absolute bg-white shadow-lg mt-2 py-2 border border-gray-200 rounded-lg focus:outline-none w-48">
                 <a
-                  href="#"
+                  href="https://dune.com/playmafia_team/playmafia"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
                 >
                   <div className="flex items-center">
@@ -131,10 +121,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                     <div className="text-gray-500 text-xs">Dune Analytics</div>
                   </div>
                 </a>
-                <a
-                  href="#"
-                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
-                >
+                <div className="flex items-center hover:bg-gray-50 opacity-50 px-4 py-3 text-sm transition-colors cursor-not-allowed">
                   <div className="flex items-center">
                     <img src={`${CHAIN_LOGOS_URL}/base.png`} className="mr-3 w-5 h-5" />
                   </div>
@@ -142,11 +129,8 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                     <div className="font-bold text-gray-900">BASE</div>
                     <div className="text-gray-500 text-xs">Dune Analytics</div>
                   </div>
-                </a>
-                <a
-                  href="#"
-                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
-                >
+                </div>
+                <div className="flex items-center hover:bg-gray-50 opacity-50 px-4 py-3 text-sm transition-colors cursor-not-allowed">
                   <div className="flex items-center">
                     <img src={`${CHAIN_LOGOS_URL}/monad.png`} className="mr-3 w-5 h-5" />
                   </div>
@@ -154,7 +138,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                     <div className="font-bold text-gray-900">Monad</div>
                     <div className="text-gray-500 text-xs">Dune Analytics</div>
                   </div>
-                </a>
+                </div>
               </PopoverPanel>
             </Popover>
           </div>
@@ -169,7 +153,9 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
 
               <PopoverPanel className="top-full right-0 z-50 absolute bg-white shadow-lg mt-2 py-2 border border-gray-200 rounded-lg focus:outline-none w-56">
                 <a
-                  href="#"
+                  href="https://discord.gg/3Z5rkemZ"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
                 >
                   <SiDiscord className="mr-3 w-5 h-5 text-[#5865F2]" />
@@ -178,18 +164,17 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                     <div className="text-gray-500 text-xs">Community server</div>
                   </div>
                 </a>
-                <a
-                  href="#"
-                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
-                >
+                <div className="flex items-center hover:bg-gray-50 opacity-50 px-4 py-3 text-sm transition-colors cursor-not-allowed">
                   <SiYoutube className="mr-3 w-5 h-5 text-[#FF0000]" />
                   <div>
                     <div className="font-semibold text-gray-900">Youtube</div>
-                    <div className="text-gray-500 text-xs">Streams and videos</div>
+                    <div className="text-gray-500 text-xs">Coming soon</div>
                   </div>
-                </a>
+                </div>
                 <a
-                  href="#"
+                  href="https://t.me/playmafiaio"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
                 >
                   <SiTelegram className="mr-3 w-5 h-5 text-[#0088CC]" />
@@ -198,16 +183,18 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                     <div className="text-gray-500 text-xs">Official support</div>
                   </div>
                 </a>
-                <a
-                  href="#"
-                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
-                >
-                  <SiX className="mr-3 w-5 h-5 text-[#000000]" />
-                  <div>
-                    <div className="font-semibold text-gray-900">X</div>
-                    <div className="text-gray-500 text-xs">Game updates</div>
-                  </div>
-                </a>
+                 <a
+                   href="https://x.com/Playmafia_io"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                 >
+                   <SiX className="mr-3 w-5 h-5 text-[#000000]" />
+                   <div>
+                     <div className="font-semibold text-gray-900">X</div>
+                     <div className="text-gray-500 text-xs">Game updates</div>
+                   </div>
+                 </a>
               </PopoverPanel>
             </Popover>
           </div>
