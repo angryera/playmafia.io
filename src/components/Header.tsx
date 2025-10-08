@@ -11,6 +11,7 @@ import TermsOfService from './modals/TermsOfService';
 import Updates from './modals/Updates';
 import GameSupport from './modals/GameSupport';
 import PressKit from './modals/PressKit';
+import NewPlayer from './modals/NewPlayer';
 
 interface HeaderProps {
   onWatchVideoClick: () => void;
@@ -21,6 +22,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
   const [isUpdatesModalOpen, setIsUpdatesModalOpen] = useState(false);
   const [isGameSupportModalOpen, setIsGameSupportModalOpen] = useState(false);
   const [isPressKitModalOpen, setIsPressKitModalOpen] = useState(false);
+  const [isNewPlayerModalOpen, setIsNewPlayerModalOpen] = useState(false);
 
   return (
     <>
@@ -46,6 +48,12 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
       <PressKit 
         isOpen={isPressKitModalOpen} 
         onClose={() => setIsPressKitModalOpen(false)} 
+      />
+      
+      {/* New Player Modal */}
+      <NewPlayer 
+        isOpen={isNewPlayerModalOpen} 
+        onClose={() => setIsNewPlayerModalOpen(false)} 
       />
     
     <header className="top-0 right-0 left-0 z-100 fixed bg-gradient-to-b from-black via-black/80 to-transparent px-4 md:px-8 py-4">
@@ -298,7 +306,10 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
           </div>
         </div>
 
-        <Button className="flex items-center gap-2 space-x-2 bg-gradient-to-b from-[#47a87d] hover:from-[#47a87d]/90 to-[#58d1c9] hover:to-[#58d1c9]/90 px-6 py-2 rounded-lg h-full font-semibold transition-all duration-200 cursor-pointer">
+        <Button 
+          onClick={() => setIsNewPlayerModalOpen(true)}
+          className="flex items-center gap-2 space-x-2 bg-gradient-to-b from-[#47a87d] hover:from-[#47a87d]/90 to-[#58d1c9] hover:to-[#58d1c9]/90 px-6 py-2 rounded-lg h-full font-semibold transition-all duration-200 cursor-pointer"
+        >
           <FaPlus className="w-4 h-4" />
           New Player
         </Button>

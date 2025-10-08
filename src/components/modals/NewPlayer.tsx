@@ -1,0 +1,330 @@
+import { useState, useEffect } from 'react';
+import { XMarkIcon, ChevronDownIcon, CheckIcon } from '@heroicons/react/24/outline';
+import { Listbox, ListboxButton, ListboxOptions, ListboxOption, Field, Input, Checkbox } from '@headlessui/react';
+import { CHAIN_LOGOS_URL } from '../../consts/Link';
+import { findFlagUrlByIso2Code } from 'country-flags-svg-v2';
+
+interface NewPlayerProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
+  const [selectedBlockchain, setSelectedBlockchain] = useState<{ id: string, name: string, logo: string, disabled?: boolean } | null>(null);
+  const [characterName, setCharacterName] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState<{ id: string, name: string, flag: string } | null>(null);
+  const [selectedGender, setSelectedGender] = useState<{ id: string, name: string } | null>(null);
+  const [acceptTerms, setAcceptTerms] = useState(false);
+
+  const blockchainOptions = [
+    { id: 'bnb', name: 'BNB Chain', logo: `${CHAIN_LOGOS_URL}/bnb.png` },
+    { id: 'pulsechain', name: 'Pulsechain', logo: `${CHAIN_LOGOS_URL}/pls.png` },
+    { id: 'base', name: 'BASE (Coming Soon)', logo: `${CHAIN_LOGOS_URL}/base.png`, disabled: true },
+    { id: 'monad', name: 'Monad (Coming Soon)', logo: `${CHAIN_LOGOS_URL}/monad.png`, disabled: true },
+  ];
+
+  const countryOptions = [
+    { id: 'us', name: 'United States', flag: findFlagUrlByIso2Code('US') },
+    { id: 'gb', name: 'United Kingdom', flag: findFlagUrlByIso2Code('GB') },
+    { id: 'ca', name: 'Canada', flag: findFlagUrlByIso2Code('CA') },
+    { id: 'au', name: 'Australia', flag: findFlagUrlByIso2Code('AU') },
+    { id: 'de', name: 'Germany', flag: findFlagUrlByIso2Code('DE') },
+    { id: 'fr', name: 'France', flag: findFlagUrlByIso2Code('FR') },
+    { id: 'jp', name: 'Japan', flag: findFlagUrlByIso2Code('JP') },
+    { id: 'kr', name: 'South Korea', flag: findFlagUrlByIso2Code('KR') },
+    { id: 'other', name: 'Other', flag: '🌐' },
+  ];
+
+  const genderOptions = [
+    { id: 'male', name: 'Male' },
+    { id: 'female', name: 'Female' },
+  ];
+
+  // Disable body scroll when modal is open
+  useEffect(() => {
+    if (isOpen) {
+      // Save current scroll position
+      const scrollY = window.scrollY;
+
+      // Apply styles to prevent scrolling
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.width = '100%';
+      document.body.style.overflow = 'hidden';
+
+      return () => {
+        // Restore scroll position and re-enable scrolling
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.width = '';
+        document.body.style.overflow = '';
+        window.scrollTo(0, scrollY);
+      };
+    }
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms) {
+      return;
+    }
+    // Handle form submission
+    console.log('Creating new player:', {
+      blockchain: selectedBlockchain.id,
+      name: characterName,
+      country: selectedCountry.id,
+      gender: selectedGender.id
+    });
+    onClose();
+  };
+
+  return (
+    <div className="z-[9999] fixed inset-0 overflow-hidden">
+      <div className="flex justify-center items-center min-h-full">
+        {/* Backdrop */}
+        <div
+          className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+          onClick={onClose}
+        />
+
+        {/* Modal Content */}
+        <div className="relative flex shadow-2xl border-[#262626] border-2 rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden">
+          {/* Left Side - Image */}
+          <div className="relative w-1/2 min-h-[480px]">
+            <img
+              src="https://play-mafia.sfo3.cdn.digitaloceanspaces.com/bgs/riding-donkey.jpg"
+              alt="Character riding donkey"
+              className="w-full h-full object-cover"
+            />
+            {/* Free to play badge */}
+            <div className="top-6 left-6 absolute bg-black/80 backdrop-blur-sm px-4 py-2 rounded-full">
+              <div className="flex items-center space-x-2">
+                <img src={'/assets/imgs/icons/currency.png'} className="mr-3 w-5 h-5" />
+                <span className="font-medium text-white text-sm">Free to play</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Side - Form */}
+          <div className="relative flex flex-col justify-center bg-[#191919] p-12 w-1/2">
+            {/* Close button */}
+            <button
+              onClick={onClose}
+              className="top-6 right-6 absolute text-gray-400 hover:text-white transition-colors"
+            >
+              <XMarkIcon className="w-6 h-6" />
+            </button>
+
+            {/* Form Content */}
+            <div className="space-y-8">
+              <div className="text-center">
+                <p className="mb-2 text-gray-400 text-sm">Get ready for your journey</p>
+                <h2 className="font-bold text-white text-3xl">Who will you become ?</h2>
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Blockchain Selection */}
+                <Field>
+                  <Listbox value={selectedBlockchain} onChange={setSelectedBlockchain}>
+                    <div className="relative">
+                      <ListboxButton className="bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm text-left transition-colors cursor-pointer">
+                        <div className="flex items-center">
+                          {selectedBlockchain ? (
+                            <>
+                              <img src={selectedBlockchain.logo} alt={selectedBlockchain.name} className="mr-3 w-5 h-5" />
+                              <span className="text-white">{selectedBlockchain.name}</span>
+                            </>
+                          ) : (
+                            <span className="text-gray-500">Select blockchain</span>
+                          )}
+                        </div>
+                        <img src="/assets/imgs/icons/new-player/chains.png" alt="Blockchain" className="top-1/2 left-3 absolute w-4 h-4 -translate-y-1/2 transform" />
+                        <ChevronDownIcon className="top-1/2 right-3 absolute w-5 h-5 text-gray-400 -translate-y-1/2 pointer-events-none transform" />
+                      </ListboxButton>
+
+                      <ListboxOptions className="z-[9999] absolute bg-[#020202] shadow-lg mt-1 rounded-lg focus:outline-none w-full max-h-60 overflow-auto">
+                        {blockchainOptions.map((option) => (
+                          <ListboxOption
+                            key={option.id}
+                            value={option}
+                            disabled={option.disabled}
+                            className={({ focus, selected, disabled }) =>
+                              `relative cursor-pointer select-none py-3 px-4 text-sm transition-colors ${disabled
+                                ? 'text-gray-500 cursor-not-allowed'
+                                : focus
+                                  ? 'bg-gray-600 text-white'
+                                  : 'text-white hover:bg-gray-700'
+                              } ${selected ? 'bg-gray-600' : ''}`
+                            }
+                          >
+                            {({ selected }) => (
+                              <div className="flex justify-between items-center">
+                                <div className="flex items-center">
+                                  <img src={option.logo} alt={option.name} className={`w-5 h-5 mr-3 ${option.disabled ? 'grayscale' : ''}`} />
+                                  <span className={selected ? 'font-medium' : 'font-normal'}>
+                                    {option.name}
+                                  </span>
+                                </div>
+                                {selected && (
+                                  <CheckIcon className="w-4 h-4 text-green-500" />
+                                )}
+                              </div>
+                            )}
+                          </ListboxOption>
+                        ))}
+                      </ListboxOptions>
+                    </div>
+                  </Listbox>
+                </Field>
+
+                {/* Character Name */}
+                <Field>
+                  <div className="relative">
+                    <Input
+                      type="text"
+                      value={characterName}
+                      onChange={(e) => setCharacterName(e.target.value)}
+                      placeholder="Type character name"
+                      className="bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm transition-colors placeholder-gray-500"
+                      maxLength={20}
+                    />
+                    <img src="/assets/imgs/icons/new-player/user.png" alt="User" className="top-1/2 left-3 absolute w-4 h-4 -translate-y-1/2 transform" />
+                  </div>
+                </Field>
+
+                {/* Country Selection */}
+                <Field>
+                  <Listbox value={selectedCountry} onChange={setSelectedCountry}>
+                    <div className="relative">
+                      <ListboxButton className="bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm text-left transition-colors cursor-pointer">
+                        <div className="flex items-center">
+                          {selectedCountry ? (
+                            <>
+                              {selectedCountry.id === 'other' ? (
+                                <span className="mr-3 text-lg">{selectedCountry.flag}</span>
+                              ) : (
+                                <img src={selectedCountry.flag} alt={selectedCountry.name} className="mr-3 w-5 h-5" />
+                              )}
+                              <span className="text-white">{selectedCountry.name}</span>
+                            </>
+                          ) : (
+                            <span className="text-gray-500">Select country</span>
+                          )}
+                        </div>
+                        <img src="/assets/imgs/icons/new-player/globe.png" alt="Country" className="top-1/2 left-3 absolute w-4 h-4 -translate-y-1/2 transform" />
+                        <ChevronDownIcon className="top-1/2 right-3 absolute w-5 h-5 text-gray-400 -translate-y-1/2 pointer-events-none transform" />
+                      </ListboxButton>
+                      <ListboxOptions className="z-[9999] absolute bg-[#020202] shadow-lg mt-1 rounded-lg focus:outline-none w-full max-h-50 overflow-auto">
+                        {countryOptions.map((option) => (
+                          <ListboxOption
+                            key={option.id}
+                            value={option}
+                            className={({ focus, selected }) =>
+                              `relative cursor-pointer select-none py-3 px-4 text-sm transition-colors ${focus ? 'bg-gray-600 text-white' : 'text-white hover:bg-gray-700'
+                              } ${selected ? 'bg-gray-600' : ''}`
+                            }
+                          >
+                            {({ selected }) => (
+                              <div className="flex justify-between items-center">
+                                <div className="flex items-center">
+                                  {option.id === 'other' ? (
+                                    <span className="mr-3 text-lg">{option.flag}</span>
+                                  ) : (
+                                    <img src={option.flag} alt={option.name} className="mr-3 w-5 h-5" />
+                                  )}
+                                  <span className={selected ? 'font-medium' : 'font-normal'}>
+                                    {option.name}
+                                  </span>
+                                </div>
+                                {selected && (
+                                  <CheckIcon className="w-4 h-4 text-green-500" />
+                                )}
+                              </div>
+                            )}
+                          </ListboxOption>
+                        ))}
+                      </ListboxOptions>
+                    </div>
+                  </Listbox>
+                </Field>
+
+                {/* Gender Selection */}
+                <Field>
+                  <Listbox value={selectedGender} onChange={setSelectedGender}>
+                    <div className="relative">
+                      <ListboxButton className="bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm text-left transition-colors cursor-pointer">
+                        <span className={selectedGender ? 'text-white' : 'text-gray-500'}>
+                          {selectedGender ? selectedGender.name : 'Select gender'}
+                        </span>
+                        <img src="/assets/imgs/icons/new-player/gender.png" alt="Gender" className="top-1/2 left-3 absolute w-4 h-4 -translate-y-1/2 transform" />
+                        <ChevronDownIcon className="top-1/2 right-3 absolute w-5 h-5 text-gray-400 -translate-y-1/2 pointer-events-none transform" />
+                      </ListboxButton>
+                      <ListboxOptions className="z-[9999] absolute bg-[#020202] shadow-lg mt-1 rounded-lg focus:outline-none w-full max-h-60 overflow-auto">
+                        {genderOptions.map((option) => (
+                          <ListboxOption
+                            key={option.id}
+                            value={option}
+                            className={({ focus, selected }) =>
+                              `relative cursor-pointer select-none py-3 px-4 text-sm transition-colors ${focus ? 'bg-gray-600 text-white' : 'text-white hover:bg-gray-700'
+                              } ${selected ? 'bg-gray-600' : ''}`
+                            }
+                          >
+                            {({ selected }) => (
+                              <div className="flex justify-between items-center">
+                                <span className={selected ? 'font-medium' : 'font-normal'}>
+                                  {option.name}
+                                </span>
+                                {selected && (
+                                  <CheckIcon className="w-4 h-4 text-green-500" />
+                                )}
+                              </div>
+                            )}
+                          </ListboxOption>
+                        ))}
+                      </ListboxOptions>
+                    </div>
+                  </Listbox>
+                </Field>
+
+                {/* Terms Checkbox */}
+                <Field className="flex items-start space-x-3">
+                  <Checkbox
+                    checked={acceptTerms}
+                    onChange={setAcceptTerms}
+                    className="group block bg-[#2a2a2a] data-[checked]:bg-green-500 mt-1 border border-gray-600 data-[checked]:border-green-500 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-[#191919] focus-visible:ring-offset-2 size-4"
+                  >
+                    <CheckIcon className="hidden group-data-[checked]:block fill-white size-3" />
+                  </Checkbox>
+                  <label className="text-gray-300 text-sm">
+                    I accept the{' '}
+                    <button
+                      type="button"
+                      className="text-green-400 hover:text-green-300 underline"
+                      onClick={() => {
+                        // This could open terms modal or navigate to terms page
+                        console.log('Open Terms & Conditions');
+                      }}
+                    >
+                      Terms & Conditions
+                    </button>
+                  </label>
+                </Field>
+
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  disabled={!selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms}
+                  className="bg-gradient-to-r from-green-500 hover:from-green-600 disabled:from-gray-600 to-green-600 hover:to-green-700 disabled:to-gray-700 px-6 py-3 rounded-lg w-full font-semibold text-white transition-all duration-200 disabled:cursor-not-allowed"
+                >
+                  Let's begin
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
