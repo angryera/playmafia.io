@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import AnimatedText from '../components/AnimatedText'
 import Header from '../components/Header'
 import PressLogos from '../components/PressLogos'
-import VideoPopup from '../components/VideoPopup'
+import VideoPopup from '../components/modals/VideoPopup'
 import { BUTTON_GRADIENTS, SLIDES_DATA } from '../consts/Slides'
 
 // Configuration constants
@@ -29,7 +29,6 @@ export default function HomePage() {
 
   // Reset animations when slide changes
   useEffect(() => {
-    console.log('Slide changed - currentSlideIndex:', currentSlideIndex, 'slide data:', slides[currentSlideIndex])
     setAnimationTrigger(prev => prev + 1)
   }, [currentSlideIndex, slides])
 

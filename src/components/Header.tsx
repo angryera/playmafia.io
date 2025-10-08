@@ -7,7 +7,10 @@ import { LuLayoutGrid } from "react-icons/lu";
 import { SiDiscord, SiGitbook, SiTelegram, SiX, SiYoutube } from "react-icons/si";
 
 import { CHAIN_LOGOS_URL } from '../consts/Link';
-import TermsOfService from './TermsOfService';
+import TermsOfService from './modals/TermsOfService';
+import Updates from './modals/Updates';
+import GameSupport from './modals/GameSupport';
+import PressKit from './modals/PressKit';
 
 interface HeaderProps {
   onWatchVideoClick: () => void;
@@ -15,6 +18,9 @@ interface HeaderProps {
 
 export default function Header({ onWatchVideoClick }: HeaderProps) {
   const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
+  const [isUpdatesModalOpen, setIsUpdatesModalOpen] = useState(false);
+  const [isGameSupportModalOpen, setIsGameSupportModalOpen] = useState(false);
+  const [isPressKitModalOpen, setIsPressKitModalOpen] = useState(false);
 
   return (
     <>
@@ -22,6 +28,24 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
       <TermsOfService 
         isOpen={isTermsModalOpen} 
         onClose={() => setIsTermsModalOpen(false)} 
+      />
+      
+      {/* Updates Modal */}
+      <Updates 
+        isOpen={isUpdatesModalOpen} 
+        onClose={() => setIsUpdatesModalOpen(false)} 
+      />
+      
+      {/* Game Support Modal */}
+      <GameSupport 
+        isOpen={isGameSupportModalOpen} 
+        onClose={() => setIsGameSupportModalOpen(false)} 
+      />
+      
+      {/* Press Kit Modal */}
+      <PressKit 
+        isOpen={isPressKitModalOpen} 
+        onClose={() => setIsPressKitModalOpen(false)} 
       />
     
     <header className="top-0 right-0 left-0 z-100 fixed bg-gradient-to-b from-black via-black/80 to-transparent px-4 md:px-8 py-4">
@@ -219,26 +243,26 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
               </PopoverButton>
 
               <PopoverPanel className="top-full right-0 z-50 absolute bg-white shadow-lg mt-2 py-2 border border-gray-200 rounded-lg focus:outline-none w-50">
-                <a
-                  href="#"
-                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                <button
+                  onClick={() => setIsGameSupportModalOpen(true)}
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors"
                 >
                   <img src={`/assets/imgs/icons/game_support.png`} alt="Game Support" className="mr-3 w-5 h-5 text-gray-600" />
                   <div>
                     <div className="font-bold text-gray-900">Game Support</div>
                     <div className="text-gray-500 text-xs">Open portal</div>
                   </div>
-                </a>
-                <a
-                  href="#"
-                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                </button>
+                <button
+                  onClick={() => setIsUpdatesModalOpen(true)}
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors"
                 >
                   <img src={`/assets/imgs/icons/updates.png`} alt="Updates" className="mr-3 w-5 h-5 text-gray-600" />
                   <div>
                     <div className="font-bold text-gray-900">Updates</div>
                     <div className="text-gray-500 text-xs">Change log</div>
                   </div>
-                </a>
+                </button>
                 <a
                   href="#"
                   className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
@@ -249,16 +273,16 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                     <div className="text-gray-500 text-xs">Future</div>
                   </div>
                 </a>
-                <a
-                  href="#"
-                  className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                <button
+                  onClick={() => setIsPressKitModalOpen(true)}
+                  className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors"
                 >
                   <img src={`/assets/imgs/icons/presskit.png`} alt="Press kit" className="mr-3 w-5 h-5 text-gray-600" />
                   <div>
                     <div className="font-bold text-gray-900">Press kit</div>
                     <div className="text-gray-500 text-xs">Marketing</div>
                   </div>
-                </a>
+                </button>
                 <button
                   onClick={() => setIsTermsModalOpen(true)}
                   className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors"

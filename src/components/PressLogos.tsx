@@ -28,7 +28,7 @@ export default function PressLogos() {
     const secondRow = [...PRESS_LOGOS.slice().reverse(), ...PRESS_LOGOS.slice().reverse()]
 
     return (
-        <section className="bg-black/20 backdrop-blur-sm py-10">
+        <section className="bg-black/20 backdrop-blur-sm pt-5 pb-20">
             <div className="mx-auto w-full max-w-full">
                 <div className="mb-12 text-center">
                     <h2 className="font-bold text-white text-2xl md:text-3xl">
