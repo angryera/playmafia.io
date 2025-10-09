@@ -107,7 +107,7 @@ export default function HomePage() {
   return (
     <>
       <Header onWatchVideoClick={openVideoPopup} />
-      <div className="relative h-[90vh] sm:h-[85vh] md:h-[85vh] overflow-hidden">
+      <div className="relative h-[70vh] sm:h-[85vh] md:h-[85vh] overflow-hidden">
         {/* Background Image Carousel */}
         <div className="absolute inset-0">
           {slides.map((slide, index) => (
