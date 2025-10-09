@@ -3,6 +3,7 @@ import { XMarkIcon, ChevronDownIcon, CheckIcon } from '@heroicons/react/24/outli
 import { Listbox, ListboxButton, ListboxOptions, ListboxOption, Field, Input, Checkbox } from '@headlessui/react';
 import { CHAIN_LOGOS_URL } from '../../consts/Link';
 import { findFlagUrlByIso2Code } from 'country-flags-svg-v2';
+import { useWallet } from '../../hooks/useWallet';
 
 interface NewPlayerProps {
   isOpen: boolean;
@@ -15,6 +16,9 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   const [selectedCountry, setSelectedCountry] = useState<{ id: string, name: string, flag: string } | null>(null);
   const [selectedGender, setSelectedGender] = useState<{ id: string, name: string } | null>(null);
   const [acceptTerms, setAcceptTerms] = useState(false);
+
+  // Wallet connection
+  const { isConnected, isConnecting, connectWallet } = useWallet();
 
   const blockchainOptions = [
     { id: 'bnb', name: 'BNB Chain', logo: `${CHAIN_LOGOS_URL}/bnb.png` },
@@ -67,7 +71,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms) {
+    if (!isConnected || !selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms) {
       return;
     }
     // Handle form submission
@@ -78,6 +82,10 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
       gender: selectedGender.id
     });
     onClose();
+  };
+
+  const handleConnectWallet = () => {
+    connectWallet();
   };
 
   return (
@@ -288,38 +296,61 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                   </Listbox>
                 </Field>
 
-                {/* Terms Checkbox */}
-                <Field className="flex items-start space-x-3">
-                  <Checkbox
-                    checked={acceptTerms}
-                    onChange={setAcceptTerms}
-                    className="group block bg-[#2a2a2a] data-[checked]:bg-green-500 mt-1 border border-gray-600 data-[checked]:border-green-500 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-[#191919] focus-visible:ring-offset-2 size-4"
-                  >
-                    <CheckIcon className="hidden group-data-[checked]:block fill-white size-3" />
-                  </Checkbox>
-                  <label className="text-gray-300 text-sm">
-                    I accept the{' '}
-                    <button
-                      type="button"
-                      className="text-green-400 hover:text-green-300 underline"
-                      onClick={() => {
-                        // This could open terms modal or navigate to terms page
-                        console.log('Open Terms & Conditions');
-                      }}
+                {/* Wallet Connection Section */}
+                <div className="flex justify-between items-center space-y-4">
+                  {/* Terms Checkbox */}
+                  <Field className="flex justify-center items-center gap-1 mb-0">
+                    <Checkbox
+                      checked={acceptTerms}
+                      onChange={setAcceptTerms}
+                      className="group block bg-[#2a2a2a] data-[checked]:bg-green-500 border border-gray-600 data-[checked]:border-green-500 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-[#191919] focus-visible:ring-offset-2 size-4"
                     >
-                      Terms & Conditions
-                    </button>
-                  </label>
-                </Field>
+                      <CheckIcon className="hidden group-data-[checked]:block size-3" />
+                    </Checkbox>
 
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  disabled={!selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms}
-                  className="bg-gradient-to-r from-green-500 hover:from-green-600 disabled:from-gray-600 to-green-600 hover:to-green-700 disabled:to-gray-700 px-6 py-3 rounded-lg w-full font-semibold text-white transition-all duration-200 disabled:cursor-not-allowed"
-                >
-                  Let's begin
-                </button>
+                    <label className="text-gray-300 text-xs whitespace-nowrap">
+                      I accept the{' '}
+                      <button
+                        type="button"
+                        className="text-green-400 hover:text-green-300 underline"
+                        onClick={() => {
+                          // This could open terms modal or navigate to terms page
+                          console.log('Open Terms & Conditions');
+                        }}
+                      >
+                        Terms & Conditions
+                      </button>
+                    </label>
+                  </Field>
+
+                  {/* Wallet Connection Status */}
+                  <div className="flex justify-center items-center gap-1">
+                    <div className={`w-3 h-3 rounded-full ${isConnected ? 'bg-green-500' : 'bg-red-500'}`}></div>
+                    <span className={`text-xs whitespace-nowrap ${isConnected ? 'text-green-400' : 'text-red-400'}`}>
+                      {isConnected ? 'Wallet connected' : 'Wallet not connected'}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Action Button */}
+                {!isConnected ? (
+                  <button
+                    type="button"
+                    onClick={handleConnectWallet}
+                    disabled={isConnecting || !acceptTerms}
+                    className="bg-gradient-to-r from-green-500 hover:from-green-600 disabled:from-gray-600 to-green-600 hover:to-green-700 disabled:to-gray-700 px-6 py-3 rounded-lg w-full font-semibold text-white transition-all duration-200 cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    {isConnecting ? 'Connecting...' : 'Connect wallet'}
+                  </button>
+                ) : (
+                  <button
+                    type="submit"
+                    disabled={!selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms}
+                    className="bg-gradient-to-r from-green-500 hover:from-green-600 disabled:from-gray-600 to-green-600 hover:to-green-700 disabled:to-gray-700 px-6 py-3 rounded-lg w-full font-semibold text-white transition-all duration-200 cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    Create player
+                  </button>
+                )}
               </form>
             </div>
           </div>
