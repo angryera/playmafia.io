@@ -107,7 +107,7 @@ export default function HomePage() {
   return (
     <>
       <Header onWatchVideoClick={openVideoPopup} />
-      <div className="relative h-[85vh] overflow-hidden">
+      <div className="relative h-[90vh] sm:h-[85vh] md:h-[85vh] overflow-hidden">
         {/* Background Image Carousel */}
         <div className="absolute inset-0">
           {slides.map((slide, index) => (
@@ -125,7 +125,7 @@ export default function HomePage() {
                 {/* Dark overlay for text readability */}
                 <div className="absolute inset-0"
                   style={{
-                    background: "linear-gradient(126deg,rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.8) 30%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0) 100%)"
+                    background: "linear-gradient(126deg,rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.85) 30%, rgba(0, 0, 0, 0.4) 50%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0) 100%)"
                   }}
                 ></div>
 
@@ -140,13 +140,13 @@ export default function HomePage() {
 
         {/* Content Overlay */}
         <div className="z-10 relative flex items-center h-full">
-          <div className="mx-auto px-4 md:px-8 w-full max-w-[1440px]">
-            <div className="max-w-xl">
+          <div className="mx-auto px-4 sm:px-6 md:px-8 w-full max-w-[1440px]">
+            <div className="max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl">
               <AnimatedText
                 key={`title-${currentSlideIndex}-${animationTrigger}`}
                 text={slides[currentSlideIndex]?.title || ''}
                 tag="h1"
-                className="mb-6 font-bold text-4xl md:text-5xl leading-tight"
+                className="mb-4 sm:mb-5 md:mb-6 font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight"
                 splitType="chars"
                 delay={50}
                 duration={0.8}
@@ -160,7 +160,7 @@ export default function HomePage() {
                 key={`subtitle-${currentSlideIndex}-${animationTrigger}`}
                 text={slides[currentSlideIndex]?.subtitle || ''}
                 tag="p"
-                className="mb-8 text-gray-300 text-lg md:text-xl leading-relaxed"
+                className="mb-6 sm:mb-7 md:mb-8 text-gray-300 text-lg sm:text-xl md:text-2xl lg:text-2xl leading-relaxed"
                 splitType="words"
                 delay={30}
                 animationDelay={1200} // Wait 1.2s for title to mostly complete
@@ -170,7 +170,7 @@ export default function HomePage() {
                 ease="power2.out"
                 trigger={animationTrigger}
               />
-              <Button className={`${getButtonGradient(slides[currentSlideIndex]?.buttonColor || 'red')} shadow-2xl px-8 py-4 rounded-lg font-bold text-lg transition-all duration-200 transform cursor-pointer`}>
+              <Button className={`${getButtonGradient(slides[currentSlideIndex]?.buttonColor || 'red')} shadow-2xl px-6 sm:px-7 md:px-8 lg:px-10 py-3 sm:py-3.5 md:py-4 lg:py-5 rounded-lg font-bold text-lg sm:text-xl md:text-xl lg:text-2xl transition-all duration-200 transform cursor-pointer`}>
                 {slides[currentSlideIndex]?.buttonText}
               </Button>
             </div>
@@ -178,13 +178,13 @@ export default function HomePage() {
         </div>
 
         {/* Carousel Navigation Dots - Show 6 dots */}
-        <div className="right-8 bottom-8 z-20 absolute flex items-center bg-black/50 px-4 py-1 rounded-3xl">
-          <div className="flex items-center gap-3">
+        <div className="sm:right-6 md:right-8 bottom-4 sm:bottom-6 md:bottom-8 left-1/2 sm:left-auto z-20 absolute flex items-center bg-black/50 px-3 sm:px-4 py-1 rounded-3xl sm:transform-none -translate-x-1/2 transform">
+          <div className="flex items-center gap-2 sm:gap-2.5 md:gap-3">
             {Array.from({ length: totalDots }, (_, index) => (
               <Button
                 key={index}
                 onClick={() => setCurrentDotIndex(index)}
-                className={`w-3.5 h-3.5 rounded-full transition-all duration-200 ${index === currentDotIndex
+                className={`w-3 sm:w-3.5 h-3 sm:h-3.5 rounded-full transition-all duration-200 ${index === currentDotIndex
                   ? 'bg-white border-[1.5px] border-white'
                   : 'bg-transparent border-[1.5px] border-white'
                   }`}
@@ -193,20 +193,20 @@ export default function HomePage() {
           </div>
 
           {/* Next Button */}
-          <div className="flex justify-center">
+          <div className="flex justify-center ml-1 sm:ml-0">
             <Button
               onClick={moveToNextDot}
-              className="flex justify-center items-center rounded-full w-8 h-8 transition-all duration-200"
+              className="flex justify-center items-center rounded-full w-7 sm:w-8 h-7 sm:h-8 transition-all duration-200"
               title="Next Slide"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 sm:w-6 h-5 sm:h-6">
                 <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
               </svg>
             </Button>
           </div>
         </div>
 
-        <div className="right-0 bottom-0 left-0 absolute bg-gradient-to-t from-black to-transparent h-40"></div>
+        <div className="right-0 bottom-0 left-0 absolute bg-gradient-to-t from-black to-transparent h-32 sm:h-36 md:h-40"></div>
       </div>
 
       <PressLogos />

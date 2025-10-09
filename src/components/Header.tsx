@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button, Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { ChevronRightIcon, Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import { FaPlus } from "react-icons/fa6";
@@ -26,6 +26,20 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
   const [isNewPlayerModalOpen, setIsNewPlayerModalOpen] = useState(false);
   const [isRoadmapModalOpen, setIsRoadmapModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Handle body scroll lock when sidebar is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+
+    // Cleanup on unmount
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isMobileMenuOpen]);
 
   return (
     <>
@@ -392,17 +406,16 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
         {isMobileMenuOpen && (
           <>
             {/* Backdrop */}
-            <div 
+            <div
               className="md:hidden z-40 fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300"
               onClick={() => setIsMobileMenuOpen(false)}
             />
-            
+
             {/* Sidebar */}
-            <div className={`md:hidden fixed top-0 right-0 h-full w-80 bg-black border-l border-[#262626] z-50 transform transition-transform duration-300 ease-in-out ${
-              isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
-            }`}>
+            <div className={`md:hidden fixed top-0 right-0 h-full w-80 bg-[#0f0f0f] border-l border-[#262626] z-50 transform transition-transform duration-300 ease-in-out flex flex-col ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+              }`}>
               {/* Sidebar Header */}
-              <div className="flex justify-between items-center p-6 border-[#262626] border-b">
+              <div className="flex flex-shrink-0 justify-between items-center bg-[#0f0f0f] p-6 border-[#262626] border-b">
                 <div className="flex items-center space-x-3">
                   <img src={`/assets/imgs/logo.png`} alt="Logo" className="border border-[#262626] rounded-full w-8 h-8" />
                   <span className="font-bold text-white text-xl tracking-wider">MAFIA</span>
@@ -416,9 +429,9 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
               </div>
 
               {/* Sidebar Content */}
-              <div className="flex flex-col h-full overflow-y-auto">
-                <div className="flex-1 space-y-6 p-6">
-                  
+              <div className="flex flex-col flex-1 min-h-0">
+                <div className="flex-1 space-y-6 p-6 overflow-y-auto">
+
                   {/* Quick Actions */}
                   <div className="space-y-3">
                     <Button
@@ -435,33 +448,33 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
 
                   {/* Navigation Menu */}
                   <div className="space-y-1">
-                    <h3 className="mb-3 font-semibold text-gray-400 text-xs uppercase tracking-wider">Navigation</h3>
-                    
+                    <h3 className="mb-3 font-semibold text-gray-300 text-xs uppercase tracking-wider">Navigation</h3>
+
                     <button
                       onClick={() => {
                         onWatchVideoClick();
                         setIsMobileMenuOpen(false);
                       }}
-                      className="flex items-center space-x-3 hover:bg-gray-800/50 p-3 rounded-lg w-full text-gray-300 hover:text-white transition-colors"
+                      className="flex items-center space-x-3 hover:bg-gray-700/70 p-3 rounded-lg w-full text-gray-200 hover:text-white transition-colors"
                     >
                       <img src={`/assets/imgs/icons/youtube.png`} alt="Youtube" className="w-5 h-5" />
                       <span>Watch video</span>
                     </button>
 
-                    <a 
-                      href="https://docs.playmafia.io" 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="flex items-center space-x-3 hover:bg-gray-800/50 p-3 rounded-lg w-full text-gray-300 hover:text-white transition-colors"
+                    <a
+                      href="https://docs.playmafia.io"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center space-x-3 hover:bg-gray-700/70 p-3 rounded-lg w-full text-gray-200 hover:text-white transition-colors"
                     >
-                      <SiGitbook className="w-5 h-5 text-[#545454]" />
+                      <SiGitbook className="w-5 h-5 text-[#8a8a8a]" />
                       <span>Documentation</span>
                     </a>
                   </div>
 
                   {/* Blockchains */}
                   <div className="space-y-1">
-                    <h3 className="mb-3 font-semibold text-gray-400 text-xs uppercase tracking-wider">Blockchains</h3>
+                    <h3 className="mb-3 font-semibold text-gray-300 text-xs uppercase tracking-wider">Blockchains</h3>
                     <div className="space-y-1">
                       <div className="flex items-center p-3 rounded-lg">
                         <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="mr-3 w-5 h-5" />
@@ -508,59 +521,59 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
 
                   {/* Analytics */}
                   <div className="space-y-1">
-                    <h3 className="mb-3 font-semibold text-gray-400 text-xs uppercase tracking-wider">Analytics</h3>
+                    <h3 className="mb-3 font-semibold text-gray-300 text-xs uppercase tracking-wider">Analytics</h3>
                     <a
                       href="https://dune.com/playmafia_team/playmafia"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center hover:bg-gray-800/50 p-3 rounded-lg transition-colors"
+                      className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
                     >
                       <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="mr-3 w-5 h-5" />
                       <div className="flex-1">
                         <div className="font-medium text-white text-sm">BNB Chain</div>
-                        <div className="text-gray-400 text-xs">Dune Analytics</div>
+                        <div className="text-gray-300 text-xs">Dune Analytics</div>
                       </div>
                     </a>
                   </div>
 
                   {/* Social */}
                   <div className="space-y-1">
-                    <h3 className="mb-3 font-semibold text-gray-400 text-xs uppercase tracking-wider">Social</h3>
+                    <h3 className="mb-3 font-semibold text-gray-300 text-xs uppercase tracking-wider">Social</h3>
                     <div className="space-y-1">
                       <a
                         href="https://discord.gg/3Z5rkemZ"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center hover:bg-gray-800/50 p-3 rounded-lg transition-colors"
+                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
                       >
                         <SiDiscord className="mr-3 w-5 h-5 text-[#5865F2]" />
                         <div className="flex-1">
                           <div className="font-medium text-white text-sm">Discord</div>
-                          <div className="text-gray-400 text-xs">Community server</div>
+                          <div className="text-gray-300 text-xs">Community server</div>
                         </div>
                       </a>
                       <a
                         href="https://t.me/playmafiaio"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center hover:bg-gray-800/50 p-3 rounded-lg transition-colors"
+                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
                       >
                         <SiTelegram className="mr-3 w-5 h-5 text-[#0088CC]" />
                         <div className="flex-1">
                           <div className="font-medium text-white text-sm">Telegram</div>
-                          <div className="text-gray-400 text-xs">Official support</div>
+                          <div className="text-gray-300 text-xs">Official support</div>
                         </div>
                       </a>
                       <a
                         href="https://x.com/Playmafia_io"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center hover:bg-gray-800/50 p-3 rounded-lg transition-colors"
+                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
                       >
                         <SiX className="mr-3 w-5 h-5 text-white" />
                         <div className="flex-1">
                           <div className="font-medium text-white text-sm">X</div>
-                          <div className="text-gray-400 text-xs">Game updates</div>
+                          <div className="text-gray-300 text-xs">Game updates</div>
                         </div>
                       </a>
                     </div>
@@ -568,102 +581,102 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
 
                   {/* Other */}
                   <div className="space-y-1">
-                    <h3 className="mb-3 font-semibold text-gray-400 text-xs uppercase tracking-wider">Other</h3>
+                    <h3 className="mb-3 font-semibold text-gray-300 text-xs uppercase tracking-wider">Other</h3>
                     <div className="space-y-1">
-                      <button
-                        onClick={() => {
-                          setIsGameSupportModalOpen(true);
-                          setIsMobileMenuOpen(false);
-                        }}
-                        className="flex items-center hover:bg-gray-800/50 p-3 rounded-lg w-full text-left transition-colors"
-                      >
-                        <img src={`/assets/imgs/icons/game_support.png`} alt="Game Support" className="mr-3 w-5 h-5" />
-                        <div className="flex-1">
-                          <div className="font-medium text-white text-sm">Game Support</div>
-                          <div className="text-gray-400 text-xs">Open portal</div>
-                        </div>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setIsUpdatesModalOpen(true);
-                          setIsMobileMenuOpen(false);
-                        }}
-                        className="flex items-center hover:bg-gray-800/50 p-3 rounded-lg w-full text-left transition-colors"
-                      >
-                        <img src={`/assets/imgs/icons/updates.png`} alt="Updates" className="mr-3 w-5 h-5" />
-                        <div className="flex-1">
-                          <div className="font-medium text-white text-sm">Updates</div>
-                          <div className="text-gray-400 text-xs">Change log</div>
-                        </div>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setIsRoadmapModalOpen(true);
-                          setIsMobileMenuOpen(false);
-                        }}
-                        className="flex items-center hover:bg-gray-800/50 p-3 rounded-lg w-full text-left transition-colors"
-                      >
-                        <img src={`/assets/imgs/icons/roadmap.png`} alt="Roadmap" className="mr-3 w-5 h-5" />
-                        <div className="flex-1">
-                          <div className="font-medium text-white text-sm">Road map</div>
-                          <div className="text-gray-400 text-xs">Future</div>
-                        </div>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setIsPressKitModalOpen(true);
-                          setIsMobileMenuOpen(false);
-                        }}
-                        className="flex items-center hover:bg-gray-800/50 p-3 rounded-lg w-full text-left transition-colors"
-                      >
-                        <img src={`/assets/imgs/icons/presskit.png`} alt="Press kit" className="mr-3 w-5 h-5" />
-                        <div className="flex-1">
-                          <div className="font-medium text-white text-sm">Press kit</div>
-                          <div className="text-gray-400 text-xs">Marketing</div>
-                        </div>
-                      </button>
-                      <button
-                        onClick={() => {
-                          setIsTermsModalOpen(true);
-                          setIsMobileMenuOpen(false);
-                        }}
-                        className="flex items-center hover:bg-gray-800/50 p-3 rounded-lg w-full text-left transition-colors"
-                      >
-                        <img src={`/assets/imgs/icons/tos.png`} alt="Terms of service" className="mr-3 w-5 h-5" />
-                        <div className="flex-1">
-                          <div className="font-medium text-white text-sm">Terms of service</div>
-                          <div className="text-gray-400 text-xs">Sign up</div>
-                        </div>
-                      </button>
+                       <button
+                         onClick={() => {
+                           setIsGameSupportModalOpen(true);
+                           setIsMobileMenuOpen(false);
+                         }}
+                         className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors"
+                       >
+                         <img src={`/assets/imgs/icons/game_support.png`} alt="Game Support" className="brightness-0 invert mr-3 w-5 h-5" />
+                         <div className="flex-1">
+                           <div className="font-medium text-white text-sm">Game Support</div>
+                           <div className="text-gray-300 text-xs">Open portal</div>
+                         </div>
+                       </button>
+                       <button
+                         onClick={() => {
+                           setIsUpdatesModalOpen(true);
+                           setIsMobileMenuOpen(false);
+                         }}
+                         className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors"
+                       >
+                         <img src={`/assets/imgs/icons/updates.png`} alt="Updates" className="brightness-0 invert mr-3 w-5 h-5" />
+                         <div className="flex-1">
+                           <div className="font-medium text-white text-sm">Updates</div>
+                           <div className="text-gray-300 text-xs">Change log</div>
+                         </div>
+                       </button>
+                       <button
+                         onClick={() => {
+                           setIsRoadmapModalOpen(true);
+                           setIsMobileMenuOpen(false);
+                         }}
+                         className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors"
+                       >
+                         <img src={`/assets/imgs/icons/roadmap.png`} alt="Roadmap" className="brightness-0 invert mr-3 w-5 h-5" />
+                         <div className="flex-1">
+                           <div className="font-medium text-white text-sm">Road map</div>
+                           <div className="text-gray-300 text-xs">Future</div>
+                         </div>
+                       </button>
+                       <button
+                         onClick={() => {
+                           setIsPressKitModalOpen(true);
+                           setIsMobileMenuOpen(false);
+                         }}
+                         className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors"
+                       >
+                         <img src={`/assets/imgs/icons/presskit.png`} alt="Press kit" className="brightness-0 invert mr-3 w-5 h-5" />
+                         <div className="flex-1">
+                           <div className="font-medium text-white text-sm">Press kit</div>
+                           <div className="text-gray-300 text-xs">Marketing</div>
+                         </div>
+                       </button>
+                       <button
+                         onClick={() => {
+                           setIsTermsModalOpen(true);
+                           setIsMobileMenuOpen(false);
+                         }}
+                         className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors"
+                       >
+                         <img src={`/assets/imgs/icons/tos.png`} alt="Terms of service" className="brightness-0 invert mr-3 w-5 h-5" />
+                         <div className="flex-1">
+                           <div className="font-medium text-white text-sm">Terms of service</div>
+                           <div className="text-gray-300 text-xs">Sign up</div>
+                         </div>
+                       </button>
                     </div>
                   </div>
                 </div>
 
                 {/* Sidebar Footer - Launch App */}
-                <div className="space-y-3 p-6 border-[#262626] border-t">
-                  <div className="font-semibold text-gray-400 text-xs uppercase tracking-wider">Launch App</div>
+                <div className="flex-shrink-0 space-y-3 bg-[#0f0f0f] p-6 border-[#262626] border-t">
+                  <div className="font-semibold text-gray-300 text-xs uppercase tracking-wider">Launch App</div>
                   <div className="space-y-2">
                     <a
                       href="#"
-                      className="flex items-center gap-3 hover:bg-gray-800/50 p-3 rounded-lg transition-colors"
+                      className="flex items-center gap-3 hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
                     >
                       <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="w-5 h-5" />
                       <span className="font-medium text-white text-sm">BNBChain</span>
                     </a>
                     <a
                       href="#"
-                      className="flex items-center gap-3 hover:bg-gray-800/50 p-3 rounded-lg transition-colors"
+                      className="flex items-center gap-3 hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
                     >
                       <img src={`${CHAIN_LOGOS_URL}/pls.png`} className="w-5 h-5" />
                       <span className="font-medium text-white text-sm">Pulsechain</span>
                     </a>
-                    <div className="flex items-center gap-3 opacity-50 p-3">
+                    <div className="flex items-center gap-3 opacity-60 p-3">
                       <img src={`${CHAIN_LOGOS_URL}/base.png`} className="grayscale w-5 h-5" />
-                      <span className="font-medium text-[#666666] text-sm">Base</span>
+                      <span className="font-medium text-[#888888] text-sm">Base</span>
                     </div>
-                    <div className="flex items-center gap-3 opacity-50 p-3">
+                    <div className="flex items-center gap-3 opacity-60 p-3">
                       <img src={`${CHAIN_LOGOS_URL}/monad.png`} className="grayscale w-5 h-5" />
-                      <span className="font-medium text-[#666666] text-sm">Monad</span>
+                      <span className="font-medium text-[#888888] text-sm">Monad</span>
                     </div>
                   </div>
                 </div>

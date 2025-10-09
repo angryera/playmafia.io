@@ -28,26 +28,28 @@ export default function PressLogos() {
     const secondRow = [...PRESS_LOGOS.slice().reverse(), ...PRESS_LOGOS.slice().reverse()]
 
     return (
-        <section className="bg-black/20 backdrop-blur-sm pt-5 pb-20">
+        <section className="bg-black/20 backdrop-blur-sm pt-5 pb-12 md:pb-20">
             <div className="mx-auto w-full max-w-full">
-                <div className="mb-12 text-center">
-                    <h2 className="font-bold text-white text-2xl md:text-3xl">
+                <div className="mb-8 md:mb-12 px-4 text-center">
+                    <h2 className="font-bold text-white text-xl md:text-2xl lg:text-3xl">
                         As Featured On
                     </h2>
                 </div>
 
-                {/* Carousel Container with Hover Detection */}
+                {/* Carousel Container with Hover/Touch Detection */}
                 <div
-                    className="space-y-8"
+                    className="space-y-4 md:space-y-8"
                     onMouseEnter={() => setIsCarouselHovered(true)}
                     onMouseLeave={() => setIsCarouselHovered(false)}
+                    onTouchStart={() => setIsCarouselHovered(true)}
+                    onTouchEnd={() => setIsCarouselHovered(false)}
                 >
                     {/* First Row - Moving Left */}
                     <div className="relative overflow-hidden">
                         <div
-                            className="flex space-x-8"
+                            className="flex space-x-3 md:space-x-6 lg:space-x-8"
                             style={{
-                                animation: 'scroll-left 40s linear infinite',
+                                animation: 'scroll-left 30s linear infinite',
                                 animationPlayState: isCarouselHovered ? 'paused' : 'running',
                                 width: 'calc(200%)'
                             }}
@@ -55,12 +57,12 @@ export default function PressLogos() {
                             {firstRow.map((logo, index) => (
                                 <div
                                     key={`first-${index}`}
-                                    className="flex-shrink-0 bg-white/10 hover:bg-white/20 backdrop-blur-sm px-6 py-4 border border-white/10 rounded-lg transition-all duration-300"
+                                    className="flex-shrink-0 bg-white/10 hover:bg-white/20 active:bg-white/20 backdrop-blur-sm px-3 md:px-4 lg:px-6 py-2 md:py-3 lg:py-4 border border-white/10 rounded-lg transition-all duration-300"
                                 >
                                     <img
                                         src={`${PRESS_LOGOS_URL}/${logo}`}
                                         alt={logo.replace('.png', '').replace(/([A-Z])/g, ' $1').trim()}
-                                        className="w-auto h-24 object-contain hover:scale-110 transition-all duration-300"
+                                        className="w-auto h-12 sm:h-16 md:h-20 lg:h-24 object-contain hover:scale-110 active:scale-110 transition-all duration-300"
                                     />
                                 </div>
                             ))}
@@ -70,9 +72,9 @@ export default function PressLogos() {
                     {/* Second Row - Moving Right */}
                     <div className="relative overflow-hidden">
                         <div
-                            className="flex space-x-8"
+                            className="flex space-x-3 md:space-x-6 lg:space-x-8"
                             style={{
-                                animation: 'scroll-right 40s linear infinite',
+                                animation: 'scroll-right 30s linear infinite',
                                 animationPlayState: isCarouselHovered ? 'paused' : 'running',
                                 width: 'calc(200%)'
                             }}
@@ -80,12 +82,12 @@ export default function PressLogos() {
                             {secondRow.map((logo, index) => (
                                 <div
                                     key={`second-${index}`}
-                                    className="flex-shrink-0 bg-white/10 hover:bg-white/20 backdrop-blur-sm px-6 py-4 border border-white/10 rounded-lg transition-all duration-300"
+                                    className="flex-shrink-0 bg-white/10 hover:bg-white/20 active:bg-white/20 backdrop-blur-sm px-3 md:px-4 lg:px-6 py-2 md:py-3 lg:py-4 border border-white/10 rounded-lg transition-all duration-300"
                                 >
                                     <img
                                         src={`${PRESS_LOGOS_URL}/${logo}`}
                                         alt={logo.replace('.png', '').replace(/([A-Z])/g, ' $1').trim()}
-                                        className="w-auto h-24 object-contain hover:scale-110 transition-all duration-300"
+                                        className="w-auto h-12 sm:h-16 md:h-20 lg:h-24 object-contain hover:scale-110 active:scale-110 transition-all duration-300"
                                     />
                                 </div>
                             ))}
