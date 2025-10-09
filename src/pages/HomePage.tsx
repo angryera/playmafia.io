@@ -141,12 +141,12 @@ export default function HomePage() {
         {/* Content Overlay */}
         <div className="z-10 relative flex items-center h-full">
           <div className="mx-auto px-4 sm:px-6 md:px-8 w-full max-w-[1440px]">
-            <div className="max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-3xl">
+            <div className="max-w-md sm:max-w-lg md:max-w-xl">
               <AnimatedText
                 key={`title-${currentSlideIndex}-${animationTrigger}`}
                 text={slides[currentSlideIndex]?.title || ''}
                 tag="h1"
-                className="mb-4 sm:mb-5 md:mb-6 font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight"
+                className="mb-4 sm:mb-5 md:mb-6 font-bold text-3xl sm:text-4xl md:text-5xl leading-tight"
                 splitType="chars"
                 delay={50}
                 duration={0.8}
@@ -160,7 +160,7 @@ export default function HomePage() {
                 key={`subtitle-${currentSlideIndex}-${animationTrigger}`}
                 text={slides[currentSlideIndex]?.subtitle || ''}
                 tag="p"
-                className="mb-6 sm:mb-7 md:mb-8 text-gray-300 text-lg sm:text-xl md:text-2xl lg:text-2xl leading-relaxed"
+                className="mb-6 sm:mb-7 md:mb-8 text-gray-300 text-lg sm:text-xl leading-relaxed"
                 splitType="words"
                 delay={30}
                 animationDelay={1200} // Wait 1.2s for title to mostly complete
