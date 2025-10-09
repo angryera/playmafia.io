@@ -10,7 +10,7 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
 
   return (
     <div className="z-[9999] fixed inset-0 overflow-y-auto">
-      <div className="flex justify-center items-center p-4 min-h-full">
+      <div className="flex justify-center items-start sm:items-center p-2 sm:p-4 min-h-full">
         {/* Backdrop */}
         <div
           className="fixed inset-0 bg-black/50 backdrop-blur-sm"
@@ -18,28 +18,28 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
         />
 
         {/* Modal Content */}
-        <div className="relative flex flex-col bg-[#191919] shadow-2xl p-8 rounded-xl w-full max-w-4xl max-h-[90vh]">
+        <div className="relative flex flex-col bg-[#191919] shadow-2xl mt-2 sm:mt-0 p-4 sm:p-6 md:p-8 rounded-lg sm:rounded-xl w-full max-w-lg sm:max-w-2xl md:max-w-4xl max-h-[96vh] sm:max-h-[90vh]">
           {/* Header */}
-          <div className="top-0 sticky bg-[#191919] px-6 py-4 border-gray-200/10 border-b rounded-t-xl">
+          <div className="top-0 sticky bg-[#191919] px-2 sm:px-4 md:px-6 py-3 sm:py-4 border-gray-200/10 border-b rounded-t-lg sm:rounded-t-xl">
             <div className="flex justify-between items-center">
-              <h2 className="font-bold text-white text-2xl">Terms of Service</h2>
+              <h2 className="font-bold text-white text-lg sm:text-xl md:text-2xl">Terms of Service</h2>
               <button
                 onClick={onClose}
-                className="hover:bg-gray-50 p-2 rounded-lg transition-colors"
+                className="hover:bg-gray-700/50 p-1.5 sm:p-2 rounded-lg transition-colors"
               >
-                <XMarkIcon className="w-6 h-6 text-gray-500" />
+                <XMarkIcon className="w-5 sm:w-6 h-5 sm:h-6 text-gray-400 hover:text-white" />
               </button>
             </div>
           </div>
 
           {/* Content */}
-          <div className="space-y-6 px-6 py-6 overflow-y-auto">
-            <div className="space-y-2 text-white text-sm">
+          <div className="space-y-4 sm:space-y-6 px-2 sm:px-4 md:px-6 py-4 sm:py-6 overflow-y-auto">
+            <div className="space-y-2 text-white text-sm sm:text-base">
               <p><strong>Effective Date:</strong> October 7, 2025</p>
               <p><strong>Last Updated:</strong> [Insert Date]</p>
             </div>
 
-            <div className="space-y-4 text-white/50">
+            <div className="space-y-3 sm:space-y-4 text-white/50 text-sm sm:text-base">
               <p>
                 These Terms of Service ("Agreement," "Terms") govern your access to and use of the
                 website, services, and blockchain-based game (the "Game") operated by [Company
@@ -53,9 +53,9 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
               </p>
             </div>
 
-            <div className="space-y-4">
-              <h3 className="font-bold text-white text-xl">1. Eligibility</h3>
-              <div className="space-y-3 text-white/50">
+            <div className="space-y-3 sm:space-y-4">
+              <h3 className="font-bold text-white text-lg sm:text-xl">1. Eligibility</h3>
+              <div className="space-y-2 sm:space-y-3 text-white/50 text-sm sm:text-base">
                 <p>
                   1.1 You must be at least 18 years old (or the legal age of majority in your jurisdiction)
                   to create an account and use the Game.
@@ -71,9 +71,9 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
               </div>
             </div>
 
-            <div className="space-y-4">
-              <h3 className="font-bold text-white text-xl">2. Description of the Game</h3>
-              <div className="space-y-3 text-white/50">
+            <div className="space-y-3 sm:space-y-4">
+              <h3 className="font-bold text-white text-lg sm:text-xl">2. Description of the Game</h3>
+              <div className="space-y-2 sm:space-y-3 text-white/50 text-sm sm:text-base">
                 <p>
                   2.1 The Game is a blockchain-based entertainment platform that involves mechanics
                   of stealing, robbing, and otherwise obtaining in-game assets from other players.
@@ -89,9 +89,9 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
               </div>
             </div>
 
-            <div className="space-y-4">
-              <h3 className="font-bold text-white text-xl">3. Account Registration and Security</h3>
-              <div className="space-y-3 text-white/50">
+            <div className="space-y-3 sm:space-y-4">
+              <h3 className="font-bold text-white text-lg sm:text-xl">3. Account Registration and Security</h3>
+              <div className="space-y-2 sm:space-y-3 text-white/50 text-sm sm:text-base">
                 <p>
                   3.1 To participate in the Game, you must connect a compatible cryptocurrency wallet
                   and may need to create an account on our platform.
@@ -107,9 +107,9 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
               </div>
             </div>
 
-            <div className="space-y-4">
-              <h3 className="font-bold text-white text-xl">4. Risks and Disclaimers</h3>
-              <div className="space-y-3 text-white/50">
+            <div className="space-y-3 sm:space-y-4">
+              <h3 className="font-bold text-white text-lg sm:text-xl">4. Risks and Disclaimers</h3>
+              <div className="space-y-2 sm:space-y-3 text-white/50 text-sm sm:text-base">
                 <p>
                   4.1 Participation in the Game involves inherent risks, including but not limited to the
                   potential loss of digital assets, cryptocurrency, and in-game items.
@@ -125,9 +125,9 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
               </div>
             </div>
 
-            <div className="space-y-4">
-              <h3 className="font-bold text-white text-xl">5. Intellectual Property</h3>
-              <div className="space-y-3 text-white/50">
+            <div className="space-y-3 sm:space-y-4">
+              <h3 className="font-bold text-white text-lg sm:text-xl">5. Intellectual Property</h3>
+              <div className="space-y-2 sm:space-y-3 text-white/50 text-sm sm:text-base">
                 <p>
                   5.1 The Game, including all content, features, and functionality, is owned by the Company
                   and is protected by international copyright, trademark, and other intellectual property laws.
@@ -139,9 +139,9 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
               </div>
             </div>
 
-            <div className="space-y-4">
-              <h3 className="font-bold text-white text-xl">6. Prohibited Activities</h3>
-              <div className="space-y-3 text-white/50">
+            <div className="space-y-3 sm:space-y-4">
+              <h3 className="font-bold text-white text-lg sm:text-xl">6. Prohibited Activities</h3>
+              <div className="space-y-2 sm:space-y-3 text-white/50 text-sm sm:text-base">
                 <p>
                   6.1 You agree not to engage in any activities that may compromise the security, integrity,
                   or availability of the Game or its systems.
@@ -153,9 +153,9 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
               </div>
             </div>
 
-            <div className="space-y-4">
-              <h3 className="font-bold text-white text-xl">7. Limitation of Liability</h3>
-              <div className="space-y-3 text-white/50">
+            <div className="space-y-3 sm:space-y-4">
+              <h3 className="font-bold text-white text-lg sm:text-xl">7. Limitation of Liability</h3>
+              <div className="space-y-2 sm:space-y-3 text-white/50 text-sm sm:text-base">
                 <p>
                   7.1 To the maximum extent permitted by law, the Company shall not be liable for any
                   indirect, incidental, special, consequential, or punitive damages arising from your use
@@ -168,9 +168,9 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
               </div>
             </div>
 
-            <div className="space-y-4">
-              <h3 className="font-bold text-white text-xl">8. Modifications</h3>
-              <div className="space-y-3 text-white/50">
+            <div className="space-y-3 sm:space-y-4">
+              <h3 className="font-bold text-white text-lg sm:text-xl">8. Modifications</h3>
+              <div className="space-y-2 sm:space-y-3 text-white/50 text-sm sm:text-base">
                 <p>
                   8.1 We reserve the right to modify these Terms at any time. Changes will be effective
                   immediately upon posting on our website.
@@ -182,9 +182,9 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
               </div>
             </div>
 
-            <div className="space-y-4">
-              <h3 className="font-bold text-white text-xl">9. Contact Information</h3>
-              <div className="space-y-3 text-white/50">
+            <div className="space-y-3 sm:space-y-4">
+              <h3 className="font-bold text-white text-lg sm:text-xl">9. Contact Information</h3>
+              <div className="space-y-2 sm:space-y-3 text-white/50 text-sm sm:text-base">
                 <p>
                   If you have any questions about these Terms of Service, please contact us at:
                 </p>

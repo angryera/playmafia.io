@@ -9,7 +9,7 @@ interface PressKitProps {
 
 export default function PressKit({ isOpen, onClose }: PressKitProps) {
     const [textColor, setTextColor] = useState<'white' | 'black'>('white');
-    
+
     if (!isOpen) return null;
 
     const downloadAsset = (assetName: string, format: string) => {
@@ -19,7 +19,7 @@ export default function PressKit({ isOpen, onClose }: PressKitProps) {
 
     return (
         <div className="z-[9999] fixed inset-0 overflow-y-auto">
-            <div className="flex justify-center items-center p-4 min-h-full">
+            <div className="flex justify-center items-start sm:items-center p-2 sm:p-4 min-h-full">
                 {/* Backdrop */}
                 <div
                     className="fixed inset-0 bg-black/50 backdrop-blur-sm"
@@ -27,22 +27,22 @@ export default function PressKit({ isOpen, onClose }: PressKitProps) {
                 />
 
                 {/* Modal Content */}
-                <div className="relative flex flex-col bg-[#191919] shadow-2xl p-8 rounded-xl w-full max-w-5xl max-h-[90vh]">
+                <div className="relative flex flex-col bg-[#191919] shadow-2xl mt-2 sm:mt-0 p-4 sm:p-6 md:p-8 rounded-lg sm:rounded-xl w-full max-w-lg sm:max-w-2xl md:max-w-5xl max-h-[96vh] sm:max-h-[90vh]">
                     {/* Header */}
-                    <div className="top-0 sticky bg-[#191919] px-6 py-4 border-gray-200/10 border-b rounded-t-xl">
+                    <div className="top-0 sticky bg-[#191919] px-2 sm:px-4 md:px-6 py-3 sm:py-4 border-gray-200/10 border-b rounded-t-lg sm:rounded-t-xl">
                         <div className="flex justify-between items-center">
-                            <h2 className="font-bold text-white text-4xl text-center">Press kit</h2>
+                            <h2 className="font-bold text-white text-lg sm:text-xl md:text-2xl lg:text-4xl text-center">Press kit</h2>
                             <button
                                 onClick={onClose}
-                                className="hover:bg-gray-50 p-2 rounded-lg transition-colors"
+                                className="hover:bg-gray-700/50 p-1.5 sm:p-2 rounded-lg transition-colors"
                             >
-                                <XMarkIcon className="w-6 h-6 text-gray-500" />
+                                <XMarkIcon className="w-5 sm:w-6 h-5 sm:h-6 text-gray-400 hover:text-white" />
                             </button>
                         </div>
                     </div>
 
                     {/* Content */}
-                    <div className="flex flex-col gap-10 px-6 py-6 overflow-y-auto">
+                    <div className="flex flex-col gap-6 sm:gap-8 md:gap-10 px-2 sm:px-4 md:px-6 py-4 sm:py-6 overflow-y-auto">
                         {/* Logo Section */}
                         <div className="items-start gap-12 grid lg:grid-cols-2 pb-10 border-gray-800/50 border-b">
                             {/* Logo Display */}
@@ -54,26 +54,24 @@ export default function PressKit({ isOpen, onClose }: PressKitProps) {
                                         </div>
                                         <span className={`font-bold text-5xl tracking-wider ${textColor === 'black' ? 'text-black' : 'text-white'}`}>MAFIA</span>
                                     </div>
-                                    
+
                                     {/* Text Color Toggle - Overlayed on logo display */}
                                     <div className="bottom-4 left-1/2 absolute flex space-x-2 -translate-x-1/2 transform">
                                         <button
                                             onClick={() => setTextColor('white')}
-                                            className={`px-3 py-1.5 border rounded-lg font-medium text-xs transition-all duration-200 cursor-pointer backdrop-blur-sm ${
-                                                textColor === 'white' 
-                                                    ? 'bg-gray-600/90 border-gray-500 text-white' 
-                                                    : 'bg-black/70 hover:bg-black/80 border-gray-700/70 hover:border-gray-600 text-white'
-                                            }`}
+                                            className={`px-3 py-1.5 border rounded-lg font-medium text-xs transition-all duration-200 cursor-pointer backdrop-blur-sm ${textColor === 'white'
+                                                ? 'bg-gray-600/90 border-gray-500 text-white'
+                                                : 'bg-black/70 hover:bg-black/80 border-gray-700/70 hover:border-gray-600 text-white'
+                                                }`}
                                         >
                                             WHITE
                                         </button>
                                         <button
                                             onClick={() => setTextColor('black')}
-                                            className={`px-3 py-1.5 border rounded-lg font-medium text-xs transition-all duration-200 cursor-pointer backdrop-blur-sm ${
-                                                textColor === 'black' 
-                                                    ? 'bg-gray-600/90 border-gray-500 text-white' 
-                                                    : 'bg-black/70 hover:bg-black/80 border-gray-700/70 hover:border-gray-600 text-white'
-                                            }`}
+                                            className={`px-3 py-1.5 border rounded-lg font-medium text-xs transition-all duration-200 cursor-pointer backdrop-blur-sm ${textColor === 'black'
+                                                ? 'bg-gray-600/90 border-gray-500 text-white'
+                                                : 'bg-black/70 hover:bg-black/80 border-gray-700/70 hover:border-gray-600 text-white'
+                                                }`}
                                         >
                                             BLACK
                                         </button>
@@ -181,7 +179,7 @@ export default function PressKit({ isOpen, onClose }: PressKitProps) {
                             {/* Font Display */}
                             <div className="flex justify-center items-center bg-[#0a0a0a] p-12 border border-gray-800/50 rounded-2xl h-60">
                                 <div className="flex justify-center items-center">
-                                    <span className="font-bold text-white text-6xl">
+                                    <span className="font-bold text-white text-4xl sm:text-5xl md:text-6xl">
                                         Philosopher
                                     </span>
                                 </div>
@@ -221,7 +219,7 @@ export default function PressKit({ isOpen, onClose }: PressKitProps) {
 
                         {/* Banners Pack Section */}
                         <div className="items-start gap-12 grid lg:grid-cols-2">
-                            <img src='https://play-mafia.sfo3.cdn.digitaloceanspaces.com/bgs/bannerpack.webp' className='border border-gray-800/50 rounded-2xl h-60' />
+                            <img src='https://play-mafia.sfo3.cdn.digitaloceanspaces.com/bgs/bannerpack.webp' className='border border-gray-800/50 rounded-2xl h-60 object-cover' />
 
                             {/* Banners Info & Download */}
                             <div className="space-y-6">
