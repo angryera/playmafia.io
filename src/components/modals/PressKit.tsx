@@ -192,10 +192,7 @@ export default function PressKit({ isOpen, onClose }: PressKitProps) {
 
                         {/* Banners Pack Section */}
                         <div className="items-start gap-12 grid lg:grid-cols-2">
-                            {/* Banners Display */}
-                            <div className="flex justify-center items-center bg-[#0a0a0a] p-8 border border-gray-800/50 rounded-2xl h-60">
-
-                            </div>
+                            <img src='https://play-mafia.sfo3.cdn.digitaloceanspaces.com/bgs/bannerpack.webp' className='border border-gray-800/50 rounded-2xl h-60' />
 
                             {/* Banners Info & Download */}
                             <div className="space-y-6">
