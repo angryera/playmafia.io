@@ -1,5 +1,6 @@
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { ArrowDownTrayIcon } from '@heroicons/react/24/outline';
+import { useState } from 'react';
 
 interface PressKitProps {
     isOpen: boolean;
@@ -7,6 +8,8 @@ interface PressKitProps {
 }
 
 export default function PressKit({ isOpen, onClose }: PressKitProps) {
+    const [textColor, setTextColor] = useState<'white' | 'black'>('white');
+    
     if (!isOpen) return null;
 
     const downloadAsset = (assetName: string, format: string) => {
@@ -43,12 +46,38 @@ export default function PressKit({ isOpen, onClose }: PressKitProps) {
                         {/* Logo Section */}
                         <div className="items-start gap-12 grid lg:grid-cols-2 pb-10 border-gray-800/50 border-b">
                             {/* Logo Display */}
-                            <div className="flex justify-center items-center bg-[#0a0a0a] p-12 border border-gray-800/50 rounded-2xl h-60">
-                                <div className="flex justify-center items-center space-x-4">
-                                    <div className="flex justify-center items-center bg-gradient-to-br from-red-600 to-red-800 shadow-xl rounded-full w-20 h-20">
-                                        <span className="font-bold text-white text-3xl">M</span>
+                            <div className="relative">
+                                <div className={`flex justify-center items-center p-12 border border-gray-800/50 rounded-2xl h-60 ${textColor === 'black' ? 'bg-white' : 'bg-[#0a0a0a]'}`}>
+                                    <div className="flex justify-center items-center space-x-4">
+                                        <div className="flex justify-center items-center bg-gradient-to-br from-red-600 to-red-800 shadow-xl rounded-full w-20 h-20">
+                                            <span className="font-bold text-white text-3xl">M</span>
+                                        </div>
+                                        <span className={`font-bold text-5xl tracking-wider ${textColor === 'black' ? 'text-black' : 'text-white'}`}>MAFIA</span>
                                     </div>
-                                    <span className="font-bold text-white text-5xl tracking-wider">MAFIA</span>
+                                    
+                                    {/* Text Color Toggle - Overlayed on logo display */}
+                                    <div className="bottom-4 left-1/2 absolute flex space-x-2 -translate-x-1/2 transform">
+                                        <button
+                                            onClick={() => setTextColor('white')}
+                                            className={`px-3 py-1.5 border rounded-lg font-medium text-xs transition-all duration-200 cursor-pointer backdrop-blur-sm ${
+                                                textColor === 'white' 
+                                                    ? 'bg-gray-600/90 border-gray-500 text-white' 
+                                                    : 'bg-black/70 hover:bg-black/80 border-gray-700/70 hover:border-gray-600 text-white'
+                                            }`}
+                                        >
+                                            WHITE
+                                        </button>
+                                        <button
+                                            onClick={() => setTextColor('black')}
+                                            className={`px-3 py-1.5 border rounded-lg font-medium text-xs transition-all duration-200 cursor-pointer backdrop-blur-sm ${
+                                                textColor === 'black' 
+                                                    ? 'bg-gray-600/90 border-gray-500 text-white' 
+                                                    : 'bg-black/70 hover:bg-black/80 border-gray-700/70 hover:border-gray-600 text-white'
+                                            }`}
+                                        >
+                                            BLACK
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
 
