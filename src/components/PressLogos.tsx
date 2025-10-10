@@ -62,7 +62,7 @@ export default function PressLogos() {
                                     <img
                                         src={`${PRESS_LOGOS_URL}/${logo}`}
                                         alt={logo.replace('.png', '').replace(/([A-Z])/g, ' $1').trim()}
-                                        className="w-auto h-12 sm:h-16 md:h-20 lg:h-24 object-contain hover:scale-110 active:scale-110 transition-all duration-300"
+                                        className="w-auto h-12 sm:h-16 md:h-20 lg:h-21 object-contain transition-all duration-300"
                                     />
                                 </div>
                             ))}
@@ -87,7 +87,7 @@ export default function PressLogos() {
                                     <img
                                         src={`${PRESS_LOGOS_URL}/${logo}`}
                                         alt={logo.replace('.png', '').replace(/([A-Z])/g, ' $1').trim()}
-                                        className="w-auto h-12 sm:h-16 md:h-20 lg:h-24 object-contain hover:scale-110 active:scale-110 transition-all duration-300"
+                                        className="w-auto h-12 sm:h-16 md:h-20 lg:h-21 object-contain transition-all duration-300"
                                     />
                                 </div>
                             ))}

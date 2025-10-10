@@ -4,6 +4,17 @@ import { Listbox, ListboxButton, ListboxOptions, ListboxOption, Field, Input, Ch
 import { CHAIN_LOGOS_URL } from '../../consts/Link';
 import { findFlagUrlByIso2Code } from 'country-flags-svg-v2';
 import { useWallet } from '../../hooks/useWallet';
+import TermsOfService from './TermsOfService';
+
+// Analytics type declarations
+declare global {
+  interface Window {
+    gtag?: (command: string, targetId: string, config?: Record<string, unknown>) => void;
+    analytics?: {
+      track: (event: string, properties?: Record<string, unknown>) => void;
+    };
+  }
+}
 
 interface NewPlayerProps {
   isOpen: boolean;
@@ -16,6 +27,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   const [selectedCountry, setSelectedCountry] = useState<{ id: string, name: string, flag: string } | null>(null);
   const [selectedGender, setSelectedGender] = useState<{ id: string, name: string } | null>(null);
   const [acceptTerms, setAcceptTerms] = useState(false);
+  const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
 
   // Wallet connection
   const { isConnected, isConnecting, connectWallet } = useWallet();
@@ -89,6 +101,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   };
 
   return (
+    <>
     <div className="z-[9999] fixed inset-0 overflow-hidden">
       <div className="flex justify-center items-center min-h-full">
         {/* Backdrop */}
@@ -314,8 +327,24 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                         type="button"
                         className="text-green-400 hover:text-green-300 underline"
                         onClick={() => {
-                          // This could open terms modal or navigate to terms page
-                          console.log('Open Terms & Conditions');
+                          setIsTermsModalOpen(true);
+                          
+                          // Analytics tracking for Terms & Conditions modal opening
+                          if (typeof window !== 'undefined' && window.gtag) {
+                            window.gtag('event', 'modal_open', {
+                              event_category: 'engagement',
+                              event_label: 'terms_of_service_from_new_player',
+                              value: 1
+                            });
+                          }
+                          
+                          // Alternative analytics tracking (if using other services)
+                          if (typeof window !== 'undefined' && window.analytics) {
+                            window.analytics.track('Terms Modal Opened', {
+                              source: 'new_player_popup',
+                              modal_type: 'terms_of_service'
+                            });
+                          }
                         }}
                       >
                         Terms & Conditions
@@ -357,5 +386,30 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
         </div>
       </div>
     </div>
+
+    {/* Terms of Service Modal - shown on top of NewPlayer modal */}
+    <TermsOfService
+      isOpen={isTermsModalOpen}
+      onClose={() => {
+        setIsTermsModalOpen(false);
+        
+        // Analytics tracking for Terms & Conditions modal closing
+        if (typeof window !== 'undefined' && window.gtag) {
+          window.gtag('event', 'modal_close', {
+            event_category: 'engagement',
+            event_label: 'terms_of_service_from_new_player',
+            value: 1
+          });
+        }
+        
+        if (typeof window !== 'undefined' && window.analytics) {
+          window.analytics.track('Terms Modal Closed', {
+            source: 'new_player_popup',
+            modal_type: 'terms_of_service'
+          });
+        }
+      }}
+    />
+    </>
   );
 }
