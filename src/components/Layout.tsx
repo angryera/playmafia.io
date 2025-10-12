@@ -6,6 +6,7 @@ import GameSupport from './modals/GameSupport'
 import Updates from './modals/Updates'
 import Roadmap from './modals/Roadmap'
 import PressKit from './modals/PressKit'
+import Footer from './Footer'
 
 // Analytics type declarations
 declare global {
@@ -23,7 +24,7 @@ interface LayoutProps {
 
 const modalRoutes = [
   '/terms-of-service',
-  '/game-support', 
+  '/game-support',
   '/updates',
   '/roadmap',
   '/press-kit'
@@ -38,7 +39,7 @@ export default function Layout({ children }: LayoutProps) {
   useEffect(() => {
     if (isModalRoute) {
       const modalType = location.pathname.replace('/', '').replace('-', '_');
-      
+
       // Analytics tracking for modal opening
       if (typeof window !== 'undefined' && window.gtag) {
         window.gtag('event', 'modal_open', {
@@ -47,7 +48,7 @@ export default function Layout({ children }: LayoutProps) {
           value: 1
         });
       }
-      
+
       if (typeof window !== 'undefined' && window.analytics) {
         window.analytics.track('Modal Opened', {
           source: 'header_navigation',
@@ -60,7 +61,7 @@ export default function Layout({ children }: LayoutProps) {
 
   const handleCloseModal = () => {
     const modalType = location.pathname.replace('/', '').replace('-', '_');
-    
+
     // Analytics tracking for modal closing
     if (typeof window !== 'undefined' && window.gtag) {
       window.gtag('event', 'modal_close', {
@@ -69,7 +70,7 @@ export default function Layout({ children }: LayoutProps) {
         value: 1
       });
     }
-    
+
     if (typeof window !== 'undefined' && window.analytics) {
       window.analytics.track('Modal Closed', {
         source: 'header_navigation',
@@ -77,7 +78,7 @@ export default function Layout({ children }: LayoutProps) {
         route: location.pathname
       });
     }
-    
+
     navigate('/')
   }
 
@@ -86,7 +87,7 @@ export default function Layout({ children }: LayoutProps) {
       <main className="relative">
         {/* Show homepage as base when on modal routes, otherwise show children */}
         {isModalRoute ? <HomePage /> : children}
-        
+
         {/* Show modals as overlays */}
         {location.pathname === '/terms-of-service' && (
           <TermsOfService isOpen={true} onClose={handleCloseModal} />
@@ -104,6 +105,9 @@ export default function Layout({ children }: LayoutProps) {
           <PressKit isOpen={true} onClose={handleCloseModal} />
         )}
       </main>
+
+      {/* Footer - only show on non-modal routes */}
+      {!isModalRoute && <Footer />}
     </div>
   )
 }
