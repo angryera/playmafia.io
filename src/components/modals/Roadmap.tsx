@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { XMarkIcon, CheckIcon } from '@heroicons/react/24/outline';
-import { CHAIN_LOGOS_URL } from '../../consts/Link';
+import { CDN_BASE_URL, CHAIN_LOGOS_URL } from '../../consts/Link';
+import { FaRegHourglass } from "react-icons/fa";
+
 
 interface RoadmapProps {
   isOpen: boolean;
@@ -37,25 +39,25 @@ export default function Roadmap({ isOpen, onClose }: RoadmapProps) {
     {
       id: 1,
       title: "MAFIA Announcement",
-      date: "10.23.2022",
+      date: "14/05/2024",
       quarter: "",
       status: "completed",
       side: "center"
     },
     {
       id: 2,
-      title: "BNB Game deployment",
+      title: "BNB Deployment",
       date: "",
-      quarter: "Q1 2023",
+      quarter: "Q2 2024",
       status: "completed",
       icon: `${CHAIN_LOGOS_URL}/bnb.png`,
       side: "left"
     },
     {
       id: 3,
-      title: "PLS Game deployment",
+      title: "PLS Deployment",
       date: "",
-      quarter: "Q2 2023",
+      quarter: "Q2 2024",
       status: "completed",
       icon: `${CHAIN_LOGOS_URL}/pls.png`,
       side: "right"
@@ -64,28 +66,163 @@ export default function Roadmap({ isOpen, onClose }: RoadmapProps) {
       id: 4,
       title: "Players & family creation",
       date: "",
-      quarter: "Q2 2023",
+      quarter: "Q2 2024",
       status: "completed",
       icon: `/assets/imgs/logo.png`,
       side: "left"
     },
     {
       id: 5,
-      title: "Inventory & marketplace",
+      title: "Inventory & Marketplace",
       date: "",
-      quarter: "Q3 2023",
+      quarter: "Q2 2024",
       status: "completed",
       icon: `/assets/imgs/logo.png`,
       side: "right"
     },
     {
       id: 6,
-      title: "Advanced gameplay features",
+      title: "PLS Vault requirement met",
+      date: "",
+      quarter: "Q3 2024",
+      status: "completed",
+      icon: `${CHAIN_LOGOS_URL}/pls.png`,
+      side: "left"
+    },
+    {
+      id: 7,
+      title: "Exchange & Metaverse",
       date: "",
       quarter: "Q4 2024",
-      status: "upcoming",
+      status: "completed",
+      icon: `/assets/imgs/logo.png`,
+      side: "right"
+    },
+    {
+      id: 8,
+      title: "Businesses & Ranking",
+      date: "",
+      quarter: "Q1 2025",
+      status: "completed",
       icon: `/assets/imgs/logo.png`,
       side: "left"
+    },
+    {
+      id: 9,
+      title: "Equipment & XP Market",
+      date: "",
+      quarter: "Q2 2025",
+      status: "completed",
+      icon: `/assets/imgs/logo.png`,
+      side: "right"
+    },
+    {
+      id: 10,
+      title: "Perks & Communication",
+      date: "",
+      quarter: "Q3 2025",
+      status: "completed",
+      icon: `/assets/imgs/logo.png`,
+      side: "left"
+    },
+    {
+      id: 11,
+      title: "Story mode & missions",
+      date: "",
+      quarter: "Q4 2025",
+      status: "pending",
+      icon: `/assets/imgs/logo.png`,
+      side: "right"
+    },
+    {
+      id: 12,
+      title: "Playmafia.io Rebrand",
+      date: "",
+      quarter: "Q4 2025",
+      status: "pending",
+      icon: `/assets/imgs/logo.png`,
+      side: "left"
+    },
+    {
+      id: 13,
+      title: "Marketing campaign",
+      date: "",
+      quarter: "Q4 2025",
+      status: "pending",
+      icon: `/assets/imgs/logo.png`,
+      side: "right"
+    },
+    {
+      id: 14,
+      title: "Group crimes",
+      date: "",
+      quarter: "Q4 2025",
+      status: "pending",
+      icon: `/assets/imgs/logo.png`,
+      side: "left"
+    },
+    {
+      id: 15,
+      title: "BASE Chain Deployment",
+      date: "",
+      quarter: "Q4 2025",
+      status: "pending",
+      icon: `${CHAIN_LOGOS_URL}/base.png`,
+      side: "right"
+    },
+    {
+      id: 16,
+      title: "Monad Chain Deployment",
+      date: "",
+      quarter: "Q4 2025",
+      status: "pending",
+      icon: `${CHAIN_LOGOS_URL}/monad.png`,
+      side: "left"
+    },
+    {
+      id: 17,
+      title: "Tokenomics change",
+      date: "",
+      quarter: "Q1 2026",
+      status: "pending",
+      icon: `/assets/imgs/icons/currency.png`,
+      side: "right"
+    },
+    {
+      id: 18,
+      title: "Killing & Vault enabled",
+      date: "",
+      quarter: "Q1 2026",
+      status: "pending",
+      icon: `/assets/imgs/logo.png`,
+      side: "left"
+    },
+    {
+      id: 19,
+      title: "Exchange listings",
+      date: "",
+      quarter: "Q2 2026",
+      status: "pending",
+      icon: `/assets/imgs/icons/currency.png`,
+      side: "right"
+    },
+    {
+      id: 20,
+      title: "Chainlink CCIP integration",
+      date: "",
+      quarter: "Q2 2026",
+      status: "pending",
+      icon: `${CDN_BASE_URL}/3rd-brandings/chainlink.png`,
+      side: "left"
+    },
+    {
+      id: 21,
+      title: "Protocol decentralization",
+      date: "",
+      quarter: "Q3 2026",
+      status: "pending",
+      icon: `/assets/imgs/logo.png`,
+      side: "right"
     }
   ];
 
@@ -185,7 +322,7 @@ export default function Roadmap({ isOpen, onClose }: RoadmapProps) {
 
                           <div className={`p-4 rounded-b-xl rounded-br-xl sm:rounded-xl bg-[#2a2a2a]`}>
                             <div className="flex items-start gap-3">
-                              <img src={item.icon} alt={item.title} className="flex-shrink-0 w-10 h-10" />
+                              <img src={item.icon} alt={item.title} className="flex-shrink-0 w-10 h-10 object-contain" />
 
                               <div className="flex-1 min-w-0">
                                 <h3 className="mb-2 font-bold text-white text-sm">{item.title}</h3>
@@ -195,6 +332,15 @@ export default function Roadmap({ isOpen, onClose }: RoadmapProps) {
                                     <span className="text-[#999999] text-xs">Completed</span>
                                   </div>
                                 )}
+
+                                {
+                                  item.status === 'pending' && (
+                                    <div className="flex items-center gap-1">
+                                      <FaRegHourglass className="w-3 h-3 text-[#999999]" />
+                                      <span className="text-[#999999] text-xs">Pending</span>
+                                    </div>
+                                  )
+                                }
                               </div>
                             </div>
                           </div>
@@ -205,13 +351,6 @@ export default function Roadmap({ isOpen, onClose }: RoadmapProps) {
                 ))}
               </div>
             </div>
-          </div>
-
-          {/* Footer */}
-          <div className="bg-[#0f0f0f] px-4 sm:px-6 md:px-8 py-3 sm:py-4 border-[#262626] border-t">
-            <p className="text-gray-400 text-xs sm:text-sm text-center">
-              Stay tuned for more exciting updates and features coming to PlayMafia.io
-            </p>
           </div>
         </div>
       </div>
