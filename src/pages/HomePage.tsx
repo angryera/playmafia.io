@@ -4,6 +4,7 @@ import AnimatedText from '../components/AnimatedText'
 import Header from '../components/Header'
 import PressLogos from '../components/PressLogos'
 import VideoPopup from '../components/modals/VideoPopup'
+import NewPlayer from '../components/modals/NewPlayer'
 import { BUTTON_GRADIENTS, SLIDES_DATA } from '../consts/Slides'
 
 // Configuration constants
@@ -17,6 +18,7 @@ export default function HomePage() {
   const [randomSlideMapping, setRandomSlideMapping] = useState<number[]>([]) // Maps dots to random slides
   const [imageLoaded, setImageLoaded] = useState<Record<number, boolean>>({})
   const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false)
+  const [isNewPlayerOpen, setIsNewPlayerOpen] = useState(false)
 
   // Use the extracted slides data
   const slides = useMemo(() => SLIDES_DATA, [])
@@ -44,6 +46,15 @@ export default function HomePage() {
 
   const closeVideoPopup = useCallback(() => {
     setIsVideoPopupOpen(false)
+  }, [])
+
+  // New player modal handlers
+  const openNewPlayerModal = useCallback(() => {
+    setIsNewPlayerOpen(true)
+  }, [])
+
+  const closeNewPlayerModal = useCallback(() => {
+    setIsNewPlayerOpen(false)
   }, [])
 
 
@@ -170,7 +181,10 @@ export default function HomePage() {
                 ease="power2.out"
                 trigger={animationTrigger}
               />
-              <Button className={`${getButtonGradient(slides[currentSlideIndex]?.buttonColor || 'red')} shadow-2xl px-6 sm:px-7 md:px-8 lg:px-10 py-3 sm:py-3.5 md:py-4 lg:py-5 rounded-lg font-bold text-lg sm:text-xl md:text-xl lg:text-2xl transition-all duration-200 transform cursor-pointer`}>
+              <Button 
+                onClick={openNewPlayerModal}
+                className={`${getButtonGradient(slides[currentSlideIndex]?.buttonColor || 'red')} shadow-2xl px-6 sm:px-7 md:px-8 lg:px-10 py-3 sm:py-3.5 md:py-4 lg:py-5 rounded-lg font-bold text-lg sm:text-xl md:text-xl lg:text-2xl transition-all duration-200 transform cursor-pointer hover:scale-105 active:scale-95`}
+              >
                 {slides[currentSlideIndex]?.buttonText}
               </Button>
             </div>
@@ -222,6 +236,11 @@ export default function HomePage() {
         }}
         size="lg"
         title="Mafia Game Trailer"
+      />
+
+      <NewPlayer
+        isOpen={isNewPlayerOpen}
+        onClose={closeNewPlayerModal}
       />
     </>
   )

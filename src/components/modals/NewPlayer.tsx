@@ -148,14 +148,22 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
           />
 
           {/* Modal Content */}
-          <div className="relative flex shadow-2xl border-[#262626] border-2 rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden">
-            {/* Left Side - Image */}
-            <div className="relative w-1/2 min-h-[480px]">
+          <div className="relative flex md:flex-row flex-col shadow-2xl mx-4 md:mx-0 border-[#262626] border-2 rounded-2xl w-full max-w-4xl max-h-[95vh] md:max-h-[90vh] overflow-hidden">
+            {/* Close button - positioned relative to entire modal */}
+            <button
+              onClick={onClose}
+              className="top-4 md:top-6 right-4 md:right-6 z-20 absolute bg-black/50 hover:bg-black/70 p-1 rounded-full text-gray-400 hover:text-white transition-colors"
+            >
+              <XMarkIcon className="w-5 md:w-6 h-5 md:h-6" />
+            </button>
+
+            {/* Top/Left Side - Image */}
+            <div className="relative w-full md:w-1/2 h-[40vh] md:h-auto md:min-h-[480px]">
               {/* Character avatar */}
               <img
                 src={getAvatarUrl()}
                 alt={selectedGender ? `${selectedGender.name} character avatar` : "Character avatar"}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top sm:object-center"
                 onLoad={handleAvatarLoad}
                 onError={handleAvatarError}
               />
@@ -177,7 +185,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                     setAvatarNumber(generateRandomAvatar(selectedGender.id));
                   }}
                   disabled={isAvatarLoading}
-                  className="bottom-6 left-[50%] absolute flex items-center gap-2 bg-black/80 hover:bg-black/90 disabled:opacity-50 shadow-2xl backdrop-blur-sm px-3 py-2 rounded-full text-white text-xs transition-colors -translate-x-1/2 cursor-pointer disabled:cursor-not-allowed transform"
+                  className="bottom-4 md:bottom-6 left-[50%] absolute flex items-center gap-2 bg-black/80 hover:bg-black/90 disabled:opacity-50 shadow-2xl backdrop-blur-sm px-3 py-2 rounded-full text-white text-xs transition-colors -translate-x-1/2 cursor-pointer disabled:cursor-not-allowed transform"
                 >
                   <GrPowerReset className={`w-4 h-4 text-[#2fab75] ${isAvatarLoading ? 'animate-spin' : ''}`} />
                   {isAvatarLoading ? 'Loading...' : 'New Avatar'}
@@ -185,32 +193,24 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
               )}
 
               {/* Free to play badge */}
-              <div className="top-6 left-6 absolute bg-black/80 backdrop-blur-sm px-4 py-2 rounded-full">
+              <div className="top-4 md:top-6 left-4 md:left-6 absolute bg-black/80 backdrop-blur-sm px-3 md:px-4 py-2 rounded-full">
                 <div className="flex items-center space-x-2">
-                  <img src={'/assets/imgs/icons/currency.png'} className="mr-3 w-5 h-5" />
-                  <span className="font-medium text-white text-sm">Free to play</span>
+                  <img src={'/assets/imgs/icons/currency.png'} className="mr-2 md:mr-3 w-4 md:w-5 h-4 md:h-5" />
+                  <span className="font-medium text-white text-xs md:text-sm">Free to play</span>
                 </div>
               </div>
             </div>
 
-            {/* Right Side - Form */}
-            <div className="relative flex flex-col justify-center bg-[#191919] p-12 w-1/2">
-              {/* Close button */}
-              <button
-                onClick={onClose}
-                className="top-6 right-6 absolute text-gray-400 hover:text-white transition-colors"
-              >
-                <XMarkIcon className="w-6 h-6" />
-              </button>
-
+            {/* Bottom/Right Side - Form */}
+            <div className="relative flex flex-col justify-center bg-[#191919] p-6 md:p-12 w-full md:w-1/2 overflow-y-auto">
               {/* Form Content */}
-              <div className="space-y-8">
+              <div className="space-y-4 md:space-y-8">
                 <div className="text-center">
-                  <p className="mb-2 text-gray-400 text-sm">Get ready for your journey</p>
-                  <h2 className="font-bold text-white text-3xl">Who will you become ?</h2>
+                  <p className="mb-2 text-gray-400 text-xs md:text-sm">Get ready for your journey</p>
+                  <h2 className="font-bold text-white text-2xl md:text-3xl">Who will you become ?</h2>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
                   {/* Blockchain Selection */}
                   <Field>
                     <Listbox value={selectedBlockchain} onChange={setSelectedBlockchain}>
@@ -367,7 +367,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                   </Field>
 
                   {/* Referral Section */}
-                  <div className="space-y-3">
+                  <div className="space-y-2 md:space-y-3">
                     <div className="flex gap-3">
                       {/* Referral Code Input */}
                       <Field className="flex-1">
@@ -395,9 +395,9 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                   </div>
 
                   {/* Wallet Connection Section */}
-                  <div className="flex justify-between items-center space-y-4">
+                  <div className="flex md:flex-row flex-col justify-between items-center gap-4 md:gap-0 space-y-2 md:space-y-4">
                     {/* Terms Checkbox */}
-                    <Field className="flex justify-center items-center gap-1 mb-0">
+                    <Field className="flex justify-center md:justify-start items-center gap-1 mb-0">
                       <Checkbox
                         checked={acceptTerms}
                         onChange={setAcceptTerms}
@@ -406,7 +406,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                         <CheckIcon className="hidden group-data-[checked]:block size-3" />
                       </Checkbox>
 
-                      <label className="text-gray-300 text-xs whitespace-nowrap">
+                      <label className="text-gray-300 text-xs md:text-xs md:text-left text-center">
                         I accept the{' '}
                         <button
                           type="button"
@@ -438,9 +438,9 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                     </Field>
 
                     {/* Wallet Connection Status */}
-                    <div className="flex justify-center items-center gap-1">
+                    <div className="flex justify-center md:justify-end items-center gap-1">
                       <div className={`w-3 h-3 rounded-full ${isConnected ? 'bg-green-500' : 'bg-red-500'}`}></div>
-                      <span className={`text-xs whitespace-nowrap ${isConnected ? 'text-green-400' : 'text-red-400'}`}>
+                      <span className={`text-xs ${isConnected ? 'text-green-400' : 'text-red-400'}`}>
                         {isConnected ? 'Wallet connected' : 'Wallet not connected'}
                       </span>
                     </div>
@@ -452,7 +452,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                       type="button"
                       onClick={handleConnectWallet}
                       disabled={isConnecting || !acceptTerms}
-                      className="bg-gradient-to-r from-green-500 hover:from-green-600 disabled:from-gray-600 to-green-600 hover:to-green-700 disabled:to-gray-700 px-6 py-3 rounded-lg w-full font-semibold text-white transition-all duration-200 cursor-pointer disabled:cursor-not-allowed"
+                      className="bg-gradient-to-r from-green-500 hover:from-green-600 disabled:from-gray-600 to-green-600 hover:to-green-700 disabled:to-gray-700 px-4 md:px-6 py-3 rounded-lg w-full font-semibold text-white text-sm md:text-base transition-all duration-200 cursor-pointer disabled:cursor-not-allowed"
                     >
                       {isConnecting ? 'Connecting...' : 'Connect wallet'}
                     </button>
@@ -460,7 +460,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                     <button
                       type="submit"
                       disabled={!selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms}
-                      className="bg-gradient-to-r from-green-500 hover:from-green-600 disabled:from-gray-600 to-green-600 hover:to-green-700 disabled:to-gray-700 px-6 py-3 rounded-lg w-full font-semibold text-white transition-all duration-200 cursor-pointer disabled:cursor-not-allowed"
+                      className="bg-gradient-to-r from-green-500 hover:from-green-600 disabled:from-gray-600 to-green-600 hover:to-green-700 disabled:to-gray-700 px-4 md:px-6 py-3 rounded-lg w-full font-semibold text-white text-sm md:text-base transition-all duration-200 cursor-pointer disabled:cursor-not-allowed"
                     >
                       Create player
                     </button>

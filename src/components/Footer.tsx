@@ -44,32 +44,36 @@ export default function Footer() {
     };
 
     return (
-        <footer className="bg-[#111111] backdrop-blur-sm py-16">
-            <img src="/assets/bgs/footer_2.webp" alt="" srcSet="" className='top-0 right-0 absolute h-[300px]' />
+        <footer className="relative bg-[#111111] backdrop-blur-sm py-8 md:py-12 lg:py-16 overflow-hidden">
+            <img 
+                src="/assets/bgs/footer_2.webp" 
+                alt="" 
+                className='hidden md:block top-0 right-0 absolute opacity-50 md:opacity-100 h-[200px] md:h-[250px] lg:h-[300px]' 
+            />
 
-            <div className="mx-auto px-6 lg:px-8 max-w-[1440px]">
-                <div className="gap-20 grid grid-cols-1 lg:grid-cols-4">
+            <div className="z-10 relative mx-auto px-5 sm:px-6 lg:px-8 max-w-[1440px]">
+                <div className="gap-8 md:gap-12 lg:gap-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
                     {/* Logo and Description */}
-                    <div className="lg:col-span-1">
-                        <div className="flex items-center space-x-3 mb-6">
-                            <img src="/assets/imgs/logo.png" alt="MAFIA" className="w-12 h-12" />
-                            <h3 className="font-bold text-white text-2xl">MAFIA</h3>
+                    <div className="sm:col-span-2 lg:col-span-1 mb-8 sm:mb-0">
+                        <div className="flex items-center space-x-3 mb-4 sm:mb-6">
+                            <img src="/assets/imgs/logo.png" alt="MAFIA" className="w-10 sm:w-12 h-10 sm:h-12" />
+                            <h3 className="font-bold text-white text-xl sm:text-2xl">MAFIA</h3>
                         </div>
-                        <p className="text-gray-400 text-sm leading-relaxed">
+                        <p className="max-w-sm text-gray-400 text-sm sm:text-base leading-relaxed">
                             A revolutionizing social blockchain game where only the strongest survive.
                         </p>
                     </div>
 
                     {/* Game Links */}
-                    <div className="lg:col-span-1">
-                        <h4 className="mb-3 pb-2 border-[#161616] border-b font-semibold text-white text-sm uppercase tracking-wider">
+                    <div className="mb-8 sm:mb-0">
+                        <h4 className="mb-3 sm:mb-4 pb-2 border-[#161616] border-b font-semibold text-white text-sm sm:text-base uppercase tracking-wider">
                             Game links
                         </h4>
-                        <ul className="flex flex-col gap-1">
+                        <ul className="sm:flex sm:flex-col gap-2 sm:gap-1 grid grid-cols-3">
                             <li>
                                 <button
                                     onClick={() => handleExternalLink('#', 'documentation')}
-                                    className="text-gray-400 hover:text-white text-sm transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     Documentation
                                 </button>
@@ -77,7 +81,7 @@ export default function Footer() {
                             <li>
                                 <button
                                     onClick={() => handleExternalLink('#', 'launch_app')}
-                                    className="text-gray-400 hover:text-white text-sm transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     Launch app
                                 </button>
@@ -88,7 +92,7 @@ export default function Footer() {
                                         trackFooterNavigation('action', 'sign_up');
                                         // Trigger New Player modal or navigate to sign up
                                     }}
-                                    className="text-gray-400 hover:text-white text-sm transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     Sign up
                                 </button>
@@ -96,7 +100,7 @@ export default function Footer() {
                             <li>
                                 <button
                                     onClick={() => handleExternalLink('#', 'analytics')}
-                                    className="text-gray-400 hover:text-white text-sm transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     Analytics
                                 </button>
@@ -104,7 +108,7 @@ export default function Footer() {
                             <li>
                                 <button
                                     onClick={() => handleExternalLink('#', 'intro_video')}
-                                    className="text-gray-400 hover:text-white text-sm transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     Intro video
                                 </button>
@@ -113,15 +117,15 @@ export default function Footer() {
                     </div>
 
                     {/* Other */}
-                    <div className="lg:col-span-1">
-                        <h4 className="mb-3 pb-2 border-[#161616] border-b font-semibold text-white text-sm uppercase tracking-wider">
+                    <div className="mb-8 sm:mb-0">
+                        <h4 className="mb-3 sm:mb-4 pb-2 border-[#161616] border-b font-semibold text-white text-sm sm:text-base uppercase tracking-wider">
                             Other
                         </h4>
-                        <ul className="flex flex-col gap-1">
+                        <ul className="sm:flex sm:flex-col gap-2 sm:gap-1 grid grid-cols-3">
                             <li>
                                 <button
                                     onClick={() => handleModalNavigation('/game-support', 'support')}
-                                    className="text-gray-400 hover:text-white text-sm transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     Support
                                 </button>
@@ -129,7 +133,7 @@ export default function Footer() {
                             <li>
                                 <button
                                     onClick={() => handleModalNavigation('/updates', 'updates')}
-                                    className="text-gray-400 hover:text-white text-sm transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     Updates
                                 </button>
@@ -137,7 +141,7 @@ export default function Footer() {
                             <li>
                                 <button
                                     onClick={() => handleModalNavigation('/roadmap', 'road_map')}
-                                    className="text-gray-400 hover:text-white text-sm transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     Road map
                                 </button>
@@ -145,7 +149,7 @@ export default function Footer() {
                             <li>
                                 <button
                                     onClick={() => handleModalNavigation('/press-kit', 'press_kit')}
-                                    className="text-gray-400 hover:text-white text-sm transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     Press kit
                                 </button>
@@ -153,7 +157,7 @@ export default function Footer() {
                             <li>
                                 <button
                                     onClick={() => handleModalNavigation('/terms-of-service', 'terms_conditions')}
-                                    className="text-gray-400 hover:text-white text-sm transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     Terms & Conditions
                                 </button>
@@ -162,44 +166,44 @@ export default function Footer() {
                     </div>
 
                     {/* Socials */}
-                    <div className="lg:col-span-1">
-                        <h4 className="mb-3 pb-2 border-[#161616] border-b font-semibold text-white text-sm uppercase tracking-wider">
+                    <div className="mb-8 sm:mb-0">
+                        <h4 className="mb-3 sm:mb-4 pb-2 border-[#161616] border-b font-semibold text-white text-sm sm:text-base uppercase tracking-wider">
                             Socials
                         </h4>
-                        <ul className="flex flex-col gap-1">
+                        <ul className="sm:flex sm:flex-col gap-2 sm:gap-1 grid grid-cols-3">
                             <li>
                                 <button
                                     onClick={() => handleExternalLink('https://discord.gg/playmafia', 'discord')}
-                                    className="group flex items-center space-x-3 text-gray-400 hover:text-white text-sm transition-colors"
+                                    className="group flex items-center space-x-3 py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
-                                    <SiDiscord className="w-5 h-5 text-[#5865F2] group-hover:text-[#4752C4]" />
+                                    <SiDiscord className="flex-shrink-0 w-5 sm:w-6 h-5 sm:h-6 text-[#5865F2] group-hover:text-[#4752C4]" />
                                     <span>Discord</span>
                                 </button>
                             </li>
                             <li>
                                 <button
                                     onClick={() => handleExternalLink('https://t.me/playmafia', 'telegram')}
-                                    className="group flex items-center space-x-3 text-gray-400 hover:text-white text-sm transition-colors"
+                                    className="group flex items-center space-x-3 py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
-                                    <SiTelegram className="w-5 h-5 text-[#26A5E4] group-hover:text-[#1E88CC]" />
+                                    <SiTelegram className="flex-shrink-0 w-5 sm:w-6 h-5 sm:h-6 text-[#26A5E4] group-hover:text-[#1E88CC]" />
                                     <span>Telegram</span>
                                 </button>
                             </li>
                             <li>
                                 <button
                                     onClick={() => handleExternalLink('https://x.com/playmafia', 'x')}
-                                    className="group flex items-center space-x-3 text-gray-400 hover:text-white text-sm transition-colors"
+                                    className="group flex items-center space-x-3 py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
-                                    <SiX className="w-5 h-5 text-white group-hover:text-gray-300" />
+                                    <SiX className="flex-shrink-0 w-5 sm:w-6 h-5 sm:h-6 text-white group-hover:text-gray-300" />
                                     <span>X</span>
                                 </button>
                             </li>
                             <li>
                                 <button
                                     onClick={() => handleExternalLink('https://youtube.com/@playmafia', 'youtube')}
-                                    className="group flex items-center space-x-3 text-gray-400 hover:text-white text-sm transition-colors"
+                                    className="group flex items-center space-x-3 py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
-                                    <SiYoutube className="w-5 h-5 text-[#FF0000] group-hover:text-[#CC0000]" />
+                                    <SiYoutube className="flex-shrink-0 w-5 sm:w-6 h-5 sm:h-6 text-[#FF0000] group-hover:text-[#CC0000]" />
                                     <span>Youtube</span>
                                 </button>
                             </li>
