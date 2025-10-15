@@ -1,9 +1,13 @@
-import { useState, useEffect } from 'react';
-import { XMarkIcon, ChevronDownIcon, CheckIcon } from '@heroicons/react/24/outline';
-import { Listbox, ListboxButton, ListboxOptions, ListboxOption, Field, Input, Checkbox } from '@headlessui/react';
-import { IoMdMale, IoMdFemale } from "react-icons/io";
-import { CHAIN_LOGOS_URL } from '../../consts/Link';
+import { Checkbox, Field, Input, Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react';
+import { CheckIcon, ChevronDownIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { countries } from 'country-flags-svg-v2';
+import { useEffect, useState } from 'react';
+import { GrPowerReset } from "react-icons/gr";
+import { IoMdFemale, IoMdMale } from "react-icons/io";
+
+import { FEMALE_AVATAR_COUNT, MALE_AVATAR_COUNT } from '../../consts/Avatar';
+import { AVATAR_BASE_URL, CHAIN_LOGOS_URL } from '../../consts/Link';
+
 import { useWallet } from '../../hooks/useWallet';
 import TermsOfService from './TermsOfService';
 
@@ -27,12 +31,38 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   const [characterName, setCharacterName] = useState('');
   const [selectedCountry, setSelectedCountry] = useState<{ id: string, name: string } | null>(null);
   const [selectedGender, setSelectedGender] = useState<{ id: string, name: string, icon: React.ComponentType<{ className?: string }>, iconColor: string } | null>(null);
+  const [avatarNumber, setAvatarNumber] = useState<number>(1);
   const [referralCode, setReferralCode] = useState('');
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
 
   // Wallet connection
   const { isConnected, isConnecting, connectWallet } = useWallet();
+
+  // Generate random avatar number based on gender
+  const generateRandomAvatar = (gender: string) => {
+    if (gender === 'male') {
+      return Math.floor(Math.random() * MALE_AVATAR_COUNT) + 1;
+    } else if (gender === 'female') {
+      return Math.floor(Math.random() * FEMALE_AVATAR_COUNT) + 1;
+    }
+    return 1;
+  };
+
+  // Update avatar when gender changes
+  useEffect(() => {
+    if (selectedGender) {
+      setAvatarNumber(generateRandomAvatar(selectedGender.id));
+    }
+  }, [selectedGender]);
+
+  // Generate avatar URL
+  const getAvatarUrl = () => {
+    if (selectedGender) {
+      return `${AVATAR_BASE_URL}/${selectedGender.id}/original/${avatarNumber}.png`;
+    }
+    return "https://play-mafia.sfo3.cdn.digitaloceanspaces.com/bgs/riding-donkey.jpg"; // fallback
+  };
 
   const blockchainOptions = [
     { id: 'bnb', name: 'BNB Chain', logo: `${CHAIN_LOGOS_URL}/bnb.png` },
@@ -87,6 +117,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
       name: characterName,
       country: selectedCountry.id,
       gender: selectedGender.id,
+      avatarNumber: avatarNumber,
       referralCode: referralCode || null
     });
     onClose();
@@ -110,11 +141,25 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
           <div className="relative flex shadow-2xl border-[#262626] border-2 rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden">
             {/* Left Side - Image */}
             <div className="relative w-1/2 min-h-[480px]">
+              {/* Character avatar */}
               <img
-                src="https://play-mafia.sfo3.cdn.digitaloceanspaces.com/bgs/riding-donkey.jpg"
-                alt="Character riding donkey"
+                src={getAvatarUrl()}
+                alt={selectedGender ? `${selectedGender.name} character avatar` : "Character avatar"}
                 className="w-full h-full object-cover"
               />
+
+              {/* Avatar regenerate button */}
+              {selectedGender && (
+                <button
+                  type="button"
+                  onClick={() => setAvatarNumber(generateRandomAvatar(selectedGender.id))}
+                  className="bottom-6 left-[50%] absolute flex items-center gap-2 bg-black/80 hover:bg-black/90 shadow-2xl backdrop-blur-sm px-3 py-2 rounded-full text-white text-xs transition-colors -translate-x-1/2 cursor-pointer transform"
+                >
+                  <GrPowerReset className="w-4 h-4 text-[#2fab75]" />
+                  New Avatar
+                </button>
+              )}
+
               {/* Free to play badge */}
               <div className="top-6 left-6 absolute bg-black/80 backdrop-blur-sm px-4 py-2 rounded-full">
                 <div className="flex items-center space-x-2">
