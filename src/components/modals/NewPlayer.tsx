@@ -32,6 +32,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   const [selectedCountry, setSelectedCountry] = useState<{ id: string, name: string } | null>(null);
   const [selectedGender, setSelectedGender] = useState<{ id: string, name: string, icon: React.ComponentType<{ className?: string }>, iconColor: string } | null>(null);
   const [avatarNumber, setAvatarNumber] = useState<number>(1);
+  const [isAvatarLoading, setIsAvatarLoading] = useState(false);
   const [referralCode, setReferralCode] = useState('');
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
@@ -52,6 +53,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   // Update avatar when gender changes
   useEffect(() => {
     if (selectedGender) {
+      setIsAvatarLoading(true);
       setAvatarNumber(generateRandomAvatar(selectedGender.id));
     }
   }, [selectedGender]);
@@ -127,6 +129,14 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
     connectWallet();
   };
 
+  const handleAvatarLoad = () => {
+    setIsAvatarLoading(false);
+  };
+
+  const handleAvatarError = () => {
+    setIsAvatarLoading(false);
+  };
+
   return (
     <>
       <div className="z-[9999] fixed inset-0 overflow-hidden">
@@ -146,17 +156,31 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                 src={getAvatarUrl()}
                 alt={selectedGender ? `${selectedGender.name} character avatar` : "Character avatar"}
                 className="w-full h-full object-cover"
+                onLoad={handleAvatarLoad}
+                onError={handleAvatarError}
               />
+
+              {/* Loading skeleton */}
+              {isAvatarLoading && (
+                <div className="absolute inset-0 bg-[#000000] opacity-0 animate-pulse">
+                  <div className="flex flex-col justify-center items-center w-full h-full">
+                  </div>
+                </div>
+              )}
 
               {/* Avatar regenerate button */}
               {selectedGender && (
                 <button
                   type="button"
-                  onClick={() => setAvatarNumber(generateRandomAvatar(selectedGender.id))}
-                  className="bottom-6 left-[50%] absolute flex items-center gap-2 bg-black/80 hover:bg-black/90 shadow-2xl backdrop-blur-sm px-3 py-2 rounded-full text-white text-xs transition-colors -translate-x-1/2 cursor-pointer transform"
+                  onClick={() => {
+                    setIsAvatarLoading(true);
+                    setAvatarNumber(generateRandomAvatar(selectedGender.id));
+                  }}
+                  disabled={isAvatarLoading}
+                  className="bottom-6 left-[50%] absolute flex items-center gap-2 bg-black/80 hover:bg-black/90 disabled:opacity-50 shadow-2xl backdrop-blur-sm px-3 py-2 rounded-full text-white text-xs transition-colors -translate-x-1/2 cursor-pointer disabled:cursor-not-allowed transform"
                 >
-                  <GrPowerReset className="w-4 h-4 text-[#2fab75]" />
-                  New Avatar
+                  <GrPowerReset className={`w-4 h-4 text-[#2fab75] ${isAvatarLoading ? 'animate-spin' : ''}`} />
+                  {isAvatarLoading ? 'Loading...' : 'New Avatar'}
                 </button>
               )}
 

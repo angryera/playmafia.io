@@ -45,9 +45,7 @@ export default function Footer() {
 
     return (
         <footer className="bg-[#111111] backdrop-blur-sm py-16">
-            <img src="/assets/bgs/footer_1.webp" alt="" srcSet="" className='top-0 left-0 absolute h-[300px]' />
-
-            <img src="/assets/bgs/footer_2.webp" alt="" srcSet="" className='top-0 right-0 absolute h-[300px]'/>
+            <img src="/assets/bgs/footer_2.webp" alt="" srcSet="" className='top-0 right-0 absolute h-[300px]' />
 
             <div className="mx-auto px-6 lg:px-8 max-w-[1440px]">
                 <div className="gap-20 grid grid-cols-1 lg:grid-cols-4">
