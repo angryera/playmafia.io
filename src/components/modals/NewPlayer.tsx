@@ -11,6 +11,9 @@ import { AVATAR_BASE_URL, CHAIN_LOGOS_URL } from '../../consts/Link';
 import { useWallet } from '../../hooks/useWallet';
 import TermsOfService from './TermsOfService';
 
+// Configuration constants
+const MAX_PROFILE_NAME_LEN = 14;
+
 // Analytics type declarations
 declare global {
   interface Window {
@@ -29,6 +32,7 @@ interface NewPlayerProps {
 export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   const [selectedBlockchain, setSelectedBlockchain] = useState<{ id: string, name: string, logo: string, disabled?: boolean } | null>(null);
   const [characterName, setCharacterName] = useState('');
+  const [validationMessage, setValidationMessage] = useState('');
   const [selectedCountry, setSelectedCountry] = useState<{ id: string, name: string } | null>(null);
   const [selectedGender, setSelectedGender] = useState<{ id: string, name: string, icon: React.ComponentType<{ className?: string }>, iconColor: string } | null>(null);
   const [avatarNumber, setAvatarNumber] = useState<number>(1);
@@ -64,6 +68,44 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
       return `${AVATAR_BASE_URL}/${selectedGender.id}/original/${avatarNumber}.png`;
     }
     return "https://play-mafia.sfo3.cdn.digitaloceanspaces.com/bgs/riding-donkey.jpg"; // fallback
+  };
+
+  // Check for duplicate names (placeholder function - implement as needed)
+  const checkDuplicated = () => {
+    // TODO: Implement actual duplicate check against backend/database
+    // For now, return false (no duplicates)
+    return false;
+  };
+
+  // Handle profile name validation
+  const handleProfileNameChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    let value = event.target.value;
+
+    if (value.length === 0) {
+      setCharacterName(value);
+      setValidationMessage('');
+      return;
+    } else {
+      value = value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
+
+      const regex = /^[A-Z][a-z]*$/;
+
+      if (value.length > MAX_PROFILE_NAME_LEN) {
+        setValidationMessage(
+          `Maximum Profile name length is ${MAX_PROFILE_NAME_LEN} letters`
+        );
+        return;
+      }
+
+      if (regex.test(value)) {
+        setCharacterName(value);
+        if (checkDuplicated()) return;
+
+        setValidationMessage("");
+      } else {
+        setValidationMessage("Profile name must consist only of letters.");
+      }
+    }
   };
 
   const blockchainOptions = [
@@ -110,7 +152,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isConnected || !selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms) {
+    if (!isConnected || !selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms || validationMessage) {
       return;
     }
     // Handle form submission
@@ -319,12 +361,15 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                       <Input
                         type="text"
                         value={characterName}
-                        onChange={(e) => setCharacterName(e.target.value)}
+                        onChange={handleProfileNameChange}
                         placeholder="Type character name"
-                        className="bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm transition-colors placeholder-gray-500"
-                        maxLength={20}
+                        className={`bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm transition-colors placeholder-gray-500 border border-transparent ${validationMessage ? 'border border-red-500' : ''}`}
+                        maxLength={MAX_PROFILE_NAME_LEN}
                       />
                       <img src="/assets/imgs/icons/new-player/user.png" alt="User" className="top-1/2 left-3 absolute w-4 h-4 -translate-y-1/2 transform" />
+                      {validationMessage && (
+                        <p className="top-full left-1 z-10 absolute bg-[#191919] mt-1 px-1 text-red-400 text-xs">{validationMessage}</p>
+                      )}
                     </div>
                   </Field>
 
@@ -339,13 +384,13 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                           <img src="/assets/imgs/icons/new-player/globe.png" alt="Country" className="top-1/2 left-3 absolute w-4 h-4 -translate-y-1/2 transform" />
                           <ChevronDownIcon className="top-1/2 right-3 absolute w-5 h-5 text-gray-400 -translate-y-1/2 pointer-events-none transform" />
                         </ListboxButton>
-                        <ListboxOptions className="z-[9999] absolute bg-[#020202] shadow-lg mt-1 rounded-lg focus:outline-none w-full max-h-60 overflow-auto">
+                        <ListboxOptions className="z-[9999] absolute bg-[#020202] shadow-lg mt-1 border border-[#606060]/40 rounded-lg focus:outline-none w-full max-h-40 overflow-auto">
                           {countryOptions.map((option) => (
                             <ListboxOption
                               key={option.id}
                               value={option}
                               className={({ focus, selected }) =>
-                                `relative cursor-pointer select-none py-3 px-4 text-sm transition-colors ${focus ? 'bg-gray-600 text-white' : 'text-white hover:bg-gray-700'
+                                `relative cursor-pointer select-none py-2 px-3 text-sm transition-colors ${focus ? 'bg-gray-600 text-white' : 'text-white hover:bg-gray-700'
                                 } ${selected ? 'bg-gray-600' : ''}`
                               }
                             >
@@ -459,7 +504,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                   ) : (
                     <button
                       type="submit"
-                      disabled={!selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms}
+                      disabled={!selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms || !!validationMessage}
                       className="bg-gradient-to-r from-green-500 hover:from-green-600 disabled:from-gray-600 to-green-600 hover:to-green-700 disabled:to-gray-700 px-4 md:px-6 py-3 rounded-lg w-full font-semibold text-white text-sm md:text-base transition-all duration-200 cursor-pointer disabled:cursor-not-allowed"
                     >
                       Create player
