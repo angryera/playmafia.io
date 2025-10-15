@@ -44,11 +44,11 @@ export default function Footer() {
     };
 
     return (
-        <footer className="relative bg-[#111111] backdrop-blur-sm py-8 md:py-12 lg:py-16 overflow-hidden">
+        <footer className="relative bg-[#111111] backdrop-blur-sm py-8 md:py-12 overflow-hidden">
             <img 
                 src="/assets/bgs/footer_2.webp" 
                 alt="" 
-                className='hidden md:block top-0 right-0 absolute opacity-50 md:opacity-100 h-[200px] md:h-[250px] lg:h-[300px]' 
+                className='hidden md:block right-0 bottom-0 absolute opacity-50 md:opacity-100 h-[200px] md:h-[250px] lg:h-[300px]' 
             />
 
             <div className="z-10 relative mx-auto px-5 sm:px-6 lg:px-8 max-w-[1440px]">
