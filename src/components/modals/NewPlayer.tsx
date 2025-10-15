@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { XMarkIcon, ChevronDownIcon, CheckIcon } from '@heroicons/react/24/outline';
 import { Listbox, ListboxButton, ListboxOptions, ListboxOption, Field, Input, Checkbox } from '@headlessui/react';
+import { IoMdMale, IoMdFemale } from "react-icons/io";
 import { CHAIN_LOGOS_URL } from '../../consts/Link';
-import { findFlagUrlByIso2Code } from 'country-flags-svg-v2';
+import { countries } from 'country-flags-svg-v2';
 import { useWallet } from '../../hooks/useWallet';
 import TermsOfService from './TermsOfService';
 
@@ -24,8 +25,8 @@ interface NewPlayerProps {
 export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   const [selectedBlockchain, setSelectedBlockchain] = useState<{ id: string, name: string, logo: string, disabled?: boolean } | null>(null);
   const [characterName, setCharacterName] = useState('');
-  const [selectedCountry, setSelectedCountry] = useState<{ id: string, name: string, flag: string } | null>(null);
-  const [selectedGender, setSelectedGender] = useState<{ id: string, name: string } | null>(null);
+  const [selectedCountry, setSelectedCountry] = useState<{ id: string, name: string } | null>(null);
+  const [selectedGender, setSelectedGender] = useState<{ id: string, name: string, icon: React.ComponentType<{ className?: string }>, iconColor: string } | null>(null);
   const [referralCode, setReferralCode] = useState('');
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
@@ -40,21 +41,14 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
     { id: 'monad', name: 'Monad (Coming Soon)', logo: `${CHAIN_LOGOS_URL}/monad.png`, disabled: true },
   ];
 
-  const countryOptions = [
-    { id: 'us', name: 'United States', flag: findFlagUrlByIso2Code('US') },
-    { id: 'gb', name: 'United Kingdom', flag: findFlagUrlByIso2Code('GB') },
-    { id: 'ca', name: 'Canada', flag: findFlagUrlByIso2Code('CA') },
-    { id: 'au', name: 'Australia', flag: findFlagUrlByIso2Code('AU') },
-    { id: 'de', name: 'Germany', flag: findFlagUrlByIso2Code('DE') },
-    { id: 'fr', name: 'France', flag: findFlagUrlByIso2Code('FR') },
-    { id: 'jp', name: 'Japan', flag: findFlagUrlByIso2Code('JP') },
-    { id: 'kr', name: 'South Korea', flag: findFlagUrlByIso2Code('KR') },
-    { id: 'other', name: 'Other', flag: '🌐' },
-  ];
+  const countryOptions = countries.map(country => ({
+    id: country.iso2.toLowerCase(),
+    name: country.name
+  }));
 
   const genderOptions = [
-    { id: 'male', name: 'Male' },
-    { id: 'female', name: 'Female' },
+    { id: 'male', name: 'Male', icon: IoMdMale, iconColor: 'text-blue-500' },
+    { id: 'female', name: 'Female', icon: IoMdFemale, iconColor: 'text-pink-500' },
   ];
 
   // Disable body scroll when modal is open
@@ -202,6 +196,54 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                     </Listbox>
                   </Field>
 
+                  {/* Gender Selection */}
+                  <Field>
+                    <Listbox value={selectedGender} onChange={setSelectedGender}>
+                      <div className="relative">
+                        <ListboxButton className="bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm text-left transition-colors cursor-pointer">
+                          <div className="flex items-center">
+                            {selectedGender ? (
+                              <>
+                                <selectedGender.icon className={`w-4 h-4 mr-3 ${selectedGender.iconColor}`} />
+                                <span className="text-white">{selectedGender.name}</span>
+                              </>
+                            ) : (
+                              <span className="text-gray-500">Select gender</span>
+                            )}
+                          </div>
+                          <img src="/assets/imgs/icons/new-player/gender.png" alt="Gender" className="top-1/2 left-3 absolute w-4 h-4 -translate-y-1/2 transform" />
+                          <ChevronDownIcon className="top-1/2 right-3 absolute w-5 h-5 text-gray-400 -translate-y-1/2 pointer-events-none transform" />
+                        </ListboxButton>
+                        <ListboxOptions className="z-[9999] absolute bg-[#020202] shadow-lg mt-1 rounded-lg focus:outline-none w-full max-h-60 overflow-auto">
+                          {genderOptions.map((option) => (
+                            <ListboxOption
+                              key={option.id}
+                              value={option}
+                              className={({ focus, selected }) =>
+                                `relative cursor-pointer select-none py-3 px-4 text-sm transition-colors ${focus ? 'bg-gray-600 text-white' : 'text-white hover:bg-gray-700'
+                                } ${selected ? 'bg-gray-600' : ''}`
+                              }
+                            >
+                              {({ selected }) => (
+                                <div className="flex justify-between items-center">
+                                  <div className="flex items-center">
+                                    <option.icon className={`w-4 h-4 mr-3 ${option.iconColor}`} />
+                                    <span className={selected ? 'font-medium' : 'font-normal'}>
+                                      {option.name}
+                                    </span>
+                                  </div>
+                                  {selected && (
+                                    <CheckIcon className="w-4 h-4 text-green-500" />
+                                  )}
+                                </div>
+                              )}
+                            </ListboxOption>
+                          ))}
+                        </ListboxOptions>
+                      </div>
+                    </Listbox>
+                  </Field>
+
                   {/* Character Name */}
                   <Field>
                     <div className="relative">
@@ -222,70 +264,14 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                     <Listbox value={selectedCountry} onChange={setSelectedCountry}>
                       <div className="relative">
                         <ListboxButton className="bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm text-left transition-colors cursor-pointer">
-                          <div className="flex items-center">
-                            {selectedCountry ? (
-                              <>
-                                {selectedCountry.id === 'other' ? (
-                                  <span className="mr-3 text-lg">{selectedCountry.flag}</span>
-                                ) : (
-                                  <img src={selectedCountry.flag} alt={selectedCountry.name} className="mr-3 w-5 h-5" />
-                                )}
-                                <span className="text-white">{selectedCountry.name}</span>
-                              </>
-                            ) : (
-                              <span className="text-gray-500">Select country</span>
-                            )}
-                          </div>
+                          <span className={selectedCountry ? 'text-white' : 'text-gray-500'}>
+                            {selectedCountry ? selectedCountry.name : 'Select country'}
+                          </span>
                           <img src="/assets/imgs/icons/new-player/globe.png" alt="Country" className="top-1/2 left-3 absolute w-4 h-4 -translate-y-1/2 transform" />
                           <ChevronDownIcon className="top-1/2 right-3 absolute w-5 h-5 text-gray-400 -translate-y-1/2 pointer-events-none transform" />
                         </ListboxButton>
-                        <ListboxOptions className="z-[9999] absolute bg-[#020202] shadow-lg mt-1 rounded-lg focus:outline-none w-full max-h-50 overflow-auto">
-                          {countryOptions.map((option) => (
-                            <ListboxOption
-                              key={option.id}
-                              value={option}
-                              className={({ focus, selected }) =>
-                                `relative cursor-pointer select-none py-3 px-4 text-sm transition-colors ${focus ? 'bg-gray-600 text-white' : 'text-white hover:bg-gray-700'
-                                } ${selected ? 'bg-gray-600' : ''}`
-                              }
-                            >
-                              {({ selected }) => (
-                                <div className="flex justify-between items-center">
-                                  <div className="flex items-center">
-                                    {option.id === 'other' ? (
-                                      <span className="mr-3 text-lg">{option.flag}</span>
-                                    ) : (
-                                      <img src={option.flag} alt={option.name} className="mr-3 w-5 h-5" />
-                                    )}
-                                    <span className={selected ? 'font-medium' : 'font-normal'}>
-                                      {option.name}
-                                    </span>
-                                  </div>
-                                  {selected && (
-                                    <CheckIcon className="w-4 h-4 text-green-500" />
-                                  )}
-                                </div>
-                              )}
-                            </ListboxOption>
-                          ))}
-                        </ListboxOptions>
-                      </div>
-                    </Listbox>
-                  </Field>
-
-                  {/* Gender Selection */}
-                  <Field>
-                    <Listbox value={selectedGender} onChange={setSelectedGender}>
-                      <div className="relative">
-                        <ListboxButton className="bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm text-left transition-colors cursor-pointer">
-                          <span className={selectedGender ? 'text-white' : 'text-gray-500'}>
-                            {selectedGender ? selectedGender.name : 'Select gender'}
-                          </span>
-                          <img src="/assets/imgs/icons/new-player/gender.png" alt="Gender" className="top-1/2 left-3 absolute w-4 h-4 -translate-y-1/2 transform" />
-                          <ChevronDownIcon className="top-1/2 right-3 absolute w-5 h-5 text-gray-400 -translate-y-1/2 pointer-events-none transform" />
-                        </ListboxButton>
                         <ListboxOptions className="z-[9999] absolute bg-[#020202] shadow-lg mt-1 rounded-lg focus:outline-none w-full max-h-60 overflow-auto">
-                          {genderOptions.map((option) => (
+                          {countryOptions.map((option) => (
                             <ListboxOption
                               key={option.id}
                               value={option}
