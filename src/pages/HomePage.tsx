@@ -99,7 +99,6 @@ export default function HomePage() {
 
       img.onload = () => {
         setImageLoaded(prev => ({ ...prev, [index]: true }))
-        console.log(`Image loaded successfully: ${slide.image}`)
       }
 
       img.onerror = (error) => {

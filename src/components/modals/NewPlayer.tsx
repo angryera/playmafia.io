@@ -6,9 +6,13 @@ import { GrPowerReset } from "react-icons/gr";
 import { IoMdFemale, IoMdMale } from "react-icons/io";
 
 import { FEMALE_AVATAR_COUNT, MALE_AVATAR_COUNT } from '../../consts/Avatar';
-import { AVATAR_BASE_URL, CHAIN_LOGOS_URL } from '../../consts/Link';
+import type { BlockchainOption } from '../../consts/Blockchain';
+import { BLOCKCHAIN_OPTIONS } from '../../consts/Blockchain';
+import { AVATAR_BASE_URL } from '../../consts/Link';
 
 import { useWallet } from '../../hooks/useWallet';
+import { useAppDispatch, useAppSelector } from '../../store/hooks';
+import { clearProfiles, getProfileNames } from '../../store/slices/profileSlice';
 import TermsOfService from './TermsOfService';
 
 // Configuration constants
@@ -30,7 +34,14 @@ interface NewPlayerProps {
 }
 
 export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
-  const [selectedBlockchain, setSelectedBlockchain] = useState<{ id: string, name: string, logo: string, disabled?: boolean } | null>(null);
+  // Redux hooks
+  const dispatch = useAppDispatch();
+  const { profiles } = useAppSelector((state) => state.profile);
+
+  // Wallet connection
+  const { isConnected, isConnecting, connectWallet } = useWallet();
+
+  const [selectedBlockchain, setSelectedBlockchain] = useState<BlockchainOption | null>(null);
   const [characterName, setCharacterName] = useState('');
   const [validationMessage, setValidationMessage] = useState('');
   const [selectedCountry, setSelectedCountry] = useState<{ id: string, name: string } | null>(null);
@@ -41,8 +52,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
 
-  // Wallet connection
-  const { isConnected, isConnecting, connectWallet } = useWallet();
+  const [isReferralEnabled] = useState(false);
 
   // Generate random avatar number based on gender
   const generateRandomAvatar = (gender: string) => {
@@ -70,11 +80,22 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
     return "https://play-mafia.sfo3.cdn.digitaloceanspaces.com/bgs/riding-donkey.jpg"; // fallback
   };
 
-  // Check for duplicate names (placeholder function - implement as needed)
-  const checkDuplicated = () => {
-    // TODO: Implement actual duplicate check against backend/database
-    // For now, return false (no duplicates)
-    return false;
+  // Fetch profile names when blockchain changes
+  useEffect(() => {
+    if (isOpen && selectedBlockchain && !selectedBlockchain.disabled) {
+      dispatch(clearProfiles());
+      dispatch(getProfileNames(selectedBlockchain.id));
+    }
+  }, [isOpen, selectedBlockchain, dispatch]);
+
+  // Check for duplicate names
+  const checkDuplicated = (name: string) => {
+    const profileNames = profiles.map(profile => profile.name.toLowerCase());
+    const isDuplicate = profileNames.includes(name.toLowerCase());
+    if (isDuplicate) {
+      setValidationMessage("This profile name is already taken.");
+    }
+    return isDuplicate;
   };
 
   // Handle profile name validation
@@ -99,7 +120,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
 
       if (regex.test(value)) {
         setCharacterName(value);
-        if (checkDuplicated()) return;
+        if (checkDuplicated(value)) return;
 
         setValidationMessage("");
       } else {
@@ -107,13 +128,6 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
       }
     }
   };
-
-  const blockchainOptions = [
-    { id: 'bnb', name: 'BNB Chain', logo: `${CHAIN_LOGOS_URL}/bnb.png` },
-    { id: 'pulsechain', name: 'Pulsechain', logo: `${CHAIN_LOGOS_URL}/pls.png` },
-    { id: 'base', name: 'BASE (Coming Soon)', logo: `${CHAIN_LOGOS_URL}/base.png`, disabled: true },
-    { id: 'monad', name: 'Monad (Coming Soon)', logo: `${CHAIN_LOGOS_URL}/monad.png`, disabled: true },
-  ];
 
   const countryOptions = countries.map(country => ({
     id: country.iso2.toLowerCase(),
@@ -150,12 +164,14 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isConnected || !selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms || validationMessage) {
       return;
     }
-    // Handle form submission
+
+    // TODO: Implement API call to create player
+    // Use getBackendUrl(selectedBlockchain.id) to get the correct backend URL
     console.log('Creating new player:', {
       blockchain: selectedBlockchain.id,
       name: characterName,
@@ -227,7 +243,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                     setAvatarNumber(generateRandomAvatar(selectedGender.id));
                   }}
                   disabled={isAvatarLoading}
-                  className="bottom-4 md:bottom-6 left-[50%] absolute flex items-center gap-2 bg-black/80 hover:bg-black/90 disabled:opacity-50 shadow-2xl backdrop-blur-sm px-3 py-2 rounded-full text-white text-xs transition-colors -translate-x-1/2 cursor-pointer disabled:cursor-not-allowed transform"
+                  className="bottom-4 md:bottom-6 left-[50%] absolute flex items-center gap-2 bg-black/80 hover:bg-black/90 disabled:opacity-50 shadow-2xl backdrop-blur-sm px-4 py-2.5 rounded-full text-white text-sm transition-colors -translate-x-1/2 cursor-pointer disabled:cursor-not-allowed transform"
                 >
                   <GrPowerReset className={`w-4 h-4 text-[#2fab75] ${isAvatarLoading ? 'animate-spin' : ''}`} />
                   {isAvatarLoading ? 'Loading...' : 'New Avatar'}
@@ -253,60 +269,6 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
-                  {/* Blockchain Selection */}
-                  <Field>
-                    <Listbox value={selectedBlockchain} onChange={setSelectedBlockchain}>
-                      <div className="relative">
-                        <ListboxButton className="bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm text-left transition-colors cursor-pointer">
-                          <div className="flex items-center">
-                            {selectedBlockchain ? (
-                              <>
-                                <img src={selectedBlockchain.logo} alt={selectedBlockchain.name} className="mr-3 w-5 h-5" />
-                                <span className="text-white">{selectedBlockchain.name}</span>
-                              </>
-                            ) : (
-                              <span className="text-gray-500">Select blockchain</span>
-                            )}
-                          </div>
-                          <img src="/assets/imgs/icons/new-player/chains.png" alt="Blockchain" className="top-1/2 left-3 absolute w-4 h-4 -translate-y-1/2 transform" />
-                          <ChevronDownIcon className="top-1/2 right-3 absolute w-5 h-5 text-gray-400 -translate-y-1/2 pointer-events-none transform" />
-                        </ListboxButton>
-
-                        <ListboxOptions className="z-[9999] absolute bg-[#020202] shadow-lg mt-1 rounded-lg focus:outline-none w-full max-h-60 overflow-auto">
-                          {blockchainOptions.map((option) => (
-                            <ListboxOption
-                              key={option.id}
-                              value={option}
-                              disabled={option.disabled}
-                              className={({ focus, selected, disabled }) =>
-                                `relative cursor-pointer select-none py-3 px-4 text-sm transition-colors ${disabled
-                                  ? 'text-gray-500 cursor-not-allowed'
-                                  : focus
-                                    ? 'bg-gray-600 text-white'
-                                    : 'text-white hover:bg-gray-700'
-                                } ${selected ? 'bg-gray-600' : ''}`
-                              }
-                            >
-                              {({ selected }) => (
-                                <div className="flex justify-between items-center">
-                                  <div className="flex items-center">
-                                    <img src={option.logo} alt={option.name} className={`w-5 h-5 mr-3 ${option.disabled ? 'grayscale' : ''}`} />
-                                    <span className={selected ? 'font-medium' : 'font-normal'}>
-                                      {option.name}
-                                    </span>
-                                  </div>
-                                  {selected && (
-                                    <CheckIcon className="w-4 h-4 text-green-500" />
-                                  )}
-                                </div>
-                              )}
-                            </ListboxOption>
-                          ))}
-                        </ListboxOptions>
-                      </div>
-                    </Listbox>
-                  </Field>
-
                   {/* Gender Selection */}
                   <Field>
                     <Listbox value={selectedGender} onChange={setSelectedGender}>
@@ -339,6 +301,60 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                                 <div className="flex justify-between items-center">
                                   <div className="flex items-center">
                                     <option.icon className={`w-4 h-4 mr-3 ${option.iconColor}`} />
+                                    <span className={selected ? 'font-medium' : 'font-normal'}>
+                                      {option.name}
+                                    </span>
+                                  </div>
+                                  {selected && (
+                                    <CheckIcon className="w-4 h-4 text-green-500" />
+                                  )}
+                                </div>
+                              )}
+                            </ListboxOption>
+                          ))}
+                        </ListboxOptions>
+                      </div>
+                    </Listbox>
+                  </Field>
+
+                  {/* Blockchain Selection */}
+                  <Field>
+                    <Listbox value={selectedBlockchain} onChange={setSelectedBlockchain}>
+                      <div className="relative">
+                        <ListboxButton className="bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm text-left transition-colors cursor-pointer">
+                          <div className="flex items-center">
+                            {selectedBlockchain ? (
+                              <>
+                                <img src={selectedBlockchain.logo} alt={selectedBlockchain.name} className="mr-3 w-5 h-5" />
+                                <span className="text-white">{selectedBlockchain.name}</span>
+                              </>
+                            ) : (
+                              <span className="text-gray-500">Select blockchain</span>
+                            )}
+                          </div>
+                          <img src="/assets/imgs/icons/new-player/chains.png" alt="Blockchain" className="top-1/2 left-3 absolute w-4 h-4 -translate-y-1/2 transform" />
+                          <ChevronDownIcon className="top-1/2 right-3 absolute w-5 h-5 text-gray-400 -translate-y-1/2 pointer-events-none transform" />
+                        </ListboxButton>
+
+                        <ListboxOptions className="z-[9999] absolute bg-[#020202] shadow-lg mt-1 rounded-lg focus:outline-none w-full max-h-60 overflow-auto">
+                          {BLOCKCHAIN_OPTIONS.map((option) => (
+                            <ListboxOption
+                              key={option.id}
+                              value={option}
+                              disabled={option.disabled}
+                              className={({ focus, selected, disabled }) =>
+                                `relative cursor-pointer select-none py-3 px-4 text-sm transition-colors ${disabled
+                                  ? 'text-gray-500 cursor-not-allowed'
+                                  : focus
+                                    ? 'bg-gray-600 text-white'
+                                    : 'text-white hover:bg-gray-700'
+                                } ${selected ? 'bg-gray-600' : ''}`
+                              }
+                            >
+                              {({ selected }) => (
+                                <div className="flex justify-between items-center">
+                                  <div className="flex items-center">
+                                    <img src={option.logo} alt={option.name} className={`w-5 h-5 mr-3 ${option.disabled ? 'grayscale' : ''}`} />
                                     <span className={selected ? 'font-medium' : 'font-normal'}>
                                       {option.name}
                                     </span>
@@ -412,32 +428,34 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                   </Field>
 
                   {/* Referral Section */}
-                  <div className="space-y-2 md:space-y-3">
-                    <div className="flex gap-3">
-                      {/* Referral Code Input */}
-                      <Field className="flex-1">
-                        <div className="relative">
-                          <Input
-                            type="text"
-                            value={referralCode}
-                            onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
-                            placeholder="Enter referral code"
-                            className="bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm transition-colors placeholder-gray-500"
-                            maxLength={10}
-                          />
-                          <img src="/assets/imgs/icons/new-player/social-network.png" alt="Referral" className="top-1/2 left-3 absolute w-4 h-4 -translate-y-1/2 transform" />
-                        </div>
-                      </Field>
+                  {isReferralEnabled && (
+                    <div className="space-y-2 md:space-y-3">
+                      <div className="flex gap-3">
+                        {/* Referral Code Input */}
+                        <Field className="flex-1">
+                          <div className="relative">
+                            <Input
+                              type="text"
+                              value={referralCode}
+                              onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
+                              placeholder="Enter referral code"
+                              className="bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm transition-colors placeholder-gray-500"
+                              maxLength={10}
+                            />
+                            <img src="/assets/imgs/icons/new-player/social-network.png" alt="Referral" className="top-1/2 left-3 absolute w-4 h-4 -translate-y-1/2 transform" />
+                          </div>
+                        </Field>
 
-                      {/* Credits Display */}
-                      <div className="flex items-center bg-[#020202] px-4 py-3 rounded-lg">
-                        <div className="flex items-center space-x-2">
-                          <img src="/assets/imgs/icons/helperitem.png" alt="Credits" className="w-4 h-4" />
-                          <span className="font-medium text-green-400 text-sm whitespace-nowrap">50 credits</span>
+                        {/* Credits Display */}
+                        <div className="flex items-center bg-[#020202] px-4 py-3 rounded-lg">
+                          <div className="flex items-center space-x-2">
+                            <img src="/assets/imgs/icons/helperitem.png" alt="Credits" className="w-4 h-4" />
+                            <span className="font-medium text-green-400 text-sm whitespace-nowrap">50 credits</span>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
+                  )}
 
                   {/* Wallet Connection Section */}
                   <div className="flex md:flex-row flex-col justify-between items-center gap-4 md:gap-0 space-y-2 md:space-y-4">
@@ -451,11 +469,11 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                         <CheckIcon className="hidden group-data-[checked]:block size-3" />
                       </Checkbox>
 
-                      <label className="text-gray-300 text-xs md:text-xs md:text-left text-center">
+                      <div className="text-gray-300 text-xs md:text-xs md:text-left text-center">
                         I accept the{' '}
                         <button
                           type="button"
-                          className="text-green-400 hover:text-green-300 underline"
+                          className="text-green-400 hover:text-green-300 underline transition-colors cursor-pointer"
                           onClick={() => {
                             setIsTermsModalOpen(true);
 
@@ -479,7 +497,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                         >
                           Terms & Conditions
                         </button>
-                      </label>
+                      </div>
                     </Field>
 
                     {/* Wallet Connection Status */}
@@ -496,7 +514,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                     <button
                       type="button"
                       onClick={handleConnectWallet}
-                      disabled={isConnecting || !acceptTerms}
+                      disabled={isConnecting}
                       className="bg-gradient-to-r from-green-500 hover:from-green-600 disabled:from-gray-600 to-green-600 hover:to-green-700 disabled:to-gray-700 px-4 md:px-6 py-3 rounded-lg w-full font-semibold text-white text-sm md:text-base transition-all duration-200 cursor-pointer disabled:cursor-not-allowed"
                     >
                       {isConnecting ? 'Connecting...' : 'Connect wallet'}
