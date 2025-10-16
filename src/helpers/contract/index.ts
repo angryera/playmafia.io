@@ -2,6 +2,7 @@ import { ethers } from "ethers";
 import Web3 from "web3";
 
 import { BLOCKCHAIN_PROVIDERS } from "../../consts/Blockchain";
+import "../../types/web3";
 
 export const getWeb3 = (selectedBlockchain: string) => {
   const providerEndpoint =
@@ -15,11 +16,10 @@ export const getWeb3 = (selectedBlockchain: string) => {
 };
 
 export const getProvider = () => {
-  const provider = (window as Window & { provider?: unknown }).provider;
-  if (!provider) {
+  if (!window.web3) {
     throw new Error("Provider not found");
   }
-  return new Web3(provider);
+  return window.web3;
 };
 
 export const signMessage = async (message: string) => {
@@ -27,9 +27,7 @@ export const signMessage = async (message: string) => {
   const waitForWallet = () => {
     return new Promise<void>((resolve) => {
       const checkWallet = () => {
-        // Use a more precise type for window
-        const wnd = window as Window & { wallet?: { provider?: unknown } };
-        if (wnd.wallet && wnd.wallet.provider) {
+        if (window?.provider) {
           resolve();
         } else {
           setTimeout(checkWallet, 100); // Check every 100ms
@@ -41,14 +39,12 @@ export const signMessage = async (message: string) => {
 
   await waitForWallet();
 
-  const provider = (window as Window & { wallet?: { provider?: unknown } })
-    .wallet?.provider;
+  const provider = window.provider;
   if (!provider) {
     throw new Error("Wallet provider not found");
   }
 
   const ethersProvider = new ethers.providers.Web3Provider(provider, "any");
-
   const signer = ethersProvider.getSigner();
 
   return await signer.signMessage(message);

@@ -3,6 +3,7 @@ import { CHAIN_LOGOS_URL } from "../configs/Link";
 // Blockchain types
 export type BlockchainOption = {
   id: string;
+  chainId: number;
   name: string;
   logo: string;
   disabled?: boolean;
@@ -10,16 +11,28 @@ export type BlockchainOption = {
 
 // Blockchain options
 export const BLOCKCHAIN_OPTIONS: BlockchainOption[] = [
-  { id: "bnb", name: "BNB Chain", logo: `${CHAIN_LOGOS_URL}/bnb.png` },
-  { id: "pulsechain", name: "Pulsechain", logo: `${CHAIN_LOGOS_URL}/pls.png` },
+  {
+    id: "bnb",
+    chainId: 56,
+    name: "BNB Chain",
+    logo: `${CHAIN_LOGOS_URL}/bnb.png`,
+  },
+  {
+    id: "pulsechain",
+    chainId: 369,
+    name: "Pulsechain",
+    logo: `${CHAIN_LOGOS_URL}/pls.png`,
+  },
   {
     id: "base",
+    chainId: 8453,
     name: "BASE (Coming Soon)",
     logo: `${CHAIN_LOGOS_URL}/base.png`,
     disabled: true,
   },
   {
     id: "monad",
+    chainId: 1024,
     name: "Monad (Coming Soon)",
     logo: `${CHAIN_LOGOS_URL}/monad.png`,
     disabled: true,

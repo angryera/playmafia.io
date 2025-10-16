@@ -2,14 +2,7 @@ import { useConnectModal } from "@rainbow-me/rainbowkit";
 import { useEffect, useState } from "react";
 import { useAccount, useDisconnect, useWalletClient } from "wagmi";
 import Web3 from "web3";
-
-// Extend Window interface
-declare global {
-  interface Window {
-    provider?: Web3;
-    web3?: Web3;
-  }
-}
+import "../types/web3";
 
 export function useWallet() {
   const { address, isConnected, isConnecting, connector } = useAccount();
@@ -31,7 +24,7 @@ export function useWallet() {
             setWeb3(web3Instance);
 
             // Set on window object
-            window.provider = web3Instance;
+            window.provider = provider;
             window.web3 = web3Instance;
           }
         } catch (error) {

@@ -7,17 +7,8 @@ import { FiRadio } from "react-icons/fi";
 import { LuLayoutGrid } from "react-icons/lu";
 import { SiDiscord, SiGitbook, SiTelegram, SiX, SiYoutube } from "react-icons/si";
 
-// Analytics type declarations
-declare global {
-  interface Window {
-    gtag?: (command: string, targetId: string, config?: Record<string, unknown>) => void;
-    analytics?: {
-      track: (event: string, properties?: Record<string, unknown>) => void;
-    };
-  }
-}
-
 import { CHAIN_LOGOS_URL } from '../configs/Link';
+import '../types/analytics';
 import TermsOfService from './modals/TermsOfService';
 import Updates from './modals/Updates';
 import GameSupport from './modals/GameSupport';

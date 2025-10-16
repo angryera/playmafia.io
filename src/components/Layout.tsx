@@ -3,23 +3,16 @@ import { Toaster } from 'react-hot-toast'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 import HomePage from '../pages/HomePage'
+import { useAppSelector } from '../store/hooks'
 
 import Footer from './Footer'
+import LoadingOverlay from './LoadingOverlay'
 import GameSupport from './modals/GameSupport'
 import PressKit from './modals/PressKit'
 import Roadmap from './modals/Roadmap'
 import TermsOfService from './modals/TermsOfService'
 import Updates from './modals/Updates'
-
-// Analytics type declarations
-declare global {
-  interface Window {
-    gtag?: (command: string, targetId: string, config?: Record<string, unknown>) => void;
-    analytics?: {
-      track: (event: string, properties?: Record<string, unknown>) => void;
-    };
-  }
-}
+import '../types/analytics'
 
 interface LayoutProps {
   children: ReactNode
@@ -37,6 +30,23 @@ export default function Layout({ children }: LayoutProps) {
   const location = useLocation()
   const navigate = useNavigate()
   const isModalRoute = modalRoutes.includes(location.pathname)
+  
+  // Get loading states from Redux
+  const { loading, creatingProfile, registeringProfile, signingProfile } = useAppSelector(
+    (state) => state.profile
+  )
+  
+  // Determine if we should show loading overlay
+  const isLoading = loading || creatingProfile || registeringProfile || signingProfile
+  
+  // Get loading message based on state
+  const getLoadingMessage = () => {
+    if (creatingProfile) return "Creating profile..."
+    if (registeringProfile) return "Registering profile..."
+    if (signingProfile) return "Please sign the message in your wallet..."
+    if (loading) return "Loading..."
+    return "Loading..."
+  }
 
   // Track modal opening when route changes
   useEffect(() => {
@@ -111,6 +121,9 @@ export default function Layout({ children }: LayoutProps) {
 
       {/* Footer - only show on non-modal routes */}
       {!isModalRoute && <Footer />}
+
+      {/* Loading Overlay */}
+      <LoadingOverlay isLoading={isLoading} message={getLoadingMessage()} />
 
       <div><Toaster /></div>
     </div>

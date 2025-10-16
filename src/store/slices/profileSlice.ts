@@ -13,12 +13,16 @@ export interface Profile {
   id: number;
   name: string;
   address: string;
+  imageId: number;
 }
 
 interface ProfileState {
   profiles: Profile[];
   loading: boolean;
   error: string | null;
+  creatingProfile: boolean;
+  registeringProfile: boolean;
+  signingProfile: boolean;
 }
 
 // Initial state
@@ -26,6 +30,9 @@ const initialState: ProfileState = {
   profiles: [],
   loading: false,
   error: null,
+  creatingProfile: false,
+  registeringProfile: false,
+  signingProfile: false,
 };
 
 // Async thunk for fetching profile names
@@ -79,7 +86,13 @@ export const registerProfile = createAsyncThunk(
     chain,
   }: {
     signature: string;
-    signMsg: string;
+    signMsg: {
+      ticketId: number;
+      country: string;
+      gender: string;
+      domain: string;
+      uri: string;
+    };
     chain: string;
   }) => {
     const response = await axios.put(`${getBackendUrl(chain)}/profile`, {
@@ -126,6 +139,48 @@ const profileSlice = createSlice({
       .addCase(getProfileNames.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message || "Failed to fetch profile names";
+      });
+
+    builder
+      .addCase(createProfileAction.pending, (state) => {
+        state.creatingProfile = true;
+        state.error = null;
+      })
+      .addCase(createProfileAction.fulfilled, (state) => {
+        state.creatingProfile = false;
+        state.error = null;
+      })
+      .addCase(createProfileAction.rejected, (state, action) => {
+        state.creatingProfile = false;
+        state.error = action.error.message || "Failed to create profile";
+      });
+
+    builder
+      .addCase(registerProfile.pending, (state) => {
+        state.registeringProfile = true;
+        state.error = null;
+      })
+      .addCase(registerProfile.fulfilled, (state) => {
+        state.registeringProfile = false;
+        state.error = null;
+      })
+      .addCase(registerProfile.rejected, (state, action) => {
+        state.registeringProfile = false;
+        state.error = action.error.message || "Failed to register profile";
+      });
+
+    builder
+      .addCase(signProfile.pending, (state) => {
+        state.signingProfile = true;
+        state.error = null;
+      })
+      .addCase(signProfile.fulfilled, (state) => {
+        state.signingProfile = false;
+        state.error = null;
+      })
+      .addCase(signProfile.rejected, (state, action) => {
+        state.signingProfile = false;
+        state.error = action.error.message || "Failed to sign profile";
       });
   },
 });

@@ -17,19 +17,11 @@ import { clearProfiles, createProfileAction, getProfileNames, getUserBoughtTicke
 import { MAFIA_SITE_URLS } from '../../configs/Endpoint';
 import TermsOfService from './TermsOfService';
 import toast from 'react-hot-toast';
+import '../../types/analytics';
+import { useSwitchChain } from 'wagmi';
 
 // Configuration constants
 const MAX_PROFILE_NAME_LEN = 14;
-
-// Analytics type declarations
-declare global {
-  interface Window {
-    gtag?: (command: string, targetId: string, config?: Record<string, unknown>) => void;
-    analytics?: {
-      track: (event: string, properties?: Record<string, unknown>) => void;
-    };
-  }
-}
 
 interface NewPlayerProps {
   isOpen: boolean;
@@ -43,6 +35,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
 
   // Wallet connection
   const { address, isConnected, isConnecting, connectWallet, disconnectWallet } = useWallet();
+  const { switchChain } = useSwitchChain()
 
   const [selectedBlockchain, setSelectedBlockchain] = useState<BlockchainOption | null>(null);
   const [characterName, setCharacterName] = useState('');
@@ -67,14 +60,6 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
     return 1;
   };
 
-  // Update avatar when gender changes
-  useEffect(() => {
-    if (selectedGender) {
-      setIsAvatarLoading(true);
-      setAvatarNumber(generateRandomAvatar(selectedGender.id));
-    }
-  }, [selectedGender]);
-
   // Generate avatar URL
   const getAvatarUrl = () => {
     if (selectedGender) {
@@ -83,17 +68,9 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
     return "https://play-mafia.sfo3.cdn.digitaloceanspaces.com/bgs/riding-donkey.jpg"; // fallback
   };
 
-  // Fetch profile names when blockchain changes
-  useEffect(() => {
-    if (isOpen && selectedBlockchain && !selectedBlockchain.disabled) {
-      dispatch(clearProfiles());
-      dispatch(getProfileNames(selectedBlockchain.id));
-    }
-  }, [isOpen, selectedBlockchain, dispatch]);
-
   // Check if wallet already has a profile on this chain
   const existingProfile = profiles.find(
-    profile => address && profile.address.toLowerCase() === address.toLowerCase()
+    profile => address && profile.address.toLowerCase() === address.toLowerCase() && profile.imageId >= 0
   );
 
   // Check for duplicate names
@@ -147,58 +124,21 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
     { id: 1, name: 'Female', icon: IoMdFemale, iconColor: 'text-pink-500' },
   ];
 
-  // Disable body scroll when modal is open
-  useEffect(() => {
-    if (isOpen) {
-      // Save current scroll position
-      const scrollY = window.scrollY;
-
-      // Apply styles to prevent scrolling
-      document.body.style.position = 'fixed';
-      document.body.style.top = `-${scrollY}px`;
-      document.body.style.width = '100%';
-      document.body.style.overflow = 'hidden';
-
-      return () => {
-        // Restore scroll position and re-enable scrolling
-        document.body.style.position = '';
-        document.body.style.top = '';
-        document.body.style.width = '';
-        document.body.style.overflow = '';
-        window.scrollTo(0, scrollY);
-      };
-    }
-  }, [isOpen]);
-
-  if (!isOpen) return null;
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isConnected || !selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms || validationMessage) {
+    if (!isConnected || !selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms || !!validationMessage) {
       return;
     }
 
-    // TODO: Implement API call to create player
-    // Use getBackendUrl(selectedBlockchain.id) to get the correct backend URL
-    console.log('Creating new player:', {
-      blockchain: selectedBlockchain.id,
-      name: characterName,
-      country: selectedCountry.id,
-      gender: selectedGender.id,
-      avatarNumber: avatarNumber,
-      referralCode: referralCode || null
-    });
-
     handleProfileCreation();
-
-    // onClose();
   };
 
   const createSignMsg = (
     ticketId: number,
     country: string,
     address: string,
-    gender: number
+    gender: number,
+    imageId: number
   ) => {
     if (!selectedBlockchain) return;
     const genderStr = gender === 0 ? "Male" : "Female";
@@ -210,6 +150,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
       gender: genderStr,
       domain: domain,
       uri: `https://${domain}`,
+      imageId: imageId,
     };
   };
 
@@ -218,7 +159,15 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
     signMsg,
   }: {
     signature: string;
-    signMsg: string;
+    signMsg: {
+      ticketId: number;
+      country: string;
+      address: string;
+      gender: string;
+      domain: string;
+      uri: string;
+      imageId: number;
+    };
   }) => {
     try {
       await dispatch(registerProfile({ signature, signMsg, chain: selectedBlockchain?.id || '' })).unwrap();
@@ -230,6 +179,8 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
           window.open(`${MAFIA_SITE_URLS[selectedBlockchain.id]}/profile/${characterName}`, '_blank');
         }
       }, 3000);
+
+      onClose();
     } catch (error) {
       toast.error('Failed to register profile');
       throw error;
@@ -249,13 +200,16 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
         userTicketId,
         selectedCountry?.id || 'US',
         address,
-        selectedGender?.id || 0
+        selectedGender?.id || 0,
+        avatarNumber
       );
+
+      if (!signMsg) return;
 
       dispatch(signProfile({ signMsg: JSON.stringify(signMsg) }))
         .unwrap()
         .then(async (signature: string) => {
-          await registerUserProfile({ signature, signMsg: JSON.stringify(signMsg) });
+          await registerUserProfile({ signature, signMsg });
         })
         .catch((error: Error) => {
           console.log(error);
@@ -303,6 +257,53 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   const handleAvatarError = () => {
     setIsAvatarLoading(false);
   };
+
+  // Disable body scroll when modal is open
+  useEffect(() => {
+    if (isOpen) {
+      // Save current scroll position
+      const scrollY = window.scrollY;
+
+      // Apply styles to prevent scrolling
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.width = '100%';
+      document.body.style.overflow = 'hidden';
+
+      return () => {
+        // Restore scroll position and re-enable scrolling
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.width = '';
+        document.body.style.overflow = '';
+        window.scrollTo(0, scrollY);
+      };
+    }
+  }, [isOpen]);
+
+  // Fetch profile names when blockchain changes
+  useEffect(() => {
+    if (isOpen && selectedBlockchain && !selectedBlockchain.disabled) {
+      dispatch(clearProfiles());
+      dispatch(getProfileNames(selectedBlockchain.id));
+    }
+  }, [isOpen, selectedBlockchain, dispatch]);
+
+  // Update avatar when gender changes
+  useEffect(() => {
+    if (selectedGender) {
+      setIsAvatarLoading(true);
+      setAvatarNumber(generateRandomAvatar(selectedGender.id));
+    }
+  }, [selectedGender]);
+
+  useEffect(() => {
+    if (selectedBlockchain) {
+      switchChain({ chainId: selectedBlockchain.chainId });
+    }
+  }, [selectedBlockchain, switchChain]);
+
+  if (!isOpen) return null;
 
   return (
     <>
@@ -691,7 +692,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                   ) : (
                     <button
                       type="submit"
-                      disabled={!selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms || !!validationMessage || !!existingProfile}
+                      disabled={!selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms || !!existingProfile}
                       className="bg-gradient-to-r from-green-500 hover:from-green-600 disabled:from-gray-600 to-green-600 hover:to-green-700 disabled:to-gray-700 px-4 md:px-6 py-3 rounded-lg w-full font-semibold text-white text-sm md:text-base transition-all duration-200 cursor-pointer disabled:cursor-not-allowed"
                     >
                       Create player
