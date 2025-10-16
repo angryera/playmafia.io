@@ -51,7 +51,7 @@ export const signMessage = async (message: string) => {
 
   const signer = ethersProvider.getSigner();
 
-  return await signer.signMessage(JSON.stringify(message));
+  return await signer.signMessage(message);
 };
 
 export const waitForConfirmation = async (txHash: string) => {

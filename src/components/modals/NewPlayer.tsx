@@ -12,10 +12,11 @@ import { BLOCKCHAIN_OPTIONS } from '../../consts/Blockchain';
 
 import { useWallet } from '../../hooks/useWallet';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
-import { clearProfiles, getProfileNames } from '../../store/slices/profileSlice';
+import { clearProfiles, createProfileAction, getProfileNames, getUserBoughtTicket, getUserTicketId, registerProfile, signProfile } from '../../store/slices/profileSlice';
 
-import { MAFIA_URLS } from '../../configs/Api';
+import { MAFIA_SITE_URLS } from '../../configs/Endpoint';
 import TermsOfService from './TermsOfService';
+import toast from 'react-hot-toast';
 
 // Configuration constants
 const MAX_PROFILE_NAME_LEN = 14;
@@ -47,7 +48,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   const [characterName, setCharacterName] = useState('');
   const [validationMessage, setValidationMessage] = useState('');
   const [selectedCountry, setSelectedCountry] = useState<{ id: string, name: string } | null>(null);
-  const [selectedGender, setSelectedGender] = useState<{ id: string, name: string, icon: React.ComponentType<{ className?: string }>, iconColor: string } | null>(null);
+  const [selectedGender, setSelectedGender] = useState<{ id: number, name: string, icon: React.ComponentType<{ className?: string }>, iconColor: string } | null>(null);
   const [avatarNumber, setAvatarNumber] = useState<number>(1);
   const [isAvatarLoading, setIsAvatarLoading] = useState(false);
   const [referralCode, setReferralCode] = useState('');
@@ -57,10 +58,10 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   const [isReferralEnabled] = useState(true);
 
   // Generate random avatar number based on gender
-  const generateRandomAvatar = (gender: string) => {
-    if (gender === 'male') {
+  const generateRandomAvatar = (gender: number) => {
+    if (gender === 0) {
       return Math.floor(Math.random() * MALE_AVATAR_COUNT) + 1;
-    } else if (gender === 'female') {
+    } else if (gender === 1) {
       return Math.floor(Math.random() * FEMALE_AVATAR_COUNT) + 1;
     }
     return 1;
@@ -77,7 +78,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   // Generate avatar URL
   const getAvatarUrl = () => {
     if (selectedGender) {
-      return `${AVATAR_BASE_URL}/${selectedGender.id}/original/${avatarNumber}.png`;
+      return `${AVATAR_BASE_URL}/${selectedGender.name.toLowerCase()}/original/${avatarNumber}.png`;
     }
     return "https://play-mafia.sfo3.cdn.digitaloceanspaces.com/bgs/riding-donkey.jpg"; // fallback
   };
@@ -142,8 +143,8 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   }));
 
   const genderOptions = [
-    { id: 'male', name: 'Male', icon: IoMdMale, iconColor: 'text-blue-500' },
-    { id: 'female', name: 'Female', icon: IoMdFemale, iconColor: 'text-pink-500' },
+    { id: 0, name: 'Male', icon: IoMdMale, iconColor: 'text-blue-500' },
+    { id: 1, name: 'Female', icon: IoMdFemale, iconColor: 'text-pink-500' },
   ];
 
   // Disable body scroll when modal is open
@@ -187,7 +188,108 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
       avatarNumber: avatarNumber,
       referralCode: referralCode || null
     });
-    onClose();
+
+    handleProfileCreation();
+
+    // onClose();
+  };
+
+  const createSignMsg = (
+    ticketId: number,
+    country: string,
+    address: string,
+    gender: number
+  ) => {
+    if (!selectedBlockchain) return;
+    const genderStr = gender === 0 ? "Male" : "Female";
+    const domain = MAFIA_SITE_URLS[selectedBlockchain.id];
+    return {
+      ticketId,
+      country,
+      address,
+      gender: genderStr,
+      domain: domain,
+      uri: `https://${domain}`,
+    };
+  };
+
+  const registerUserProfile = async ({
+    signature,
+    signMsg,
+  }: {
+    signature: string;
+    signMsg: string;
+  }) => {
+    try {
+      await dispatch(registerProfile({ signature, signMsg, chain: selectedBlockchain?.id || '' })).unwrap();
+
+      toast.success('Profile registered successfully');
+
+      setTimeout(() => {
+        if (selectedBlockchain) {
+          window.open(`${MAFIA_SITE_URLS[selectedBlockchain.id]}/profile/${characterName}`, '_blank');
+        }
+      }, 3000);
+    } catch (error) {
+      toast.error('Failed to register profile');
+      throw error;
+    };
+  };
+
+  const handleProfileCreation = async () => {
+    if (!address) return;
+    if (!selectedBlockchain) return;
+
+    let userTicketId = await dispatch(getUserTicketId({ chain: selectedBlockchain.id, account: address })).unwrap();
+    const bought = await dispatch(getUserBoughtTicket({ chain: selectedBlockchain.id, account: address })).unwrap();
+
+    // Register profile
+    const registerProfile = () => {
+      const signMsg = createSignMsg(
+        userTicketId,
+        selectedCountry?.id || 'US',
+        address,
+        selectedGender?.id || 0
+      );
+
+      dispatch(signProfile({ signMsg: JSON.stringify(signMsg) }))
+        .unwrap()
+        .then(async (signature: string) => {
+          await registerUserProfile({ signature, signMsg: JSON.stringify(signMsg) });
+        })
+        .catch((error: Error) => {
+          console.log(error);
+        });
+    };
+
+    // Purchase Ticket
+    const createProfile = () => {
+      dispatch(createProfileAction({
+        chain: selectedBlockchain.id,
+        account: address,
+        name: characterName,
+      })).unwrap().then(() => {
+        const checkTicket = async () => {
+          userTicketId = await dispatch(getUserTicketId({ chain: selectedBlockchain.id, account: address })).unwrap();
+          if (userTicketId !== 0) {
+            registerProfile();
+          } else {
+            setTimeout(checkTicket, 3000); // Retry after 3 seconds if still 0
+          }
+        };
+
+        checkTicket();
+      }).catch((error) => {
+        console.log(error);
+      });
+    };
+
+    // User hasn't purchased tickets, create profile first
+    if (!bought) {
+      createProfile();
+    } else {
+      registerProfile();
+    }
   };
 
   const handleConnectWallet = () => {
@@ -303,7 +405,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                           type="button"
                           onClick={() => {
                             if (!selectedBlockchain) return;
-                            window.open(`${MAFIA_URLS[selectedBlockchain.id]}/profile/${existingProfile.name}`, '_blank');
+                            window.open(`${MAFIA_SITE_URLS[selectedBlockchain.id]}/profile/${existingProfile.name}`, '_blank');
                             onClose();
                           }}
                           className="bg-gradient-to-r from-blue-500 hover:from-blue-600 to-blue-600 hover:to-blue-700 shadow-lg hover:shadow-xl px-4 md:px-6 py-2.5 md:py-3 rounded-lg w-full font-semibold text-white text-xs md:text-base transition-all duration-200 cursor-pointer"

@@ -1,10 +1,12 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
-import { getBackendUrl } from "../../configs/Api";
+import { getBackendUrl } from "../../configs/Endpoint";
 import {
   boughtTicket,
+  createProfile,
   userTicketId,
 } from "../../helpers/contract/MafiaProfile";
+import { signMessage } from "../../helpers/contract";
 
 // Types
 export interface Profile {
@@ -51,6 +53,50 @@ export const getUserBoughtTicket = createAsyncThunk(
     const data: boolean = await boughtTicket(chain, account);
 
     return data;
+  }
+);
+
+export const createProfileAction = createAsyncThunk(
+  "profile/createProfileAction",
+  async ({
+    chain,
+    name,
+    account,
+  }: {
+    chain: string;
+    name: string;
+    account: string;
+  }) => {
+    await createProfile(chain, name, account);
+  }
+);
+
+export const registerProfile = createAsyncThunk(
+  "profile/registerProfile",
+  async ({
+    signature,
+    signMsg,
+    chain,
+  }: {
+    signature: string;
+    signMsg: string;
+    chain: string;
+  }) => {
+    const response = await axios.put(`${getBackendUrl(chain)}/profile`, {
+      signature,
+      signMsg,
+    });
+
+    return response.data.name;
+  }
+);
+
+export const signProfile = createAsyncThunk(
+  "profile/signProfile",
+  async ({ signMsg }: { signMsg: string }) => {
+    const signature = await signMessage(signMsg);
+
+    return signature;
   }
 );
 

@@ -1,4 +1,4 @@
-export const MAFIA_URLS: Record<string, string> = {
+export const MAFIA_SITE_URLS: Record<string, string> = {
   bnb: "https://bnbmafia.io",
   pulsechain: "https://pulsemafia.io",
 };

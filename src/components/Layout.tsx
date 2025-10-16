@@ -1,12 +1,15 @@
 import { type ReactNode, useEffect } from 'react'
+import { Toaster } from 'react-hot-toast'
 import { useLocation, useNavigate } from 'react-router-dom'
+
 import HomePage from '../pages/HomePage'
-import TermsOfService from './modals/TermsOfService'
-import GameSupport from './modals/GameSupport'
-import Updates from './modals/Updates'
-import Roadmap from './modals/Roadmap'
-import PressKit from './modals/PressKit'
+
 import Footer from './Footer'
+import GameSupport from './modals/GameSupport'
+import PressKit from './modals/PressKit'
+import Roadmap from './modals/Roadmap'
+import TermsOfService from './modals/TermsOfService'
+import Updates from './modals/Updates'
 
 // Analytics type declarations
 declare global {
@@ -108,6 +111,8 @@ export default function Layout({ children }: LayoutProps) {
 
       {/* Footer - only show on non-modal routes */}
       {!isModalRoute && <Footer />}
+
+      <div><Toaster /></div>
     </div>
   )
 }
