@@ -2,8 +2,11 @@ import { Checkbox, Field, Input, Listbox, ListboxButton, ListboxOption, ListboxO
 import { CheckIcon, ChevronDownIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { countries } from 'country-flags-svg-v2';
 import { useEffect, useState } from 'react';
+import toast from 'react-hot-toast';
 import { GrPowerReset } from "react-icons/gr";
 import { IoMdFemale, IoMdMale } from "react-icons/io";
+import { useSwitchChain } from 'wagmi';
+
 
 import { FEMALE_AVATAR_COUNT, MALE_AVATAR_COUNT } from '../../configs/Avatar';
 import { AVATAR_BASE_URL } from '../../configs/Link';
@@ -15,10 +18,8 @@ import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { clearProfiles, createProfileAction, getProfileNames, getUserBoughtTicket, getUserTicketId, registerProfile, signProfile } from '../../store/slices/profileSlice';
 
 import { MAFIA_SITE_URLS } from '../../configs/Endpoint';
-import TermsOfService from './TermsOfService';
-import toast from 'react-hot-toast';
 import '../../types/analytics';
-import { useSwitchChain } from 'wagmi';
+import TermsOfService from './TermsOfService';
 
 // Configuration constants
 const MAX_PROFILE_NAME_LEN = 14;
@@ -198,7 +199,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
     const registerProfile = () => {
       const signMsg = createSignMsg(
         userTicketId,
-        selectedCountry?.id || 'US',
+        selectedCountry?.name || 'United States',
         address,
         selectedGender?.id || 0,
         avatarNumber
@@ -302,6 +303,13 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
       switchChain({ chainId: selectedBlockchain.chainId });
     }
   }, [selectedBlockchain, switchChain]);
+
+  useEffect(() => {
+    if (existingProfile) {
+      setCharacterName(existingProfile.name);
+      setAvatarNumber(existingProfile.imageId);
+    }
+  }, [existingProfile])
 
   if (!isOpen) return null;
 
@@ -438,7 +446,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
 
                 <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
                   {/* Gender Selection */}
-                  <Field>
+                  <Field className={`${existingProfile ? 'opacity-50 cursor-not-allowed' : ''}`}>
                     <Listbox value={selectedGender} onChange={setSelectedGender} disabled={!!existingProfile}>
                       <div className="relative">
                         <ListboxButton className="bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm text-left transition-colors cursor-pointer">
@@ -540,7 +548,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                   </Field>
 
                   {/* Character Name */}
-                  <Field>
+                  <Field className={`${existingProfile ? 'opacity-50 cursor-not-allowed' : ''}`}>
                     <div className="relative">
                       <Input
                         type="text"
@@ -548,7 +556,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                         onChange={handleProfileNameChange}
                         placeholder="Type character name"
                         disabled={!!existingProfile}
-                        className={`bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm transition-colors placeholder-gray-500 border border-transparent ${validationMessage ? 'border border-red-500' : ''} ${existingProfile ? 'opacity-50 cursor-not-allowed' : ''}`}
+                        className={`bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm transition-colors placeholder-gray-500 border border-transparent ${validationMessage ? 'border border-red-500' : ''}`}
                         maxLength={MAX_PROFILE_NAME_LEN}
                       />
                       <img src="/assets/imgs/icons/new-player/user.png" alt="User" className="top-1/2 left-3 absolute w-4 h-4 -translate-y-1/2 transform" />
@@ -559,7 +567,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                   </Field>
 
                   {/* Country Selection */}
-                  <Field>
+                  <Field className={`${existingProfile ? 'opacity-50 cursor-not-allowed' : ''}`}>
                     <Listbox value={selectedCountry} onChange={setSelectedCountry} disabled={!!existingProfile}>
                       <div className="relative">
                         <ListboxButton className="bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm text-left transition-colors cursor-pointer">
@@ -598,7 +606,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
 
                   {/* Referral Section */}
                   {isReferralEnabled && (
-                    <div className="space-y-2 md:space-y-3">
+                    <div className={`space-y-2 md:space-y-3 ${existingProfile ? 'opacity-50 cursor-not-allowed' : ''}`}>
                       <div className="flex gap-3">
                         {/* Referral Code Input */}
                         <Field className="flex-1">
@@ -629,7 +637,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                   {/* Wallet Connection Section */}
                   <div className="flex md:flex-row flex-col justify-between items-center gap-4 md:gap-0 space-y-2 md:space-y-4">
                     {/* Terms Checkbox */}
-                    <Field className="flex justify-center md:justify-start items-center gap-1 mb-0">
+                    <Field className={`flex justify-center md:justify-start items-center gap-1 mb-0 ${existingProfile ? 'opacity-50 cursor-not-allowed' : ''}`}>
                       <Checkbox
                         checked={acceptTerms}
                         onChange={setAcceptTerms}
@@ -692,7 +700,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                   ) : (
                     <button
                       type="submit"
-                      disabled={!selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms || !!existingProfile}
+                      disabled={!selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms || !!existingProfile || !!validationMessage}
                       className="bg-gradient-to-r from-green-500 hover:from-green-600 disabled:from-gray-600 to-green-600 hover:to-green-700 disabled:to-gray-700 px-4 md:px-6 py-3 rounded-lg w-full font-semibold text-white text-sm md:text-base transition-all duration-200 cursor-pointer disabled:cursor-not-allowed"
                     >
                       Create player
