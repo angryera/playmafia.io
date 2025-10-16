@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { XMarkIcon, CheckIcon } from '@heroicons/react/24/outline';
-import { CDN_BASE_URL, CHAIN_LOGOS_URL } from '../../consts/Link';
+import { CDN_BASE_URL, CHAIN_LOGOS_URL } from '../../configs/Link';
 import { FaRegHourglass } from "react-icons/fa";
 
 

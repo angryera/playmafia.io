@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { PRESS_LOGOS_URL } from '../consts/Link'
+import { PRESS_LOGOS_URL } from '../configs/Link'
 
 const PRESS_LOGOS = [
     'binance.png',

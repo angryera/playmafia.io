@@ -17,7 +17,7 @@ declare global {
   }
 }
 
-import { CHAIN_LOGOS_URL } from '../consts/Link';
+import { CHAIN_LOGOS_URL } from '../configs/Link';
 import TermsOfService from './modals/TermsOfService';
 import Updates from './modals/Updates';
 import GameSupport from './modals/GameSupport';

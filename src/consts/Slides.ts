@@ -1,4 +1,4 @@
-import { CDN_BASE_URL } from "./Link";
+import { CDN_BASE_URL } from "../configs/Link";
 
 // CDN base URL
 const SLIDE_IMAGE_LINK = `${CDN_BASE_URL}/carousel` as const;

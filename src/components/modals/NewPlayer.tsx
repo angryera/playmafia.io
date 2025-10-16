@@ -5,10 +5,10 @@ import { useEffect, useState } from 'react';
 import { GrPowerReset } from "react-icons/gr";
 import { IoMdFemale, IoMdMale } from "react-icons/io";
 
-import { FEMALE_AVATAR_COUNT, MALE_AVATAR_COUNT } from '../../consts/Avatar';
+import { FEMALE_AVATAR_COUNT, MALE_AVATAR_COUNT } from '../../configs/Avatar';
 import type { BlockchainOption } from '../../consts/Blockchain';
 import { BLOCKCHAIN_OPTIONS } from '../../consts/Blockchain';
-import { AVATAR_BASE_URL } from '../../consts/Link';
+import { AVATAR_BASE_URL } from '../../configs/Link';
 
 import { useWallet } from '../../hooks/useWallet';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
@@ -39,7 +39,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   const { profiles } = useAppSelector((state) => state.profile);
 
   // Wallet connection
-  const { isConnected, isConnecting, connectWallet } = useWallet();
+  const { address, isConnected, isConnecting, connectWallet, disconnectWallet } = useWallet();
 
   const [selectedBlockchain, setSelectedBlockchain] = useState<BlockchainOption | null>(null);
   const [characterName, setCharacterName] = useState('');
@@ -52,7 +52,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
 
-  const [isReferralEnabled] = useState(false);
+  const [isReferralEnabled] = useState(true);
 
   // Generate random avatar number based on gender
   const generateRandomAvatar = (gender: string) => {
@@ -87,6 +87,11 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
       dispatch(getProfileNames(selectedBlockchain.id));
     }
   }, [isOpen, selectedBlockchain, dispatch]);
+
+  // Check if wallet already has a profile on this chain
+  const existingProfile = profiles.find(
+    profile => address && profile.address.toLowerCase() === address.toLowerCase()
+  );
 
   // Check for duplicate names
   const checkDuplicated = (name: string) => {
@@ -257,6 +262,66 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                   <span className="font-medium text-white text-xs md:text-sm">Free to play</span>
                 </div>
               </div>
+
+              {/* Existing Profile Warning Overlay */}
+              {isConnected && existingProfile && (
+                <div className="absolute inset-0 flex justify-center items-center bg-black/80 backdrop-blur-md p-6">
+                  <div className="bg-gradient-to-br from-yellow-500/20 to-orange-500/20 shadow-2xl p-6 md:p-8 border-2 border-yellow-500/50 rounded-2xl max-w-sm">
+                    <div className="flex flex-col items-center space-y-4 text-center">
+                      {/* Warning Icon */}
+                      <div className="bg-yellow-500/20 p-4 rounded-full">
+                        <svg className="w-12 h-12 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+
+                      {/* Title */}
+                      <div>
+                        <h3 className="mb-2 font-bold text-yellow-400 text-xl md:text-2xl">Profile Exists!</h3>
+                        <p className="text-white/90 text-sm md:text-base">
+                          This wallet already has a profile on
+                        </p>
+                        <p className="mt-1 font-semibold text-yellow-300 text-base md:text-lg">
+                          {selectedBlockchain?.name || 'this chain'}
+                        </p>
+                      </div>
+
+                      {/* Profile Name Badge */}
+                      <div className="bg-white/10 backdrop-blur-sm px-4 py-2 border border-white/20 rounded-lg">
+                        <p className="mb-1 text-white/70 text-xs uppercase tracking-wider">Profile Name</p>
+                        <p className="font-bold text-white text-lg">{existingProfile.name}</p>
+                      </div>
+
+                      {/* Message */}
+                      <p className="text-white/80 text-xs md:text-sm">
+                        Please disconnect and use a different wallet, or go to your existing profile.
+                      </p>
+
+                      {/* Action Buttons */}
+                      <div className="flex flex-col gap-3 pt-2 w-full">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            // TODO: Navigate to profile page
+                            console.log('Navigate to profile:', existingProfile);
+                            onClose();
+                          }}
+                          className="bg-gradient-to-r from-blue-500 hover:from-blue-600 to-blue-600 hover:to-blue-700 shadow-lg hover:shadow-xl px-6 py-3 rounded-lg w-full font-semibold text-white text-sm md:text-base transition-all duration-200 cursor-pointer"
+                        >
+                          Go to Profile
+                        </button>
+                        <button
+                          type="button"
+                          onClick={disconnectWallet}
+                          className="bg-white/10 hover:bg-white/20 px-6 py-3 border border-white/30 hover:border-white/50 rounded-lg w-full font-semibold text-white text-sm md:text-base transition-all duration-200 cursor-pointer"
+                        >
+                          Disconnect Wallet
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Bottom/Right Side - Form */}
@@ -271,7 +336,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                 <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
                   {/* Gender Selection */}
                   <Field>
-                    <Listbox value={selectedGender} onChange={setSelectedGender}>
+                    <Listbox value={selectedGender} onChange={setSelectedGender} disabled={!!existingProfile}>
                       <div className="relative">
                         <ListboxButton className="bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm text-left transition-colors cursor-pointer">
                           <div className="flex items-center">
@@ -379,7 +444,8 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                         value={characterName}
                         onChange={handleProfileNameChange}
                         placeholder="Type character name"
-                        className={`bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm transition-colors placeholder-gray-500 border border-transparent ${validationMessage ? 'border border-red-500' : ''}`}
+                        disabled={!!existingProfile}
+                        className={`bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm transition-colors placeholder-gray-500 border border-transparent ${validationMessage ? 'border border-red-500' : ''} ${existingProfile ? 'opacity-50 cursor-not-allowed' : ''}`}
                         maxLength={MAX_PROFILE_NAME_LEN}
                       />
                       <img src="/assets/imgs/icons/new-player/user.png" alt="User" className="top-1/2 left-3 absolute w-4 h-4 -translate-y-1/2 transform" />
@@ -391,7 +457,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
 
                   {/* Country Selection */}
                   <Field>
-                    <Listbox value={selectedCountry} onChange={setSelectedCountry}>
+                    <Listbox value={selectedCountry} onChange={setSelectedCountry} disabled={!!existingProfile}>
                       <div className="relative">
                         <ListboxButton className="bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm text-left transition-colors cursor-pointer">
                           <span className={selectedCountry ? 'text-white' : 'text-gray-500'}>
@@ -464,7 +530,8 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                       <Checkbox
                         checked={acceptTerms}
                         onChange={setAcceptTerms}
-                        className="group block bg-[#2a2a2a] data-[checked]:bg-green-500 border border-gray-600 data-[checked]:border-green-500 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-[#191919] focus-visible:ring-offset-2 size-4"
+                        disabled={!!existingProfile}
+                        className="group block bg-[#2a2a2a] data-[checked]:bg-green-500 disabled:opacity-50 border border-gray-600 data-[checked]:border-green-500 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-[#191919] focus-visible:ring-offset-2 size-4 disabled:cursor-not-allowed"
                       >
                         <CheckIcon className="hidden group-data-[checked]:block size-3" />
                       </Checkbox>
@@ -522,7 +589,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                   ) : (
                     <button
                       type="submit"
-                      disabled={!selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms || !!validationMessage}
+                      disabled={!selectedBlockchain || !characterName || !selectedCountry || !selectedGender || !acceptTerms || !!validationMessage || !!existingProfile}
                       className="bg-gradient-to-r from-green-500 hover:from-green-600 disabled:from-gray-600 to-green-600 hover:to-green-700 disabled:to-gray-700 px-4 md:px-6 py-3 rounded-lg w-full font-semibold text-white text-sm md:text-base transition-all duration-200 cursor-pointer disabled:cursor-not-allowed"
                     >
                       Create player
