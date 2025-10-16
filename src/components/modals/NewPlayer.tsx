@@ -6,13 +6,15 @@ import { GrPowerReset } from "react-icons/gr";
 import { IoMdFemale, IoMdMale } from "react-icons/io";
 
 import { FEMALE_AVATAR_COUNT, MALE_AVATAR_COUNT } from '../../configs/Avatar';
+import { AVATAR_BASE_URL } from '../../configs/Link';
 import type { BlockchainOption } from '../../consts/Blockchain';
 import { BLOCKCHAIN_OPTIONS } from '../../consts/Blockchain';
-import { AVATAR_BASE_URL } from '../../configs/Link';
 
 import { useWallet } from '../../hooks/useWallet';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { clearProfiles, getProfileNames } from '../../store/slices/profileSlice';
+
+import { MAFIA_URLS } from '../../configs/Api';
 import TermsOfService from './TermsOfService';
 
 // Configuration constants
@@ -265,55 +267,53 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
 
               {/* Existing Profile Warning Overlay */}
               {isConnected && existingProfile && (
-                <div className="absolute inset-0 flex justify-center items-center bg-black/80 backdrop-blur-md p-6">
-                  <div className="bg-gradient-to-br from-yellow-500/20 to-orange-500/20 shadow-2xl p-6 md:p-8 border-2 border-yellow-500/50 rounded-2xl max-w-sm">
-                    <div className="flex flex-col items-center space-y-4 text-center">
-                      {/* Warning Icon */}
-                      <div className="bg-yellow-500/20 p-4 rounded-full">
-                        <svg className="w-12 h-12 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-                        </svg>
-                      </div>
-
+                <div className="absolute inset-0 flex justify-center items-center bg-black/85 backdrop-blur-md p-3 md:p-6">
+                  <div className="bg-gradient-to-br from-yellow-500/20 to-orange-500/20 shadow-2xl p-4 md:p-8 border-2 border-yellow-500/50 rounded-xl md:rounded-2xl w-full max-w-sm">
+                    <div className="flex flex-col items-center space-y-3 md:space-y-4 text-center">
                       {/* Title */}
-                      <div>
-                        <h3 className="mb-2 font-bold text-yellow-400 text-xl md:text-2xl">Profile Exists!</h3>
-                        <p className="text-white/90 text-sm md:text-base">
+                      <div className="space-y-1.5 md:space-y-2">
+                        <div className="flex justify-center items-center gap-2">
+                          <svg className="flex-shrink-0 w-6 md:w-7 h-6 md:h-7 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                          </svg>
+                          <h3 className="font-bold text-yellow-400 text-lg md:text-2xl">Profile Exists!</h3>
+                        </div>
+                        <p className="text-white/90 text-xs md:text-base">
                           This wallet already has a profile on
                         </p>
-                        <p className="mt-1 font-semibold text-yellow-300 text-base md:text-lg">
+                        <p className="font-semibold text-yellow-300 text-sm md:text-lg">
                           {selectedBlockchain?.name || 'this chain'}
                         </p>
                       </div>
 
                       {/* Profile Name Badge */}
-                      <div className="bg-white/10 backdrop-blur-sm px-4 py-2 border border-white/20 rounded-lg">
-                        <p className="mb-1 text-white/70 text-xs uppercase tracking-wider">Profile Name</p>
-                        <p className="font-bold text-white text-lg">{existingProfile.name}</p>
+                      <div className="bg-white/10 backdrop-blur-sm px-3 md:px-4 py-1.5 md:py-2 border border-white/20 rounded-lg w-full max-w-xs">
+                        <p className="mb-0.5 md:mb-1 text-[10px] text-white/70 md:text-xs uppercase tracking-wider">Profile Name</p>
+                        <p className="font-bold text-white text-base md:text-lg truncate">{existingProfile.name}</p>
                       </div>
 
                       {/* Message */}
-                      <p className="text-white/80 text-xs md:text-sm">
+                      <p className="px-2 md:px-0 text-[12px] text-white/80 md:text-sm">
                         Please disconnect and use a different wallet, or go to your existing profile.
                       </p>
 
                       {/* Action Buttons */}
-                      <div className="flex flex-col gap-3 pt-2 w-full">
+                      <div className="flex flex-col gap-2 md:gap-3 pt-1 md:pt-2 w-full">
                         <button
                           type="button"
                           onClick={() => {
-                            // TODO: Navigate to profile page
-                            console.log('Navigate to profile:', existingProfile);
+                            if (!selectedBlockchain) return;
+                            window.open(`${MAFIA_URLS[selectedBlockchain.id]}/profile/${existingProfile.name}`, '_blank');
                             onClose();
                           }}
-                          className="bg-gradient-to-r from-blue-500 hover:from-blue-600 to-blue-600 hover:to-blue-700 shadow-lg hover:shadow-xl px-6 py-3 rounded-lg w-full font-semibold text-white text-sm md:text-base transition-all duration-200 cursor-pointer"
+                          className="bg-gradient-to-r from-blue-500 hover:from-blue-600 to-blue-600 hover:to-blue-700 shadow-lg hover:shadow-xl px-4 md:px-6 py-2.5 md:py-3 rounded-lg w-full font-semibold text-white text-xs md:text-base transition-all duration-200 cursor-pointer"
                         >
                           Go to Profile
                         </button>
                         <button
                           type="button"
                           onClick={disconnectWallet}
-                          className="bg-white/10 hover:bg-white/20 px-6 py-3 border border-white/30 hover:border-white/50 rounded-lg w-full font-semibold text-white text-sm md:text-base transition-all duration-200 cursor-pointer"
+                          className="bg-white/10 hover:bg-white/20 px-4 md:px-6 py-2.5 md:py-3 border border-white/30 hover:border-white/50 rounded-lg w-full font-semibold text-white text-xs md:text-base transition-all duration-200 cursor-pointer"
                         >
                           Disconnect Wallet
                         </button>

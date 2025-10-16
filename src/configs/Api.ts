@@ -1,15 +1,18 @@
+export const MAFIA_URLS: Record<string, string> = {
+  bnb: "https://bnbmafia.io",
+  pulsechain: "https://pulsemafia.io",
+};
+
 // Backend URLs for different chains
 export const BACKEND_URLS: Record<string, string> = {
-  bnb: 'https://backend.bnbmafia.io',
-  pulsechain: 'https://backend.pulsemafia.io',
-  // Fallback to localhost for development
-  default: import.meta.env.VITE_SERVER_URL || 'http://localhost:3000/api',
+  bnb: "https://backend.bnbmafia.io",
+  pulsechain: "https://backend.pulsemafia.io",
 };
 
 // Get the backend URL for a specific chain
 export const getBackendUrl = (chainId?: string): string => {
   if (!chainId) {
-    return BACKEND_URLS.default;
+    return BACKEND_URLS.bnb;
   }
-  return BACKEND_URLS[chainId] || BACKEND_URLS.default;
+  return BACKEND_URLS[chainId] || BACKEND_URLS.bnb;
 };
