@@ -1,12 +1,12 @@
 export const MAFIA_SITE_URLS: Record<string, string> = {
-  bnb: "https://bnbmafia.io",
-  pulsechain: "https://pulsemafia.io",
+  bnb: "https://bnb.playmafia.io",
+  pulsechain: "https://pls.playmafia.io",
 };
 
 // Backend URLs for different chains
 export const BACKEND_URLS: Record<string, string> = {
-  bnb: "https://backend.bnbmafia.io",
-  pulsechain: "https://backend.pulsemafia.io",
+  bnb: "https://backendbnb.playmafia.io",
+  pulsechain: "https://backendpls.playmafia.io",
 };
 
 // Get the backend URL for a specific chain

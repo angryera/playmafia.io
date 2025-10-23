@@ -434,7 +434,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                   <div className="top-full left-0 absolute w-40 h-2" />
                   <div className="top-full left-0 z-50 absolute bg-[#151719] shadow-2xl mt-2 py-2 rounded-lg focus:outline-none w-40">
                     <a
-                      href="#"
+                      href="https://bnb.playmafia.io"
                       className="flex items-center gap-2 hover:bg-[#2a2d31] px-4 py-3 text-sm transition-colors cursor-pointer"
                     >
                       <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="size-5" />
@@ -443,7 +443,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                       </div>
                     </a>
                     <a
-                      href="#"
+                      href="https://pls.playmafia.io"
                       className="flex items-center gap-2 hover:bg-[#2a2d31] px-4 py-3 text-sm transition-colors"
                     >
                       <img src={`${CHAIN_LOGOS_URL}/pls.png`} className="size-5" />
@@ -748,14 +748,14 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                   <div className="font-semibold text-gray-300 text-xs uppercase tracking-wider">Launch App</div>
                   <div className="space-y-2">
                     <a
-                      href="#"
+                      href="https://bnb.playmafia.io"
                       className="flex items-center gap-3 hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
                     >
                       <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="w-5 h-5" />
                       <span className="font-medium text-white text-sm">BNBChain</span>
                     </a>
                     <a
-                      href="#"
+                      href="https://pls.playmafia.io"
                       className="flex items-center gap-3 hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
                     >
                       <img src={`${CHAIN_LOGOS_URL}/pls.png`} className="w-5 h-5" />
