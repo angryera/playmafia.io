@@ -129,7 +129,7 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
               <h3 className="font-bold text-white text-lg sm:text-xl">5. Intellectual Property</h3>
               <div className="space-y-2 sm:space-y-3 text-white/50 text-sm sm:text-base">
                 <p>
-                  5.1 The Game, including all content, features, and functionality, is owned by the Playmafia.io
+                  5.1 The Game, including all content, features, and functionality, is owned by Playmafia.io
                   and is protected by international copyright, trademark, and other intellectual property laws.
                 </p>
                 <p>
@@ -157,7 +157,7 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
               <h3 className="font-bold text-white text-lg sm:text-xl">7. Limitation of Liability</h3>
               <div className="space-y-2 sm:space-y-3 text-white/50 text-sm sm:text-base">
                 <p>
-                  7.1 To the maximum extent permitted by law, the Playmafia.io shall not be liable for any
+                  7.1 To the maximum extent permitted by law, Playmafia.io shall not be liable for any
                   indirect, incidental, special, consequential, or punitive damages arising from your use
                   of the Game.
                 </p>
