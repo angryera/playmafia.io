@@ -182,7 +182,7 @@ export default function HomePage() {
               />
               <Button 
                 onClick={openNewPlayerModal}
-                className={`${getButtonGradient(slides[currentSlideIndex]?.buttonColor || 'red')} shadow-2xl px-6 sm:px-7 md:px-8 lg:px-10 py-3 sm:py-3.5 md:py-4 lg:py-5 rounded-lg font-bold text-lg sm:text-xl md:text-xl lg:text-2xl transition-all duration-200 transform cursor-pointer hover:scale-105 active:scale-95`}
+                className={`${getButtonGradient(slides[currentSlideIndex]?.buttonColor || 'red')} shadow-2xl px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-lg font-bold text-sm sm:text-base md:text-lg transition-all duration-200 transform cursor-pointer hover:scale-105 active:scale-95`}
               >
                 {slides[currentSlideIndex]?.buttonText}
               </Button>

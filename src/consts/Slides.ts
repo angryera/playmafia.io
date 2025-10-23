@@ -82,7 +82,7 @@ export const SLIDES_DATA = [
     title: "Weekly payouts to top ranked players",
     subtitle:
       "Only the top ranked players receives a weekly payout from the vault! Don't miss out",
-    buttonText: "$X in the vaults",
+    buttonText: "Earn your payout",
     buttonColor: "blue" as keyof typeof BUTTON_GRADIENTS,
     image: `${SLIDE_IMAGE_LINK}/vault.jpg`,
   },

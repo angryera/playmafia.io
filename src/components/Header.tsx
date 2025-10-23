@@ -114,7 +114,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
         <nav className="flex justify-between items-center mx-auto max-w-[1440px]">
           {/* Logo */}
           <div className="flex items-center space-x-2 md:space-x-3">
-            <img src={`/assets/imgs/logo.png`} alt="Logo" className="border-[#262626] border-2 rounded-full w-12 md:w-20 h-12 md:h-20" />
+            <img src={`/assets/imgs/logo.png`} alt="Logo" className="rounded-full w-12 md:w-20 h-12 md:h-20" />
             <span className="font-bold text-2xl md:text-4xl tracking-wider">MAFIA</span>
           </div>
 
