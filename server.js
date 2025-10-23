@@ -62,6 +62,6 @@ https
     console.log(`Server listening on ${PORT}`);
   });
 
-//http.createServer(app).listen(80, function () {
-//  console.log("Server is listening on 80 port");
-//});
+http.createServer(app).listen(80, function () {
+ console.log("Server is listening on 80 port");
+});
