@@ -1,10 +1,10 @@
+import { SiDiscord, SiTelegram, SiX } from "react-icons/si";
 import { useNavigate } from 'react-router-dom';
-import { SiDiscord, SiTelegram, SiX, SiYoutube } from "react-icons/si";
 import '../types/analytics';
 
 interface FooterProps {
-  onNewPlayerClick?: () => void;
-  onVideoClick?: () => void;
+    onNewPlayerClick?: () => void;
+    onVideoClick?: () => void;
 }
 
 export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) {
@@ -41,10 +41,10 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
 
     return (
         <footer className="relative bg-[#111111] backdrop-blur-sm py-8 md:py-12 overflow-hidden">
-            <img 
-                src="/assets/bgs/footer_2.webp" 
-                alt="" 
-                className='hidden md:block right-0 bottom-0 absolute opacity-50 md:opacity-100 h-[200px] md:h-[250px] lg:h-[300px]' 
+            <img
+                src="/assets/bgs/footer_2.webp"
+                alt=""
+                className='hidden md:block right-0 bottom-0 absolute opacity-50 md:opacity-100 h-[200px] md:h-[250px] lg:h-[300px]'
             />
 
             <div className="z-10 relative mx-auto px-5 sm:px-6 lg:px-8 max-w-[1440px]">
@@ -172,7 +172,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                         <ul className="sm:flex sm:flex-col gap-2 sm:gap-1 grid grid-cols-3">
                             <li>
                                 <button
-                                    onClick={() => handleExternalLink('https://discord.gg/playmafia', 'discord')}
+                                    onClick={() => handleExternalLink('https://discord.com/invite/3Z5rkemZ', 'discord')}
                                     className="group flex items-center space-x-3 py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     <SiDiscord className="flex-shrink-0 w-5 sm:w-6 h-5 sm:h-6 text-[#5865F2] group-hover:text-[#4752C4]" />
@@ -181,7 +181,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                             </li>
                             <li>
                                 <button
-                                    onClick={() => handleExternalLink('https://t.me/playmafia', 'telegram')}
+                                    onClick={() => handleExternalLink('https://t.me/playmafiaio', 'telegram')}
                                     className="group flex items-center space-x-3 py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     <SiTelegram className="flex-shrink-0 w-5 sm:w-6 h-5 sm:h-6 text-[#26A5E4] group-hover:text-[#1E88CC]" />
@@ -190,20 +190,11 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                             </li>
                             <li>
                                 <button
-                                    onClick={() => handleExternalLink('https://x.com/playmafia', 'x')}
+                                    onClick={() => handleExternalLink('https://x.com/Playmafia_io', 'x')}
                                     className="group flex items-center space-x-3 py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     <SiX className="flex-shrink-0 w-5 sm:w-6 h-5 sm:h-6 text-white group-hover:text-gray-300" />
                                     <span>X</span>
-                                </button>
-                            </li>
-                            <li>
-                                <button
-                                    onClick={() => handleExternalLink('https://youtube.com/@playmafia', 'youtube')}
-                                    className="group flex items-center space-x-3 py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
-                                >
-                                    <SiYoutube className="flex-shrink-0 w-5 sm:w-6 h-5 sm:h-6 text-[#FF0000] group-hover:text-[#CC0000]" />
-                                    <span>Youtube</span>
                                 </button>
                             </li>
                         </ul>
