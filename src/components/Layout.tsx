@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect } from 'react'
+import { type ReactNode, useEffect, useState, useCallback } from 'react'
 import { Toaster } from 'react-hot-toast'
 import { useLocation, useNavigate } from 'react-router-dom'
 
@@ -8,10 +8,12 @@ import { useAppSelector } from '../store/hooks'
 import Footer from './Footer'
 import LoadingOverlay from './LoadingOverlay'
 import GameSupport from './modals/GameSupport'
+import NewPlayer from './modals/NewPlayer'
 import PressKit from './modals/PressKit'
 import Roadmap from './modals/Roadmap'
 import TermsOfService from './modals/TermsOfService'
 import Updates from './modals/Updates'
+import VideoPopup from './modals/VideoPopup'
 import '../types/analytics'
 
 interface LayoutProps {
@@ -31,6 +33,10 @@ export default function Layout({ children }: LayoutProps) {
   const navigate = useNavigate()
   const isModalRoute = modalRoutes.includes(location.pathname)
   
+  // Modal states for Footer functionality
+  const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false)
+  const [isNewPlayerOpen, setIsNewPlayerOpen] = useState(false)
+  
   // Get loading states from Redux
   const { loading, creatingProfile, registeringProfile, signingProfile } = useAppSelector(
     (state) => state.profile
@@ -47,6 +53,23 @@ export default function Layout({ children }: LayoutProps) {
     if (loading) return "Loading..."
     return "Loading..."
   }
+
+  // Modal handlers for Footer
+  const openVideoPopup = useCallback(() => {
+    setIsVideoPopupOpen(true)
+  }, [])
+
+  const closeVideoPopup = useCallback(() => {
+    setIsVideoPopupOpen(false)
+  }, [])
+
+  const openNewPlayerModal = useCallback(() => {
+    setIsNewPlayerOpen(true)
+  }, [])
+
+  const closeNewPlayerModal = useCallback(() => {
+    setIsNewPlayerOpen(false)
+  }, [])
 
   // Track modal opening when route changes
   useEffect(() => {
@@ -120,10 +143,29 @@ export default function Layout({ children }: LayoutProps) {
       </main>
 
       {/* Footer - only show on non-modal routes */}
-      {!isModalRoute && <Footer />}
+      {!isModalRoute && <Footer onNewPlayerClick={openNewPlayerModal} onVideoClick={openVideoPopup} />}
 
       {/* Loading Overlay */}
       <LoadingOverlay isLoading={isLoading} message={getLoadingMessage()} />
+
+      {/* Footer Modals */}
+      <VideoPopup
+        isOpen={isVideoPopupOpen}
+        onClose={closeVideoPopup}
+        video={{
+          provider: 'youtube',
+          videoId: 'oEb8WyTnUa8',
+          autoplay: true,
+          controls: true
+        }}
+        size="lg"
+        title="Mafia Game Trailer"
+      />
+
+      <NewPlayer
+        isOpen={isNewPlayerOpen}
+        onClose={closeNewPlayerModal}
+      />
 
       <div><Toaster /></div>
     </div>

@@ -2,7 +2,12 @@ import { useNavigate } from 'react-router-dom';
 import { SiDiscord, SiTelegram, SiX, SiYoutube } from "react-icons/si";
 import '../types/analytics';
 
-export default function Footer() {
+interface FooterProps {
+  onNewPlayerClick?: () => void;
+  onVideoClick?: () => void;
+}
+
+export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) {
     const navigate = useNavigate();
 
     // Analytics tracking helper function
@@ -63,7 +68,7 @@ export default function Footer() {
                         <ul className="sm:flex sm:flex-col gap-2 sm:gap-1 grid grid-cols-3">
                             <li>
                                 <button
-                                    onClick={() => handleExternalLink('#', 'documentation')}
+                                    onClick={() => handleExternalLink('https://docs.playmafia.io', 'documentation')}
                                     className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     Documentation
@@ -71,7 +76,7 @@ export default function Footer() {
                             </li>
                             <li>
                                 <button
-                                    onClick={() => handleExternalLink('#', 'launch_app')}
+                                    onClick={() => handleExternalLink('https://bnb.playmafia.io', 'launch_app')}
                                     className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     Launch app
@@ -81,7 +86,7 @@ export default function Footer() {
                                 <button
                                     onClick={() => {
                                         trackFooterNavigation('action', 'sign_up');
-                                        // Trigger New Player modal or navigate to sign up
+                                        onNewPlayerClick?.();
                                     }}
                                     className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
@@ -90,7 +95,7 @@ export default function Footer() {
                             </li>
                             <li>
                                 <button
-                                    onClick={() => handleExternalLink('#', 'analytics')}
+                                    onClick={() => handleExternalLink('https://dune.com/playmafia_team/playmafia', 'analytics')}
                                     className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     Analytics
@@ -98,7 +103,10 @@ export default function Footer() {
                             </li>
                             <li>
                                 <button
-                                    onClick={() => handleExternalLink('#', 'intro_video')}
+                                    onClick={() => {
+                                        trackFooterNavigation('action', 'intro_video');
+                                        onVideoClick?.();
+                                    }}
                                     className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     Intro video

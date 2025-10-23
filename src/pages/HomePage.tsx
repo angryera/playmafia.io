@@ -9,7 +9,7 @@ import { BUTTON_GRADIENTS, SLIDES_DATA } from '../consts/Slides'
 
 // Configuration constants
 const CAROUSEL_CONFIG = {
-  AUTO_ROTATE_INTERVAL: 5000, // 7 seconds
+  AUTO_ROTATE_INTERVAL: 7000, // 7 seconds
   TRANSITION_DURATION: 1000   // 1 second fade
 } as const
 
