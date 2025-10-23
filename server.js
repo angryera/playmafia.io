@@ -1,12 +1,20 @@
-const express = require("express");
-const compression = require("compression");
+import express from "express";
+import compression from "compression";
+import https from "https";
+import http from "http";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+import dotenv from "dotenv";
+
+dotenv.config();
+
 const PORT = process.env.PORT || 443;
-const https = require("https");
-const http = require("http");
-const fs = require("fs");
-const path = require("path");
 const app = express();
-require("dotenv").config();
+
+// Get __dirname equivalent in ES modules
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const domain = "playmafia.io";
 
