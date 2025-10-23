@@ -8,12 +8,11 @@ const path = require("path");
 const app = express();
 require("dotenv").config();
 
-const domain =
-  process.env.REACT_APP_CHAIN === "PLS" ? "pls.playmafia.io" : "bnb.playmafia.io";
+const domain = "playmafia.io";
 
 // Paths to files
-const buildPath = path.join(__dirname, "build", "index.html");
-const updatingPath = path.join(__dirname, "build", "updating.html");
+const buildPath = path.join(__dirname, "dist", "index.html");
+const updatingPath = path.join(__dirname, "dist", "updating.html");
 
 app.use(compression());
 
@@ -27,7 +26,7 @@ app.use((req, res, next) => {
 });
 
 // Serve static files from the build folder
-app.use(express.static(__dirname + "/build"));
+app.use(express.static(__dirname + "/dist"));
 
 // Serve default "updating" page if build/index.html doesn't exist
 app.get("*", function (req, res) {
