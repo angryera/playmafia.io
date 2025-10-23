@@ -380,7 +380,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                         // trackModalNavigation('press_kit', 'header_dropdown');
                         // navigate('/press-kit');
                       }}
-                      className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors"
+                      className="flex items-center hover:bg-gray-50 opacity-50 px-4 py-3 w-full text-sm text-left transition-colors"
                     >
                       <img src={`/assets/imgs/icons/presskit.png`} alt="Press kit" className="mr-3 w-5 h-5 text-gray-600" />
                       <div>
@@ -719,7 +719,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                         }}
                         className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors"
                       >
-                        <img src={`/assets/imgs/icons/presskit.png`} alt="Press kit" className="brightness-0 invert mr-3 w-5 h-5" />
+                        <img src={`/assets/imgs/icons/presskit.png`} alt="Press kit" className="opacity-50 brightness-0 invert mr-3 w-5 h-5" />
                         <div className="flex-1">
                           <div className="font-medium text-white text-sm">Press kit</div>
                           <div className="text-gray-300 text-xs">Marketing</div>

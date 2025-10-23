@@ -189,7 +189,6 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
                   If you have any questions about these Terms of Service, please contact us at:
                 </p>
                 <p>
-                  Email: [Insert Email]<br />
                   Website: playmafia.io
                 </p>
               </div>
