@@ -377,8 +377,8 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                     </button>
                     <button
                       onClick={() => {
-                        trackModalNavigation('press_kit', 'header_dropdown');
-                        navigate('/press-kit');
+                        // trackModalNavigation('press_kit', 'header_dropdown');
+                        // navigate('/press-kit');
                       }}
                       className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors"
                     >
@@ -713,9 +713,9 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                       </button>
                       <button
                         onClick={() => {
-                          trackModalNavigation('press_kit', 'mobile_sidebar');
-                          navigate('/press-kit');
-                          setIsMobileMenuOpen(false);
+                          // trackModalNavigation('press_kit', 'mobile_sidebar');
+                          // navigate('/press-kit');
+                          // setIsMobileMenuOpen(false);
                         }}
                         className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors"
                       >

@@ -42,8 +42,8 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
             <div className="space-y-3 sm:space-y-4 text-white/50 text-sm sm:text-base">
               <p>
                 These Terms of Service ("Agreement," "Terms") govern your access to and use of the
-                website, services, and blockchain-based game (the "Game") operated by [Company
-                Name/Team Name] ("Company," "we," "us," or "our"). By creating a free account,
+                website, services, and blockchain-based game (the "Game") operated by [Playmafia.io
+                Name/Team Name] ("Playmafia.io," "we," "us," or "our"). By creating a free account,
                 accessing, or using the Game, you ("User," "you," or "your") acknowledge that you
                 have read, understood, and agree to be bound by these Terms.
               </p>
@@ -129,7 +129,7 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
               <h3 className="font-bold text-white text-lg sm:text-xl">5. Intellectual Property</h3>
               <div className="space-y-2 sm:space-y-3 text-white/50 text-sm sm:text-base">
                 <p>
-                  5.1 The Game, including all content, features, and functionality, is owned by the Company
+                  5.1 The Game, including all content, features, and functionality, is owned by the Playmafia.io
                   and is protected by international copyright, trademark, and other intellectual property laws.
                 </p>
                 <p>
@@ -157,7 +157,7 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
               <h3 className="font-bold text-white text-lg sm:text-xl">7. Limitation of Liability</h3>
               <div className="space-y-2 sm:space-y-3 text-white/50 text-sm sm:text-base">
                 <p>
-                  7.1 To the maximum extent permitted by law, the Company shall not be liable for any
+                  7.1 To the maximum extent permitted by law, the Playmafia.io shall not be liable for any
                   indirect, incidental, special, consequential, or punitive damages arising from your use
                   of the Game.
                 </p>

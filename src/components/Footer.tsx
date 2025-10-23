@@ -139,7 +139,7 @@ export default function Footer() {
                             </li>
                             <li>
                                 <button
-                                    onClick={() => handleModalNavigation('/press-kit', 'press_kit')}
+                                    // onClick={() => handleModalNavigation('/press-kit', 'press_kit')}
                                     className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
                                 >
                                     Press kit
