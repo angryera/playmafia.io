@@ -34,7 +34,6 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
   const [isAnalyticsHovered, setIsAnalyticsHovered] = useState(false);
   const [isSocialHovered, setIsSocialHovered] = useState(false);
   const [isOtherHovered, setIsOtherHovered] = useState(false);
-  const [isLaunchAppHovered, setIsLaunchAppHovered] = useState(false);
 
   // Navigation
   const navigate = useNavigate();
@@ -115,7 +114,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
           {/* Logo */}
           <div className="flex items-center space-x-2 md:space-x-3">
             <img src={`/assets/imgs/logo.png`} alt="Logo" className="rounded-full w-12 md:w-20 h-12 md:h-20" />
-            <span className="font-bold text-2xl md:text-4xl tracking-wider">MAFIA</span>
+            <span className="font-bold text-3xl md:text-6xl tracking-wider">MAFIA</span>
           </div>
 
           {/* Navigation Menu */}
@@ -138,8 +137,8 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
               onMouseLeave={() => setIsBlockchainsHovered(false)}
             >
               <div className="flex items-center space-x-1 outline-none focus:not-data-focus:outline-none font-alata font-normal text-gray-300 hover:text-white transition-colors cursor-pointer">
-                <img src={`/assets/imgs/icons/blockchains.png`} alt="Blockchains" className="w-4 h-4" />
-                <span>Blockchains</span>
+                <LuLayoutGrid className="w-4 h-4" />
+                <span>Launch App</span>
                 <ChevronRightIcon className="w-4 h-4 rotate-90" />
               </div>
 
@@ -148,7 +147,12 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                   {/* Invisible bridge to prevent dropdown from disappearing */}
                   <div className="top-full left-0 absolute w-48 h-2" />
                   <div className="top-full left-0 z-50 absolute bg-white shadow-lg mt-2 py-2 border border-gray-200 rounded-lg focus:outline-none w-48">
-                    <div className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors">
+                    <a
+                      href="https://bnb.playmafia.io"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                    >
                       <div className="flex items-center">
                         <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="mr-3 w-5 h-5" />
                       </div>
@@ -159,12 +163,16 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                           <span className="text-gray-500 text-xs">Live</span>
                         </div>
                       </div>
-                    </div>
-                    <div className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors">
+                    </a>
+                    <a
+                      href="https://pls.playmafia.io"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
+                    >
                       <div className="flex items-center">
                         <img src={`${CHAIN_LOGOS_URL}/pls.png`} className="mr-3 w-5 h-5" />
                       </div>
-
                       <div className="flex flex-col items-start">
                         <div className="font-bold text-gray-900">Pulsechain</div>
                         <div className="flex items-center">
@@ -172,12 +180,11 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                           <span className="text-gray-500 text-xs">Live</span>
                         </div>
                       </div>
-                    </div>
-                    <div className="flex items-center hover:bg-gray-50 grayscale px-4 py-3 text-sm transition-colors">
+                    </a>
+                    <div className="flex items-center hover:bg-gray-50 grayscale px-4 py-3 text-sm transition-colors cursor-not-allowed">
                       <div className="flex items-center">
                         <img src={`${CHAIN_LOGOS_URL}/base.png`} className="mr-3 w-5 h-5" />
                       </div>
-
                       <div className="flex flex-col items-start">
                         <div className="font-bold text-gray-900">BASE</div>
                         <div className="flex items-center">
@@ -186,11 +193,10 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center hover:bg-gray-50 grayscale px-4 py-3 text-sm transition-colors">
+                    <div className="flex items-center hover:bg-gray-50 grayscale px-4 py-3 text-sm transition-colors cursor-not-allowed">
                       <div className="flex items-center">
                         <img src={`${CHAIN_LOGOS_URL}/monad.png`} className="mr-3 w-5 h-5" />
                       </div>
-
                       <div className="flex flex-col items-start">
                         <div className="font-bold text-gray-600">Monad</div>
                         <div className="flex items-center">
@@ -416,63 +422,6 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
               <FaPlus className="w-4 h-4" />
               New Player
             </Button>
-
-            <div
-              className="relative"
-              onMouseEnter={() => setIsLaunchAppHovered(true)}
-              onMouseLeave={() => setIsLaunchAppHovered(false)}
-            >
-              <div className="flex items-center gap-2 bg-[#151719] hover:bg-[#151719]/80 px-4 py-2 rounded-lg outline-none focus:not-data-focus:outline-none font-semibold text-[#7b7b7b] whitespace-nowrap transition-all duration-200 cursor-pointer">
-                <LuLayoutGrid className="w-4 h-4" />
-                Launch App
-                <ChevronRightIcon className="w-4 h-4 rotate-90" />
-              </div>
-
-              {isLaunchAppHovered && (
-                <>
-                  {/* Invisible bridge to prevent dropdown from disappearing */}
-                  <div className="top-full left-0 absolute w-40 h-2" />
-                  <div className="top-full left-0 z-50 absolute bg-[#151719] shadow-2xl mt-2 py-2 rounded-lg focus:outline-none w-40">
-                    <a
-                      href="https://bnb.playmafia.io"
-                      className="flex items-center gap-2 hover:bg-[#2a2d31] px-4 py-3 text-sm transition-colors cursor-pointer"
-                    >
-                      <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="size-5" />
-                      <div>
-                        <div className="font-semibold text-white">BNBChain</div>
-                      </div>
-                    </a>
-                    <a
-                      href="https://pls.playmafia.io"
-                      className="flex items-center gap-2 hover:bg-[#2a2d31] px-4 py-3 text-sm transition-colors"
-                    >
-                      <img src={`${CHAIN_LOGOS_URL}/pls.png`} className="size-5" />
-                      <div>
-                        <div className="font-semibold text-white">Pulsechain</div>
-                      </div>
-                    </a>
-                    <a
-                      href="#"
-                      className="flex items-center gap-2 hover:bg-[#2a2d31] grayscale-100 px-4 py-3 text-sm transition-colors cursor-pointer"
-                    >
-                      <img src={`${CHAIN_LOGOS_URL}/base.png`} className="size-5" />
-                      <div>
-                        <div className="font-semibold text-[#666666]">Base</div>
-                      </div>
-                    </a>
-                    <a
-                      href="#"
-                      className="flex items-center gap-2 hover:bg-[#2a2d31] grayscale-100 px-4 py-3 text-sm transition-colors cursor-pointer"
-                    >
-                      <img src={`${CHAIN_LOGOS_URL}/monad.png`} className="size-5" />
-                      <div>
-                        <div className="font-semibold text-[#666666]">Monad</div>
-                      </div>
-                    </a>
-                  </div>
-                </>
-              )}
-            </div>
           </div>
 
           {/* Mobile Menu Button */}
@@ -558,11 +507,16 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                     </a>
                   </div>
 
-                  {/* Blockchains */}
+                  {/* Launch App */}
                   <div className="space-y-1">
-                    <h3 className="mb-3 font-semibold text-gray-300 text-xs uppercase tracking-wider">Blockchains</h3>
+                    <h3 className="mb-3 font-semibold text-gray-300 text-xs uppercase tracking-wider">Launch App</h3>
                     <div className="space-y-1">
-                      <div className="flex items-center p-3 rounded-lg">
+                      <a
+                        href="https://bnb.playmafia.io"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
+                      >
                         <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="mr-3 w-5 h-5" />
                         <div className="flex-1">
                           <div className="font-medium text-white text-sm">BNBChain</div>
@@ -571,8 +525,13 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                             <span className="text-gray-400 text-xs">Live</span>
                           </div>
                         </div>
-                      </div>
-                      <div className="flex items-center p-3 rounded-lg">
+                      </a>
+                      <a
+                        href="https://pls.playmafia.io"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
+                      >
                         <img src={`${CHAIN_LOGOS_URL}/pls.png`} className="mr-3 w-5 h-5" />
                         <div className="flex-1">
                           <div className="font-medium text-white text-sm">Pulsechain</div>
@@ -581,8 +540,8 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                             <span className="text-gray-400 text-xs">Live</span>
                           </div>
                         </div>
-                      </div>
-                      <div className="flex items-center opacity-50 p-3 rounded-lg">
+                      </a>
+                      <div className="flex items-center opacity-50 p-3 rounded-lg cursor-not-allowed">
                         <img src={`${CHAIN_LOGOS_URL}/base.png`} className="grayscale mr-3 w-5 h-5" />
                         <div className="flex-1">
                           <div className="font-medium text-gray-500 text-sm">BASE</div>
@@ -592,7 +551,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                           </div>
                         </div>
                       </div>
-                      <div className="flex items-center opacity-50 p-3 rounded-lg">
+                      <div className="flex items-center opacity-50 p-3 rounded-lg cursor-not-allowed">
                         <img src={`${CHAIN_LOGOS_URL}/monad.png`} className="grayscale mr-3 w-5 h-5" />
                         <div className="flex-1">
                           <div className="font-medium text-gray-500 text-sm">Monad</div>
@@ -743,32 +702,10 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                   </div>
                 </div>
 
-                {/* Sidebar Footer - Launch App */}
-                <div className="flex-shrink-0 space-y-3 bg-[#0f0f0f] p-6 border-[#262626] border-t">
-                  <div className="font-semibold text-gray-300 text-xs uppercase tracking-wider">Launch App</div>
-                  <div className="space-y-2">
-                    <a
-                      href="https://bnb.playmafia.io"
-                      className="flex items-center gap-3 hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
-                    >
-                      <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="w-5 h-5" />
-                      <span className="font-medium text-white text-sm">BNBChain</span>
-                    </a>
-                    <a
-                      href="https://pls.playmafia.io"
-                      className="flex items-center gap-3 hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
-                    >
-                      <img src={`${CHAIN_LOGOS_URL}/pls.png`} className="w-5 h-5" />
-                      <span className="font-medium text-white text-sm">Pulsechain</span>
-                    </a>
-                    <div className="flex items-center gap-3 opacity-60 p-3">
-                      <img src={`${CHAIN_LOGOS_URL}/base.png`} className="grayscale w-5 h-5" />
-                      <span className="font-medium text-[#888888] text-sm">Base</span>
-                    </div>
-                    <div className="flex items-center gap-3 opacity-60 p-3">
-                      <img src={`${CHAIN_LOGOS_URL}/monad.png`} className="grayscale w-5 h-5" />
-                      <span className="font-medium text-[#888888] text-sm">Monad</span>
-                    </div>
+                {/* Sidebar Footer */}
+                <div className="flex-shrink-0 bg-[#0f0f0f] p-6 border-[#262626] border-t">
+                  <div className="text-gray-400 text-xs text-center">
+                    © 2024 PlayMafia. All rights reserved.
                   </div>
                 </div>
               </div>

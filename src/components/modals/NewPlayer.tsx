@@ -361,7 +361,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                     setAvatarNumber(generateRandomAvatar(selectedGender.id));
                   }}
                   disabled={isAvatarLoading}
-                  className="bottom-4 md:bottom-6 left-[50%] absolute flex items-center gap-2 bg-black/80 hover:bg-black/90 disabled:opacity-50 shadow-2xl backdrop-blur-sm px-4 py-2.5 rounded-full text-white text-sm transition-colors -translate-x-1/2 cursor-pointer disabled:cursor-not-allowed transform"
+                  className="bottom-4 md:bottom-6 left-[50%] absolute flex items-center gap-2 bg-black/80 hover:bg-black/90 disabled:opacity-50 shadow-2xl backdrop-blur-sm px-4 py-2.5 rounded-full text-white text-base transition-colors -translate-x-1/2 cursor-pointer disabled:cursor-not-allowed transform"
                 >
                   <GrPowerReset className={`w-4 h-4 text-[#2fab75] ${isAvatarLoading ? 'animate-spin' : ''}`} />
                   {isAvatarLoading ? 'Loading...' : 'New Avatar'}
