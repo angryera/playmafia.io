@@ -6,6 +6,8 @@ import PressLogos from '../components/PressLogos'
 import VideoPopup from '../components/modals/VideoPopup'
 import NewPlayer from '../components/modals/NewPlayer'
 import { BUTTON_GRADIENTS, SLIDES_DATA } from '../consts/Slides'
+import { useMetaTags } from '../hooks/useMetaTags'
+import { useRotatingImage } from '../hooks/useRotatingImage'
 
 // Configuration constants
 const CAROUSEL_CONFIG = {
@@ -14,6 +16,16 @@ const CAROUSEL_CONFIG = {
 } as const
 
 export default function HomePage() {
+  // Get rotating image for social media previews
+  const socialImage = useRotatingImage('main')
+
+  // Set default meta tags for home page
+  useMetaTags({
+    title: 'PlayMafia.io',
+    description: 'Voted best blockchain Game innovation of 2025.',
+    url: 'https://playmafia.io',
+    image: socialImage
+  });
   const [currentDotIndex, setCurrentDotIndex] = useState(0) // Track which dot (0-5)
   const [randomSlideMapping, setRandomSlideMapping] = useState<number[]>([]) // Maps dots to random slides
   const [imageLoaded, setImageLoaded] = useState<Record<number, boolean>>({})

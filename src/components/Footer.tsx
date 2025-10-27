@@ -69,7 +69,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                             <li>
                                 <button
                                     onClick={() => handleExternalLink('https://docs.playmafia.io', 'documentation')}
-                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors cursor-pointer" 
                                 >
                                     Documentation
                                 </button>
@@ -77,7 +77,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                             <li>
                                 <button
                                     onClick={() => handleExternalLink('https://bnb.playmafia.io', 'launch_app')}
-                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors cursor-pointer"
                                 >
                                     Launch app
                                 </button>
@@ -88,7 +88,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                                         trackFooterNavigation('action', 'sign_up');
                                         onNewPlayerClick?.();
                                     }}
-                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors cursor-pointer"
                                 >
                                     Sign up
                                 </button>
@@ -96,7 +96,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                             <li>
                                 <button
                                     onClick={() => handleExternalLink('https://dune.com/playmafia_team/playmafia', 'analytics')}
-                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors cursor-pointer"
                                 >
                                     Analytics
                                 </button>
@@ -107,7 +107,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                                         trackFooterNavigation('action', 'intro_video');
                                         onVideoClick?.();
                                     }}
-                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors cursor-pointer"
                                 >
                                     Intro video
                                 </button>
@@ -124,7 +124,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                             <li>
                                 <button
                                     onClick={() => handleModalNavigation('/game-support', 'support')}
-                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors cursor-pointer"
                                 >
                                     Support
                                 </button>
@@ -132,7 +132,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                             <li>
                                 <button
                                     onClick={() => handleModalNavigation('/updates', 'updates')}
-                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors cursor-pointer"
                                 >
                                     Updates
                                 </button>
@@ -140,7 +140,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                             <li>
                                 <button
                                     onClick={() => handleModalNavigation('/roadmap', 'road_map')}
-                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors cursor-pointer"
                                 >
                                     Road map
                                 </button>
@@ -148,7 +148,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                             <li>
                                 <button
                                     // onClick={() => handleModalNavigation('/press-kit', 'press_kit')}
-                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors cursor-pointer"
                                 >
                                     Press kit
                                 </button>
@@ -156,7 +156,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                             <li>
                                 <button
                                     onClick={() => handleModalNavigation('/terms-of-service', 'terms_conditions')}
-                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors cursor-pointer"
                                 >
                                     Terms & Conditions
                                 </button>
@@ -173,7 +173,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                             <li>
                                 <button
                                     onClick={() => handleExternalLink('https://discord.com/invite/3Z5rkemZ', 'discord')}
-                                    className="group flex items-center space-x-3 py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
+                                    className="group flex items-center space-x-3 py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors cursor-pointer"
                                 >
                                     <SiDiscord className="flex-shrink-0 w-5 sm:w-6 h-5 sm:h-6 text-[#5865F2] group-hover:text-[#4752C4]" />
                                     <span>Discord</span>
@@ -182,7 +182,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                             <li>
                                 <button
                                     onClick={() => handleExternalLink('https://t.me/playmafiaio', 'telegram')}
-                                    className="group flex items-center space-x-3 py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
+                                    className="group flex items-center space-x-3 py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors cursor-pointer"
                                 >
                                     <SiTelegram className="flex-shrink-0 w-5 sm:w-6 h-5 sm:h-6 text-[#26A5E4] group-hover:text-[#1E88CC]" />
                                     <span>Telegram</span>
@@ -191,7 +191,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                             <li>
                                 <button
                                     onClick={() => handleExternalLink('https://x.com/Playmafia_io', 'x')}
-                                    className="group flex items-center space-x-3 py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors"
+                                    className="group flex items-center space-x-3 py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors cursor-pointer"
                                 >
                                     <SiX className="flex-shrink-0 w-5 sm:w-6 h-5 sm:h-6 text-white group-hover:text-gray-300" />
                                     <span>X</span>
