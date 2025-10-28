@@ -32,11 +32,17 @@ The system uses a **two-part approach**:
 
 #### Option 1: Cron Job (Linux/macOS)
 
-Add this to your crontab to run every 5 minutes:
+Add to your crontab to run every 5 minutes:
 
 ```bash
+# Rotate main images (home page and main routes)
 */5 * * * * cd /path/to/frontend && node updateMetaImage.js main
+
+# Rotate signup images (get-started page only)
+*/5 * * * * cd /path/to/frontend && node updateMetaImage.js signup
 ```
+
+Note: You can run both on the same schedule, or give them different schedules as needed.
 
 To edit crontab:
 ```bash
@@ -66,9 +72,17 @@ Create a config file `ecosystem.config.cjs` (note: must be `.cjs` extension for 
 module.exports = {
   apps: [
     {
-      name: 'meta-image-rotator',
+      name: 'meta-image-rotator-main',
       script: 'updateMetaImage.js',
       args: 'main',
+      cron_restart: '*/5 * * * *', // Every 5 minutes
+      autorestart: false,
+      watch: false
+    },
+    {
+      name: 'meta-image-rotator-signup',
+      script: 'updateMetaImage.js',
+      args: 'signup',
       cron_restart: '*/5 * * * *', // Every 5 minutes
       autorestart: false,
       watch: false
@@ -83,6 +97,8 @@ pm2 start ecosystem.config.cjs
 pm2 save
 ```
 
+This runs two separate PM2 processes, one for main routes and one for the signup route.
+
 ### Manual Testing
 
 To test the script manually:
@@ -91,14 +107,18 @@ To test the script manually:
 # First, build the project
 npm run build
 
-# Then update with main images (home page)
+# Then update with main images (home page and all main routes)
 node updateMetaImage.js main
 
-# Or update with signup images
+# Or update with signup images (get-started page only)
 node updateMetaImage.js signup
 ```
 
-The script will check if `dist/index.html` exists and show an error if you haven't built the project yet.
+What gets updated:
+- **main**: Updates `dist/index.html` and all main routes (terms-of-service, game-support, updates, roadmap, press-kit)
+- **signup**: Updates only `dist/get-started/index.html`
+
+The script will check if the files exist and show an error if you haven't built the project yet.
 
 ## How It Works
 
