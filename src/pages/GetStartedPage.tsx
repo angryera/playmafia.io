@@ -3,21 +3,18 @@ import { useNavigate } from 'react-router-dom';
 import HomePage from './HomePage';
 import NewPlayer from '../components/modals/NewPlayer';
 import { useMetaTags } from '../hooks/useMetaTags';
-import { useRotatingImage } from '../hooks/useRotatingImage';
+import { getRandomMetaImage } from '../consts/MetaImages';
 
 export default function GetStartedPage() {
   const [isNewPlayerModalOpen, setIsNewPlayerModalOpen] = useState(false);
   const navigate = useNavigate();
 
-  // Get rotating signup images for social media previews
-  const socialImage = useRotatingImage('signup')
-
-  // Set custom meta tags for this page
+  // Set custom meta tags for this page with rotating signup image
   useMetaTags({
     title: 'Get Started - PlayMafia.io',
     description: 'Sign up to the best blockchain game of 2025. This link gives extra 5$ bonus',
     url: 'https://playmafia.io/get-started',
-    image: socialImage
+    image: getRandomMetaImage('signup')
   });
 
   // Auto-open the New Player modal when this page loads

@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+// Images for Twitter Card and Open Graph meta tags
 
 // Main link images (for home page)
-const MAIN_IMAGES = [
+export const MAIN_IMAGES = [
   'https://mafia.sfo3.cdn.digitaloceanspaces.com/x-banners/main-link/casino-owner.png',
   'https://mafia.sfo3.cdn.digitaloceanspaces.com/x-banners/main-link/crimes.png',
   'https://mafia.sfo3.cdn.digitaloceanspaces.com/x-banners/main-link/destroy.png',
@@ -15,7 +15,7 @@ const MAIN_IMAGES = [
 ]
 
 // Signup link images (for get-started page)
-const SIGNUP_IMAGES = [
+export const SIGNUP_IMAGES = [
   'https://mafia.sfo3.cdn.digitaloceanspaces.com/x-banners/signup-link/sign-up-card-twitter.png',
   'https://mafia.sfo3.cdn.digitaloceanspaces.com/x-banners/signup-link/sign-up-card-twitter1.png',
   'https://mafia.sfo3.cdn.digitaloceanspaces.com/x-banners/signup-link/sign-up-card-twitter2.png',
@@ -29,38 +29,14 @@ const SIGNUP_IMAGES = [
   'https://mafia.sfo3.cdn.digitaloceanspaces.com/x-banners/signup-link/sign-up-card-twitter10.png'
 ]
 
-const ROTATION_INTERVAL = 5 * 60 * 1000 // 5 minutes in milliseconds
-
-export type ImageSet = 'main' | 'signup'
-
 /**
- * Hook to get a rotating image for social media previews
- * Images rotate every 5 minutes
+ * Get a random image from the specified image set
+ * @param imageSet - 'main' for home page, 'signup' for get-started page
+ * @returns A random image URL from the set
  */
-export function useRotatingImage(imageSet: ImageSet = 'main'): string {
-  const [currentImage, setCurrentImage] = useState(() => {
-    const images = imageSet === 'main' ? MAIN_IMAGES : SIGNUP_IMAGES
-    // Get a random image to start with
-    const randomIndex = Math.floor(Math.random() * images.length)
-    return images[randomIndex]
-  })
-
-  useEffect(() => {
-    const images = imageSet === 'main' ? MAIN_IMAGES : SIGNUP_IMAGES
-    let currentIndex = images.indexOf(currentImage)
-
-    const rotateImage = () => {
-      // Move to next image, or wrap around to first
-      currentIndex = (currentIndex + 1) % images.length
-      setCurrentImage(images[currentIndex])
-    }
-
-    // Set up interval to rotate every 5 minutes
-    const interval = setInterval(rotateImage, ROTATION_INTERVAL)
-
-    return () => clearInterval(interval)
-  }, [currentImage, imageSet])
-
-  return currentImage
+export function getRandomMetaImage(imageSet: 'main' | 'signup'): string {
+  const images = imageSet === 'main' ? MAIN_IMAGES : SIGNUP_IMAGES
+  const randomIndex = Math.floor(Math.random() * images.length)
+  return images[randomIndex]
 }
 
