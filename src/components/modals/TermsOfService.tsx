@@ -36,14 +36,13 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
           <div className="space-y-4 sm:space-y-6 px-2 sm:px-4 md:px-6 py-4 sm:py-6 overflow-y-auto">
             <div className="space-y-2 text-white text-sm sm:text-base">
               <p><strong>Effective Date:</strong> October 7, 2025</p>
-              <p><strong>Last Updated:</strong> [Insert Date]</p>
+              <p><strong>Last Updated:</strong> October 27, 2025</p>
             </div>
 
             <div className="space-y-3 sm:space-y-4 text-white/50 text-sm sm:text-base">
               <p>
                 These Terms of Service ("Agreement," "Terms") govern your access to and use of the
-                website, services, and blockchain-based game (the "Game") operated by [Playmafia.io
-                Name/Team Name] ("Playmafia.io," "we," "us," or "our"). By creating a free account,
+                website, services, and blockchain-based game (the "Game") operated by [Playmafia.io] ("Playmafia.io," "we," "us," or "our"). By creating a free account,
                 accessing, or using the Game, you ("User," "you," or "your") acknowledge that you
                 have read, understood, and agree to be bound by these Terms.
               </p>
