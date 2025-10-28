@@ -3,11 +3,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import AnimatedText from '../components/AnimatedText'
 import Header from '../components/Header'
 import PressLogos from '../components/PressLogos'
-import VideoPopup from '../components/modals/VideoPopup'
 import NewPlayer from '../components/modals/NewPlayer'
+import VideoPopup from '../components/modals/VideoPopup'
 import { BUTTON_GRADIENTS, SLIDES_DATA } from '../consts/Slides'
-import { useMetaTags } from '../hooks/useMetaTags'
-import { getRandomMetaImage } from '../consts/MetaImages'
 
 // Configuration constants
 const CAROUSEL_CONFIG = {
@@ -16,13 +14,6 @@ const CAROUSEL_CONFIG = {
 } as const
 
 export default function HomePage() {
-  // Set default meta tags for home page with rotating image
-  useMetaTags({
-    title: 'PlayMafia.io',
-    description: 'Voted best blockchain Game innovation of 2025.',
-    url: 'https://playmafia.io',
-    image: getRandomMetaImage('main')
-  });
   const [currentDotIndex, setCurrentDotIndex] = useState(0) // Track which dot (0-5)
   const [randomSlideMapping, setRandomSlideMapping] = useState<number[]>([]) // Maps dots to random slides
   const [imageLoaded, setImageLoaded] = useState<Record<number, boolean>>({})

@@ -24,6 +24,7 @@ const updatingPath = path.join(__dirname, "dist", "updating.html");
 
 // Routes that have their own HTML files
 const routePaths = [
+  { path: '/', file: 'index.html' },
   { path: '/get-started', file: 'get-started/index.html' },
   { path: '/terms-of-service', file: 'terms-of-service/index.html' },
   { path: '/game-support', file: 'game-support/index.html' },
