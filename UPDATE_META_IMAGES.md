@@ -60,7 +60,7 @@ First install PM2:
 npm install -g pm2
 ```
 
-Create a config file `ecosystem.config.js`:
+Create a config file `ecosystem.config.cjs` (note: must be `.cjs` extension for PM2 to work with ESM projects):
 
 ```javascript
 module.exports = {
@@ -79,7 +79,7 @@ module.exports = {
 
 Start with PM2:
 ```bash
-pm2 start ecosystem.config.js
+pm2 start ecosystem.config.cjs
 pm2 save
 ```
 
