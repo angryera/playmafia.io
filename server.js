@@ -44,8 +44,8 @@ app.use((req, res, next) => {
   next();
 });
 
-// Serve static files from the build folder
-app.use(express.static(__dirname + "/dist"));
+// Serve static files from the build folder (disable directory index so HTML routes fall through)
+app.use(express.static(path.join(__dirname, "dist"), { index: false }));
 
 // Check if a route has its own HTML file
 function getRouteHtml(req) {
