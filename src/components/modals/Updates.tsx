@@ -35,11 +35,31 @@ export default function Updates({ isOpen, onClose }: UpdatesProps) {
           {/* Content */}
           <div className="space-y-4 sm:space-y-6 px-2 sm:px-4 md:px-6 py-4 sm:py-6 overflow-y-auto">
             
+            {/* Version 0.836 */}
+            <div className="space-y-3 sm:space-y-4">
+              <div className="flex sm:flex-row flex-col sm:items-center sm:space-x-4 space-y-2 sm:space-y-0">
+                <h3 className="font-bold text-white text-lg sm:text-xl">Version 0.836</h3>
+                <span className="bg-green-500/20 px-2 sm:px-3 py-1 rounded-full w-fit font-medium text-green-400 text-xs sm:text-sm">Latest</span>
+              </div>
+              <div className="space-y-1 sm:space-y-2 text-white/70 text-xs sm:text-sm">
+                <p><strong>Date:</strong> 11/06/2025</p>
+              </div>
+              
+              <div className="space-y-2 sm:space-y-3">
+                <h4 className="font-semibold text-white text-base sm:text-lg">New features</h4>
+                <div className="space-y-1.5 sm:space-y-2 text-white/50 text-sm sm:text-base">
+                  <p>• Added story mode</p>
+                  <p>• Added referral system</p>
+                </div>
+              </div>
+            </div>
+
+            <hr className="border-gray-700" />
+
             {/* Version 0.835 */}
             <div className="space-y-3 sm:space-y-4">
               <div className="flex sm:flex-row flex-col sm:items-center sm:space-x-4 space-y-2 sm:space-y-0">
                 <h3 className="font-bold text-white text-lg sm:text-xl">Version 0.835</h3>
-                <span className="bg-green-500/20 px-2 sm:px-3 py-1 rounded-full w-fit font-medium text-green-400 text-xs sm:text-sm">Latest</span>
               </div>
               <div className="space-y-1 sm:space-y-2 text-white/70 text-xs sm:text-sm">
                 <p><strong>Date:</strong> 10/21/2025</p>
