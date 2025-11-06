@@ -18,11 +18,18 @@ export const getProfileContract = (
 export const createProfile = async (
   chain: string,
   name: string,
-  account: string
+  account: string,
+  referralAddress: string
 ) => {
   const ProfileContract = getProfileContract(chain, true);
 
-  await ProfileContract.methods.createProfile(name, 0).send({ from: account });
+  const gas = await ProfileContract.methods
+    .createProfile(name, 0, referralAddress)
+    .estimateGas({ from: account });
+
+  await ProfileContract.methods
+    .createProfile(name, 0, referralAddress)
+    .send({ from: account, gas: (Number(gas) * 2).toString() });
 };
 
 export const userTicketId = async (chain: string, account: string) => {

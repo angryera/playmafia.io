@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import { GrPowerReset } from "react-icons/gr";
 import { IoMdFemale, IoMdMale } from "react-icons/io";
 import { useSwitchChain } from 'wagmi';
+import { useSearchParams } from 'react-router-dom';
 
 
 import { FEMALE_AVATAR_COUNT, MALE_AVATAR_COUNT } from '../../configs/Avatar';
@@ -15,7 +16,7 @@ import { BLOCKCHAIN_OPTIONS } from '../../consts/Blockchain';
 
 import { useWallet } from '../../hooks/useWallet';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
-import { clearProfiles, createProfileAction, getProfileNames, getUserBoughtTicket, getUserTicketId, registerProfile, signProfile } from '../../store/slices/profileSlice';
+import { clearProfiles, createProfileAction, getAddressFromReferralCode, getProfileNames, getUserBoughtTicket, getUserTicketId, registerProfile, signProfile } from '../../store/slices/profileSlice';
 
 import { MAFIA_SITE_URLS } from '../../configs/Endpoint';
 import '../../types/analytics';
@@ -23,6 +24,7 @@ import TermsOfService from './TermsOfService';
 
 // Configuration constants
 const MAX_PROFILE_NAME_LEN = 14;
+const DEAD_ADDRESS = '0x0000000000000000000000000000000000000000';
 
 interface NewPlayerProps {
   isOpen: boolean;
@@ -38,33 +40,38 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   const { address, isConnected, isConnecting, connectWallet, disconnectWallet } = useWallet();
   const { switchChain } = useSwitchChain()
 
+  // URL search params for referral code
+  const [searchParams] = useSearchParams();
+
   const [selectedBlockchain, setSelectedBlockchain] = useState<BlockchainOption | null>(null);
   const [characterName, setCharacterName] = useState('');
   const [validationMessage, setValidationMessage] = useState('');
   const [selectedCountry, setSelectedCountry] = useState<{ id: string, name: string } | null>(null);
   const [selectedGender, setSelectedGender] = useState<{ id: number, name: string, icon: React.ComponentType<{ className?: string }>, iconColor: string } | null>(null);
-  const [avatarNumber, setAvatarNumber] = useState<number>(1);
+  const [avatarNumber, setAvatarNumber] = useState<number>(0);
   const [isAvatarLoading, setIsAvatarLoading] = useState(false);
   const [referralCode, setReferralCode] = useState('');
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
+
+  const [referralAddress, setReferralAddress] = useState<string>(DEAD_ADDRESS);
 
   const [isReferralEnabled] = useState(true);
 
   // Generate random avatar number based on gender
   const generateRandomAvatar = (gender: number) => {
     if (gender === 0) {
-      return Math.floor(Math.random() * MALE_AVATAR_COUNT) + 1;
+      return Math.floor(Math.random() * MALE_AVATAR_COUNT);
     } else if (gender === 1) {
-      return Math.floor(Math.random() * FEMALE_AVATAR_COUNT) + 1;
+      return Math.floor(Math.random() * FEMALE_AVATAR_COUNT);
     }
-    return 1;
+    return 0;
   };
 
   // Generate avatar URL
   const getAvatarUrl = () => {
     if (selectedGender) {
-      return `${AVATAR_BASE_URL}/${selectedGender.name.toLowerCase()}/original/${avatarNumber}.png`;
+      return `${AVATAR_BASE_URL}/${selectedGender.name.toLowerCase()}/original/${avatarNumber + 1}.png`;
     }
     return "https://play-mafia.sfo3.cdn.digitaloceanspaces.com/bgs/riding-donkey.jpg"; // fallback
   };
@@ -183,7 +190,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
 
       onClose();
     } catch (error) {
-      toast.error('Failed to register profile');
+      toast.error('Error occurred while registering profile, please try again later.');
       throw error;
     };
   };
@@ -213,13 +220,15 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
           await registerUserProfile({ signature, signMsg });
         })
         .catch((error: Error) => {
-          console.log(error);
+          toast.error('Error occurred while signing profile, please try again later.');
+          throw error;
         });
     };
 
     // Purchase Ticket
     const createProfile = () => {
       dispatch(createProfileAction({
+        referralAddress,
         chain: selectedBlockchain.id,
         account: address,
         name: characterName,
@@ -235,7 +244,8 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
 
         checkTicket();
       }).catch((error) => {
-        console.log(error);
+        toast.error('Error occurred while creating profile, please try again later.');
+        throw error;
       });
     };
 
@@ -310,6 +320,48 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
       setAvatarNumber(existingProfile.imageId);
     }
   }, [existingProfile])
+
+  // Extract referral code from URL query parameter
+  useEffect(() => {
+    if (isOpen) {
+      const refParam = searchParams.get('ref');
+      if (refParam) {
+        setReferralCode(refParam.toUpperCase());
+      }
+    }
+  }, [isOpen, searchParams]);
+
+  // Fetch referral address when referral code or blockchain changes
+  useEffect(() => {
+    if (!selectedBlockchain?.id) {
+      // If no blockchain selected, use dead address
+      setReferralAddress(DEAD_ADDRESS);
+      return;
+    }
+
+    // Debounce the API call to avoid too many requests while typing
+    const timeoutId = setTimeout(() => {
+      if (referralCode && referralCode.trim()) {
+        dispatch(getAddressFromReferralCode({ chainId: selectedBlockchain.id, referralCode: referralCode.trim() }))
+          .unwrap()
+          .then((data: { address: string }) => {
+            setReferralAddress(data.address);
+          })
+          .catch(() => {
+            // If referral code is invalid, use dead address
+            setReferralAddress(DEAD_ADDRESS);
+          });
+      } else {
+        // If no referral code, use dead address
+        setReferralAddress(DEAD_ADDRESS);
+      }
+    }, 500); // 500ms debounce delay
+
+    // Cleanup function to cancel the timeout if referralCode or selectedBlockchain changes
+    return () => {
+      clearTimeout(timeoutId);
+    };
+  }, [referralCode, selectedBlockchain, dispatch]);
 
   if (!isOpen) return null;
 
@@ -624,11 +676,15 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                         </Field>
 
                         {/* Credits Display */}
-                        <div className="flex items-center bg-[#020202] px-4 py-3 rounded-lg">
-                          <div className="flex items-center space-x-2">
-                            <img src="/assets/imgs/icons/helperitem.png" alt="Credits" className="w-4 h-4" />
-                            <span className="font-medium text-green-400 text-sm whitespace-nowrap">50 credits</span>
+                        <div className="flex flex-col justify-center items-center">
+                          <div className="flex items-center bg-[#020202] px-4 py-3 rounded-lg">
+                            <div className="flex items-center space-x-2">
+                              <img src="/assets/imgs/icons/helperitem.png" alt="Credits" className="w-4 h-4" />
+                              <span className="font-medium text-green-400 text-sm whitespace-nowrap">100 credits</span>
+                            </div>
                           </div>
+
+                          <span className="font-medium text-green-400 text-sm whitespace-nowrap">$5</span>
                         </div>
                       </div>
                     </div>

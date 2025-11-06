@@ -23,6 +23,7 @@ interface ProfileState {
   creatingProfile: boolean;
   registeringProfile: boolean;
   signingProfile: boolean;
+  gettingReferralAddress: boolean;
 }
 
 // Initial state
@@ -33,7 +34,24 @@ const initialState: ProfileState = {
   creatingProfile: false,
   registeringProfile: false,
   signingProfile: false,
+  gettingReferralAddress: false,
 };
+
+export const getAddressFromReferralCode = createAsyncThunk(
+  "profile/getAddressFromReferralCode",
+  async ({
+    chainId,
+    referralCode,
+  }: {
+    chainId: string;
+    referralCode: string;
+  }) => {
+    const response = await axios.get(
+      `${getBackendUrl(chainId)}/referral/address/${referralCode}`
+    );
+    return response.data.data;
+  }
+);
 
 // Async thunk for fetching profile names
 export const getProfileNames = createAsyncThunk(
@@ -69,12 +87,14 @@ export const createProfileAction = createAsyncThunk(
     chain,
     name,
     account,
+    referralAddress,
   }: {
     chain: string;
     name: string;
     account: string;
+    referralAddress: string;
   }) => {
-    await createProfile(chain, name, account);
+    await createProfile(chain, name, account, referralAddress);
   }
 );
 
@@ -181,6 +201,19 @@ const profileSlice = createSlice({
       .addCase(signProfile.rejected, (state, action) => {
         state.signingProfile = false;
         state.error = action.error.message || "Failed to sign profile";
+      });
+
+    builder
+      .addCase(getAddressFromReferralCode.pending, (state) => {
+        state.gettingReferralAddress = true;
+        state.error = null;
+      })
+      .addCase(getAddressFromReferralCode.fulfilled, (state) => {
+        state.gettingReferralAddress = false;
+      })
+      .addCase(getAddressFromReferralCode.rejected, (state, action) => {
+        state.gettingReferralAddress = false;
+        state.error = action.error.message || "Failed to get referral address";
       });
   },
 });
