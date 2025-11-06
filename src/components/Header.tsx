@@ -347,7 +347,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                         trackModalNavigation('game_support', 'header_dropdown');
                         navigate('/game-support');
                       }}
-                      className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors"
+                      className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors cursor-pointer"
                     >
                       <img src={`/assets/imgs/icons/game_support.png`} alt="Game Support" className="mr-3 w-5 h-5 text-gray-600" />
                       <div>
@@ -360,7 +360,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                         trackModalNavigation('updates', 'header_dropdown');
                         navigate('/updates');
                       }}
-                      className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors"
+                      className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors cursor-pointer"
                     >
                       <img src={`/assets/imgs/icons/updates.png`} alt="Updates" className="mr-3 w-5 h-5 text-gray-600" />
                       <div>
@@ -373,7 +373,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                         trackModalNavigation('roadmap', 'header_dropdown');
                         navigate('/roadmap');
                       }}
-                      className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors"
+                      className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors cursor-pointer"
                     >
                       <img src={`/assets/imgs/icons/roadmap.png`} alt="Roadmap" className="mr-3 w-5 h-5 text-gray-600" />
                       <div>
@@ -386,7 +386,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                         // trackModalNavigation('press_kit', 'header_dropdown');
                         // navigate('/press-kit');
                       }}
-                      className="flex items-center hover:bg-gray-50 opacity-50 px-4 py-3 w-full text-sm text-left transition-colors"
+                      className="flex items-center hover:bg-gray-50 opacity-50 px-4 py-3 w-full text-sm text-left transition-colors cursor-not-allowed"
                     >
                       <img src={`/assets/imgs/icons/presskit.png`} alt="Press kit" className="mr-3 w-5 h-5 text-gray-600" />
                       <div>
@@ -399,7 +399,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                         trackModalNavigation('terms_of_service', 'header_dropdown');
                         navigate('/terms-of-service');
                       }}
-                      className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors"
+                      className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors cursor-pointer"
                     >
                       <img src={`/assets/imgs/icons/tos.png`} alt="Terms of service" className="mr-3 w-5 h-5 text-gray-600" />
                       <div>
@@ -634,7 +634,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                           navigate('/game-support');
                           setIsMobileMenuOpen(false);
                         }}
-                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors"
+                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors cursor-pointer"
                       >
                         <img src={`/assets/imgs/icons/game_support.png`} alt="Game Support" className="brightness-0 invert mr-3 w-5 h-5" />
                         <div className="flex-1">
@@ -648,7 +648,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                           navigate('/updates');
                           setIsMobileMenuOpen(false);
                         }}
-                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors"
+                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors cursor-pointer"
                       >
                         <img src={`/assets/imgs/icons/updates.png`} alt="Updates" className="brightness-0 invert mr-3 w-5 h-5" />
                         <div className="flex-1">
@@ -662,7 +662,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                           navigate('/roadmap');
                           setIsMobileMenuOpen(false);
                         }}
-                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors"
+                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors cursor-pointer"
                       >
                         <img src={`/assets/imgs/icons/roadmap.png`} alt="Roadmap" className="brightness-0 invert mr-3 w-5 h-5" />
                         <div className="flex-1">
@@ -676,7 +676,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                           // navigate('/press-kit');
                           // setIsMobileMenuOpen(false);
                         }}
-                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors"
+                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors cursor-pointer"
                       >
                         <img src={`/assets/imgs/icons/presskit.png`} alt="Press kit" className="opacity-50 brightness-0 invert mr-3 w-5 h-5" />
                         <div className="flex-1">
@@ -690,7 +690,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                           navigate('/terms-of-service');
                           setIsMobileMenuOpen(false);
                         }}
-                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors"
+                        className="flex items-center hover:bg-gray-700/70 opacity-50 p-3 rounded-lg w-full text-left transition-colors cursor-pointer"
                       >
                         <img src={`/assets/imgs/icons/tos.png`} alt="Terms of service" className="brightness-0 invert mr-3 w-5 h-5" />
                         <div className="flex-1">
