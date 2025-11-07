@@ -182,11 +182,9 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
 
       toast.success('Profile registered successfully');
 
-      setTimeout(() => {
-        if (selectedBlockchain) {
-          window.open(`${MAFIA_SITE_URLS[selectedBlockchain.id]}/profile/${characterName}`, '_blank');
-        }
-      }, 3000);
+      if (selectedBlockchain) {
+        window.open(`${MAFIA_SITE_URLS[selectedBlockchain.id]}/profile/${characterName}`, '_blank');
+      }
 
       onClose();
     } catch (error) {
