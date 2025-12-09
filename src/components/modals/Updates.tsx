@@ -63,6 +63,8 @@ export default function Updates({ isOpen, onClose }: UpdatesProps) {
               </div>
             </div>
 
+            <hr className="border-gray-700" />
+
             {/* Version 0.836 */}
             <div className="space-y-3 sm:space-y-4">
               <div className="flex sm:flex-row flex-col sm:items-center sm:space-x-4 space-y-2 sm:space-y-0">
