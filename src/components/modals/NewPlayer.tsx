@@ -157,7 +157,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
       address,
       gender: genderStr,
       domain: domain,
-      uri: `https://${domain}`,
+      uri: domain,
       imageId: imageId,
     };
   };
