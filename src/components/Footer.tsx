@@ -1,4 +1,4 @@
-import { SiDiscord, SiTelegram, SiX } from "react-icons/si";
+import { SiTelegram, SiX } from "react-icons/si";
 import { useNavigate } from 'react-router-dom';
 import '../types/analytics';
 
@@ -69,7 +69,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                             <li>
                                 <button
                                     onClick={() => handleExternalLink('https://docs.playmafia.io', 'documentation')}
-                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors cursor-pointer" 
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors cursor-pointer"
                                 >
                                     Documentation
                                 </button>
@@ -156,7 +156,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                             <li>
                                 <button
                                     onClick={() => handleModalNavigation('/terms-of-service', 'terms_conditions')}
-                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors cursor-pointer"
+                                    className="py-1 text-gray-400 hover:text-white text-sm sm:text-base whitespace-nowrap transition-colors cursor-pointer"
                                 >
                                     Terms & Conditions
                                 </button>
@@ -170,15 +170,6 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                             Socials
                         </h4>
                         <ul className="sm:flex sm:flex-col gap-2 sm:gap-1 grid grid-cols-3">
-                            <li>
-                                <button
-                                    onClick={() => handleExternalLink('https://discord.com/invite/3Z5rkemZ', 'discord')}
-                                    className="group flex items-center space-x-3 py-1 text-gray-400 hover:text-white text-sm sm:text-base transition-colors cursor-pointer"
-                                >
-                                    <SiDiscord className="flex-shrink-0 w-5 sm:w-6 h-5 sm:h-6 text-[#5865F2] group-hover:text-[#4752C4]" />
-                                    <span>Discord</span>
-                                </button>
-                            </li>
                             <li>
                                 <button
                                     onClick={() => handleExternalLink('https://t.me/playmafiaio', 'telegram')}

@@ -1,20 +1,20 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Button } from '@headlessui/react';
-import { ChevronRightIcon, Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
+import { Bars3Icon, ChevronRightIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { useEffect, useState } from 'react';
 import { FaPlus } from "react-icons/fa6";
 import { FiRadio } from "react-icons/fi";
 import { LuLayoutGrid } from "react-icons/lu";
-import { SiDiscord, SiGitbook, SiTelegram, SiX, SiYoutube } from "react-icons/si";
+import { SiGitbook, SiTelegram, SiX } from "react-icons/si";
+import { useNavigate } from 'react-router-dom';
 
 import { CHAIN_LOGOS_URL } from '../configs/Link';
 import '../types/analytics';
+import GameSupport from './modals/GameSupport';
+import NewPlayer from './modals/NewPlayer';
+import PressKit from './modals/PressKit';
+import Roadmap from './modals/Roadmap';
 import TermsOfService from './modals/TermsOfService';
 import Updates from './modals/Updates';
-import GameSupport from './modals/GameSupport';
-import PressKit from './modals/PressKit';
-import NewPlayer from './modals/NewPlayer';
-import Roadmap from './modals/Roadmap';
 
 interface HeaderProps {
   onWatchVideoClick: () => void;
@@ -278,25 +278,6 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                   {/* Invisible bridge to prevent dropdown from disappearing */}
                   <div className="top-full left-0 absolute w-56 h-2" />
                   <div className="top-full left-0 z-50 absolute bg-white shadow-lg mt-2 py-2 border border-gray-200 rounded-lg focus:outline-none w-56">
-                    <a
-                      href="https://discord.gg/3Z5rkemZ"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
-                    >
-                      <SiDiscord className="mr-3 w-5 h-5 text-[#5865F2]" />
-                      <div>
-                        <div className="font-semibold text-gray-900">Discord</div>
-                        <div className="text-gray-500 text-xs">Community server</div>
-                      </div>
-                    </a>
-                    <div className="flex items-center hover:bg-gray-50 opacity-50 px-4 py-3 text-sm transition-colors cursor-not-allowed">
-                      <SiYoutube className="mr-3 w-5 h-5 text-[#FF0000]" />
-                      <div>
-                        <div className="font-semibold text-gray-900">Youtube</div>
-                        <div className="text-gray-500 text-xs">Coming soon</div>
-                      </div>
-                    </div>
                     <a
                       href="https://t.me/playmafiaio"
                       target="_blank"
@@ -585,18 +566,6 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                   <div className="space-y-1">
                     <h3 className="mb-3 font-semibold text-gray-300 text-xs uppercase tracking-wider">Social</h3>
                     <div className="space-y-1">
-                      <a
-                        href="https://discord.gg/3Z5rkemZ"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
-                      >
-                        <SiDiscord className="mr-3 w-5 h-5 text-[#5865F2]" />
-                        <div className="flex-1">
-                          <div className="font-medium text-white text-sm">Discord</div>
-                          <div className="text-gray-300 text-xs">Community server</div>
-                        </div>
-                      </a>
                       <a
                         href="https://t.me/playmafiaio"
                         target="_blank"

@@ -64,7 +64,7 @@ export default function GameSupport({ isOpen, onClose }: GameSupportProps) {
             <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-gray-700 border-t">
               <div className="space-y-1.5 sm:space-y-2 text-white/50 text-xs sm:text-sm">
                 <p>
-                  <strong>For urgent issues:</strong> Join our Discord server for immediate community support.
+                  <strong>For urgent issues:</strong> Join our Telegram group for immediate community support.
                 </p>
                 <p>
                   <strong>Bug reports:</strong> Please include detailed steps to reproduce the issue.
