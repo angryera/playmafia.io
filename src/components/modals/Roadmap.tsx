@@ -130,7 +130,7 @@ export default function Roadmap({ isOpen, onClose }: RoadmapProps) {
       title: "Story mode & missions",
       date: "",
       quarter: "Q4 2025",
-      status: "pending",
+      status: "completed",
       icon: `/assets/imgs/logo.png`,
       side: "right"
     },
@@ -139,7 +139,7 @@ export default function Roadmap({ isOpen, onClose }: RoadmapProps) {
       title: "Playmafia.io Rebrand",
       date: "",
       quarter: "Q4 2025",
-      status: "pending",
+      status: "completed",
       icon: `/assets/imgs/logo.png`,
       side: "left"
     },
