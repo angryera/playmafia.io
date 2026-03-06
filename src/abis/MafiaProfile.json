@@ -121,6 +121,24 @@
       },
       {
         "indexed": false,
+        "internalType": "uint8",
+        "name": "gender",
+        "type": "uint8"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "imageId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
         "internalType": "uint256",
         "name": "timestamp",
         "type": "uint256"
@@ -164,46 +182,20 @@
   {
     "inputs": [
       {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "name",
-            "type": "string"
-          },
-          {
-            "internalType": "uint8",
-            "name": "decimal",
-            "type": "uint8"
-          },
-          {
-            "internalType": "address",
-            "name": "tokenAddress",
-            "type": "address"
-          },
-          {
-            "internalType": "uint256",
-            "name": "price",
-            "type": "uint256"
-          },
-          {
-            "internalType": "bool",
-            "name": "isStable",
-            "type": "bool"
-          },
-          {
-            "internalType": "bool",
-            "name": "isEnabled",
-            "type": "bool"
-          }
-        ],
-        "internalType": "struct MafiaProfile.SwapToken[]",
-        "name": "tokens",
-        "type": "tuple[]"
+        "internalType": "address",
+        "name": "",
+        "type": "address"
       }
     ],
-    "name": "addSwapTokens",
-    "outputs": [],
-    "stateMutability": "nonpayable",
+    "name": "addressToReferrer",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
     "type": "function"
   },
   {
@@ -241,6 +233,21 @@
         "internalType": "address",
         "name": "referrer",
         "type": "address"
+      },
+      {
+        "internalType": "uint8",
+        "name": "gender",
+        "type": "uint8"
+      },
+      {
+        "internalType": "string",
+        "name": "country",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "imageId",
+        "type": "uint256"
       }
     ],
     "name": "createProfile",
@@ -262,74 +269,19 @@
     "type": "function"
   },
   {
-    "inputs": [],
-    "name": "getSwapTokens",
-    "outputs": [
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "name",
-            "type": "string"
-          },
-          {
-            "internalType": "uint8",
-            "name": "decimal",
-            "type": "uint8"
-          },
-          {
-            "internalType": "address",
-            "name": "tokenAddress",
-            "type": "address"
-          },
-          {
-            "internalType": "uint256",
-            "name": "price",
-            "type": "uint256"
-          },
-          {
-            "internalType": "bool",
-            "name": "isStable",
-            "type": "bool"
-          },
-          {
-            "internalType": "bool",
-            "name": "isEnabled",
-            "type": "bool"
-          }
-        ],
-        "internalType": "struct MafiaProfile.SwapToken[]",
-        "name": "list",
-        "type": "tuple[]"
-      },
-      {
-        "internalType": "uint256[]",
-        "name": "prices",
-        "type": "uint256[]"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
     "inputs": [
       {
         "internalType": "address",
-        "name": "tokenAddress",
+        "name": "user",
         "type": "address"
-      },
-      {
-        "internalType": "uint256",
-        "name": "decimal",
-        "type": "uint256"
       }
     ],
-    "name": "getTokenPrice",
+    "name": "getUserCityId",
     "outputs": [
       {
-        "internalType": "uint256",
+        "internalType": "uint8",
         "name": "",
-        "type": "uint256"
+        "type": "uint8"
       }
     ],
     "stateMutability": "view",
@@ -450,6 +402,57 @@
   {
     "inputs": [
       {
+        "internalType": "uint256",
+        "name": "startIndex",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "length",
+        "type": "uint256"
+      }
+    ],
+    "name": "getUsersInfo",
+    "outputs": [
+      {
+        "internalType": "address[]",
+        "name": "users",
+        "type": "address[]"
+      },
+      {
+        "internalType": "string[]",
+        "name": "names",
+        "type": "string[]"
+      },
+      {
+        "internalType": "bool[]",
+        "name": "isJailed",
+        "type": "bool[]"
+      },
+      {
+        "components": [
+          {
+            "internalType": "uint8",
+            "name": "gender",
+            "type": "uint8"
+          },
+          {
+            "internalType": "string",
+            "name": "country",
+            "type": "string"
+          }
+        ],
+        "internalType": "struct MafiaProfile.UserExtraInfo[]",
+        "name": "extraInfos",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
         "internalType": "address",
         "name": "user",
         "type": "address"
@@ -513,6 +516,25 @@
   {
     "inputs": [
       {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "name": "isAuthorizedForView",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
         "internalType": "string",
         "name": "",
         "type": "string"
@@ -538,6 +560,25 @@
       }
     ],
     "name": "isTokenStable",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "",
+        "type": "string"
+      }
+    ],
+    "name": "isValidCountryName",
     "outputs": [
       {
         "internalType": "bool",
@@ -612,6 +653,19 @@
     "outputs": [
       {
         "internalType": "contract IMafiaPerkCalculator",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "playerStatusChecker",
+    "outputs": [
+      {
+        "internalType": "contract IMafiaPlayerStatusChecker",
         "name": "",
         "type": "address"
       }
@@ -697,6 +751,60 @@
         "internalType": "address",
         "name": "addr",
         "type": "address"
+      },
+      {
+        "internalType": "bool",
+        "name": "value",
+        "type": "bool"
+      }
+    ],
+    "name": "setAuthorizedForView",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string[]",
+        "name": "names",
+        "type": "string[]"
+      }
+    ],
+    "name": "setCountryNames",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address[]",
+        "name": "users",
+        "type": "address[]"
+      },
+      {
+        "internalType": "uint8[]",
+        "name": "genders",
+        "type": "uint8[]"
+      },
+      {
+        "internalType": "string[]",
+        "name": "countries",
+        "type": "string[]"
+      }
+    ],
+    "name": "setExtraInfos",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "addr",
+        "type": "address"
       }
     ],
     "name": "setGameBankAddress",
@@ -738,19 +846,6 @@
         "type": "address"
       }
     ],
-    "name": "setJailAddress",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "addr",
-        "type": "address"
-      }
-    ],
     "name": "setMessageCenterAddress",
     "outputs": [],
     "stateMutability": "nonpayable",
@@ -765,6 +860,19 @@
       }
     ],
     "name": "setPerkCalculatorAddress",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "addr",
+        "type": "address"
+      }
+    ],
+    "name": "setPlayerStatusCheckerAddress",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -811,12 +919,12 @@
   {
     "inputs": [
       {
-        "internalType": "address",
-        "name": "_usdtAddress",
-        "type": "address"
+        "internalType": "uint256",
+        "name": "value",
+        "type": "uint256"
       }
     ],
-    "name": "setSwapParameters",
+    "name": "setTicketIds",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -824,12 +932,12 @@
   {
     "inputs": [
       {
-        "internalType": "uint256",
-        "name": "value",
-        "type": "uint256"
+        "internalType": "address",
+        "name": "addr",
+        "type": "address"
       }
     ],
-    "name": "setTicketIds",
+    "name": "setTravelAuthorizationAddress",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -998,6 +1106,19 @@
     "type": "function"
   },
   {
+    "inputs": [],
+    "name": "travelAuthorization",
+    "outputs": [
+      {
+        "internalType": "contract IMafiaTravelAuthorization",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
     "inputs": [
       {
         "internalType": "uint256",
@@ -1031,6 +1152,30 @@
         "internalType": "address",
         "name": "",
         "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "name": "userExtraInfo",
+    "outputs": [
+      {
+        "internalType": "uint8",
+        "name": "gender",
+        "type": "uint8"
+      },
+      {
+        "internalType": "string",
+        "name": "country",
+        "type": "string"
       }
     ],
     "stateMutability": "view",

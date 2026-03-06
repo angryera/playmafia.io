@@ -16,7 +16,7 @@ import { BLOCKCHAIN_OPTIONS } from '../../consts/Blockchain';
 
 import { useWallet } from '../../hooks/useWallet';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
-import { clearProfiles, createProfileAction, getAddressFromReferralCode, getProfileNames, getUserBoughtTicket, getUserTicketId, registerProfile, signProfile } from '../../store/slices/profileSlice';
+import { clearProfiles, createProfileAction, getAddressFromReferralCode, getProfileNames } from '../../store/slices/profileSlice';
 
 import { MAFIA_SITE_URLS } from '../../configs/Endpoint';
 import '../../types/analytics';
@@ -141,46 +141,34 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
     handleProfileCreation();
   };
 
-  const createSignMsg = (
-    ticketId: number,
-    country: string,
-    address: string,
-    gender: number,
-    imageId: number
-  ) => {
+  const handleProfileCreation = async () => {
+    if (!address) return;
     if (!selectedBlockchain) return;
-    const genderStr = gender === 0 ? "Male" : "Female";
-    const domain = MAFIA_SITE_URLS[selectedBlockchain.id];
-    return {
-      ticketId,
-      country,
-      address,
-      gender: genderStr,
-      domain: domain,
-      uri: domain,
-      imageId: imageId,
-    };
-  };
 
-  const registerUserProfile = async ({
-    signature,
-    signMsg,
-  }: {
-    signature: string;
-    signMsg: {
-      ticketId: number;
-      country: string;
-      address: string;
-      gender: string;
-      domain: string;
-      uri: string;
-      imageId: number;
-    };
-  }) => {
+    const countryName = selectedCountry?.name?.trim() ?? '';
+    const genderId = selectedGender?.id;
+
+    if (genderId === undefined || genderId === null) {
+      toast.error('Please select your gender.');
+      return;
+    }
+    if (!countryName) {
+      toast.error('Please select your country.');
+      return;
+    }
+
     try {
-      await dispatch(registerProfile({ signature, signMsg, chain: selectedBlockchain?.id || '' })).unwrap();
+      await dispatch(createProfileAction({
+        referralAddress,
+        chain: selectedBlockchain.id,
+        account: address,
+        name: characterName,
+        gender: genderId,
+        country: countryName,
+        avatarNumber,
+      })).unwrap();
 
-      toast.success('Profile registered successfully');
+      toast.success('Profile created successfully');
 
       if (selectedBlockchain) {
         window.open(`${MAFIA_SITE_URLS[selectedBlockchain.id]}/profile/${characterName}`, '_blank');
@@ -188,70 +176,8 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
 
       onClose();
     } catch (error) {
-      toast.error('Error occurred while registering profile, please try again later.');
+      toast.error('Error occurred while creating profile, please try again later.');
       throw error;
-    };
-  };
-
-  const handleProfileCreation = async () => {
-    if (!address) return;
-    if (!selectedBlockchain) return;
-
-    let userTicketId = await dispatch(getUserTicketId({ chain: selectedBlockchain.id, account: address })).unwrap();
-    const bought = await dispatch(getUserBoughtTicket({ chain: selectedBlockchain.id, account: address })).unwrap();
-
-    // Register profile
-    const registerProfile = () => {
-      const signMsg = createSignMsg(
-        userTicketId,
-        selectedCountry?.name || 'United States',
-        address,
-        selectedGender?.id || 0,
-        avatarNumber
-      );
-
-      if (!signMsg) return;
-
-      dispatch(signProfile({ signMsg: JSON.stringify(signMsg) }))
-        .unwrap()
-        .then(async (signature: string) => {
-          await registerUserProfile({ signature, signMsg });
-        })
-        .catch((error: Error) => {
-          toast.error('Error occurred while signing profile, please try again later.');
-          throw error;
-        });
-    };
-
-    // Purchase Ticket
-    const createProfile = () => {
-      dispatch(createProfileAction({
-        referralAddress,
-        chain: selectedBlockchain.id,
-        account: address,
-        name: characterName,
-      })).unwrap().then(() => {
-        const checkTicket = async () => {
-          userTicketId = await dispatch(getUserTicketId({ chain: selectedBlockchain.id, account: address })).unwrap();
-          if (userTicketId !== 0) {
-            registerProfile();
-          } else {
-            setTimeout(checkTicket, 3000); // Retry after 3 seconds if still 0
-          }
-        };
-
-        checkTicket();
-      }).catch((error) => {
-        toast.error('Error occurred while creating profile, please try again later.');
-        throw error;
-      });
-    };
-
-    // User hasn't purchased tickets, create profile first
-    if (!bought) {
-      createProfile();
-    } else {
-      registerProfile();
     }
   };
 

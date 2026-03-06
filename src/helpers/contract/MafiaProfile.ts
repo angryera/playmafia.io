@@ -19,16 +19,19 @@ export const createProfile = async (
   chain: string,
   name: string,
   account: string,
-  referralAddress: string
+  referralAddress: string,
+  gender: number,
+  country: string,
+  avatarNumber: number
 ) => {
   const ProfileContract = getProfileContract(chain, true);
 
   const gas = await ProfileContract.methods
-    .createProfile(name, 0, referralAddress)
+    .createProfile(name, 0, referralAddress, gender, country, avatarNumber)
     .estimateGas({ from: account });
 
   await ProfileContract.methods
-    .createProfile(name, 0, referralAddress)
+    .createProfile(name, 0, referralAddress, gender, country, avatarNumber)
     .send({ from: account, gas: (Number(gas) * 2).toString() });
 };
 

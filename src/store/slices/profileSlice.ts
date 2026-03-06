@@ -88,13 +88,19 @@ export const createProfileAction = createAsyncThunk(
     name,
     account,
     referralAddress,
+    gender,
+    country,
+    avatarNumber,
   }: {
     chain: string;
     name: string;
     account: string;
     referralAddress: string;
+    gender: number;
+    country: string;
+    avatarNumber: number;
   }) => {
-    await createProfile(chain, name, account, referralAddress);
+    await createProfile(chain, name, account, referralAddress, gender, country, avatarNumber);
   }
 );
 
