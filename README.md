@@ -1,73 +1,94 @@
-# React + TypeScript + Vite
+# PlayMafia Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend app for [playmafia.io](https://playmafia.io), built with React, TypeScript, and Vite.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19 + TypeScript
+- Vite 7
+- Tailwind CSS 4
+- React Router
+- Redux Toolkit
+- TanStack Query
+- Wallet integrations: `wagmi`, `RainbowKit`, `ethers`, `viem`, `web3`
 
-## React Compiler
+## Prerequisites
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js 18+ (recommended: latest LTS)
+- npm (this repo uses `package-lock.json`)
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. Install dependencies:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Create an environment file:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+# .env.local
+VITE_WALLET_CONNECT_PROJECT_ID=your_walletconnect_project_id
 ```
+
+3. Start development server:
+
+```bash
+npm run dev
+```
+
+The Vite server is configured with `host: true` in `vite.config.ts` for local network access.
+
+## Available Scripts
+
+- `npm run dev` - Start local dev server
+- `npm run build` - Type-check + production build
+- `npm run postbuild` - Generate route-specific HTML metadata files in `dist`
+- `npm run generate-routes` - Run route HTML generation manually
+- `npm run lint` - Run ESLint
+- `npm run preview` - Preview production build
+- `npm run snap` - Run `react-snap` pre-rendering
+
+## Routing Model
+
+Primary routes:
+
+- `/`
+- `/get-started`
+
+Modal routes rendered as overlays on top of home layout:
+
+- `/terms-of-service`
+- `/game-support`
+- `/updates`
+- `/roadmap`
+- `/press-kit`
+
+Implementation details live in `src/App.tsx` and `src/components/Layout.tsx`.
+
+## Build Output and Metadata
+
+After `npm run build`, the project runs `scripts/generate-route-html.js` to create route-specific `index.html` files with custom:
+
+- `<title>`
+- Open Graph tags
+- Twitter card tags
+- Description metadata
+
+This supports better sharing previews and SEO per route.
+
+## Project Structure
+
+- `src/components` - shared UI components and modal implementations
+- `src/pages` - page-level route components
+- `src/consts` - static app content and constants (for example changelog and roadmap)
+- `src/store` - Redux store and slices
+- `src/lib` - integration setup (for example `wagmi`)
+- `src/configs` - endpoint, contract, and link configuration
+- `scripts` - build and pre-render helper scripts
+
+## Notes
+
+- WalletConnect project id is optional in code, but required for proper wallet connection behavior in production.
+- Static content used by modal routes is centralized in constants files for easier maintenance.
