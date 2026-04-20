@@ -1,0 +1,658 @@
+export interface UpdateSection {
+  title: string;
+  items: string[];
+}
+
+export interface UpdateEntry {
+  version: string;
+  date: string;
+  latest?: boolean;
+  sections: UpdateSection[];
+}
+
+export const CHANGE_LOG: UpdateEntry[] = [
+  {
+    version: "0.842",
+    date: "17/04/2026",
+    latest: true,
+    sections: [
+      {
+        title: "Economy & management update",
+        items: [
+          "Added city owner fee management in Bank.",
+          "Added Manage Transfer Fee popup and fee update flow.",
+          "Added Manage Shop with city cost price update controls.",
+          "Added Epoch 3 option in vault payout selector.",
+          "Improved LandingVault countdown rendering behavior.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.841",
+    date: "21/02/2026",
+    sections: [
+      {
+        title: "Systems expansion update",
+        items: [
+          "Added Safehouse status and gameplay restrictions.",
+          "Added Detective Agency gameplay (hiring, status tracking, management popup, city-based costs).",
+          "Added Car Crusher feature (selection flow, cooldown management, pagination, bulk repair/actions).",
+          "Added RaceXP/BustOut helper bot functionality and related UI flows.",
+          "Added Epoch 2 option in vault payout selector.",
+          "Updated vault payout cycle handling.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.840",
+    date: "29/01/2026",
+    sections: [
+      {
+        title: "Organized Crime update",
+        items: [
+          "Added Organized Crime party creation and lobby state actions (start/finish/claim).",
+          "Added lobby chat improvements and police reports enhancements.",
+          "Added reward claiming flow and improved reward calculations.",
+          "Added lobby status, cancellation, and rejoin checks.",
+          "Added health checks, travel restrictions, and max cash limits.",
+          "Improved Organized Crime UI responsiveness and component structure.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.839",
+    date: "06/01/2026",
+    sections: [
+      {
+        title: "Vault & payout update",
+        items: [
+          "Refactored LandingVault and useNextVaultPayoutDate for more accurate payout timing.",
+          "Added payout history with epoch-based retrieval and pagination.",
+          "Added epoch selector and improved countdown display precision.",
+          "Moved vault balance and token price handling into global state.",
+          "Updated vault percentage/reference handling for payout accuracy.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.838",
+    date: "14/12/2025",
+    sections: [
+      {
+        title: "New features",
+        items: [
+          "Added Rank activation flow (including missing stake amount action and rank progression fixes).",
+          "Added pre-game vault activation foundations (vault payout end-date logic and payout timing refactor).",
+          "Added related UI/logic adjustments for staking and vault countdown consistency.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.837",
+    date: "12/09/2025",
+    sections: [
+      {
+        title: "New features",
+        items: ["Added Rank activation", "Added Pre-game vault activation"],
+      },
+    ],
+  },
+  {
+    version: "0.836",
+    date: "11/06/2025",
+    sections: [
+      {
+        title: "New features",
+        items: ["Added story mode", "Added referral system"],
+      },
+    ],
+  },
+  {
+    version: "0.835",
+    date: "10/21/2025",
+    sections: [
+      {
+        title: "New features",
+        items: ["Added Weekly missions", "Assigned new avatars to all users"],
+      },
+    ],
+  },
+  {
+    version: "0.834",
+    date: "6/10/2025",
+    sections: [
+      {
+        title: "Balancing update",
+        items: [
+          "Reduced 24h building yield with 28%",
+          "Decreased building upgrade price with 70%",
+          "Added GI Credits to crates",
+          "Added Subscription items to crates",
+          "Removed OG Nfts from crates",
+          "You can now extend your subscription by renewing it.",
+          "Subscriptions can now be inventory items. If you have one of these you can stock it, activate it or transfer it.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.833",
+    date: "30/09/2025",
+    sections: [
+      {
+        title: "Quality of life updates",
+        items: [
+          "Added label option to garage.",
+          "Removed email notice on bust outs.",
+          "Improved caching setup and fixed on-site performance.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.832",
+    date: "25/09/2025",
+    sections: [
+      {
+        title: "MAFIA Update",
+        items: [
+          "Added game intelligence feature",
+          "Added GI Credit asset",
+          "Added new subscription plans (Player+ and Unlimited)",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.831",
+    date: "21/09/2025",
+    sections: [
+      {
+        title: "Open source scripting",
+        items: ["Added scripting tools to documentation"],
+      },
+    ],
+  },
+  {
+    version: "0.830",
+    date: "19/09/2025",
+    sections: [
+      {
+        title: "Worth update",
+        items: [
+          "Spent helper credits now contribute to your worth points",
+          "30 day historic spend has been credited",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.829",
+    date: "19/09/2025",
+    sections: [
+      {
+        title: "Strength update",
+        items: [
+          "Added defense and offense values",
+          "Manage your equipment",
+          "All equipment setups are now city based",
+          "Equipment no longer contributes to your worth score",
+          "Equipment changes add a 3 hour cooldown",
+          "On site metrics page added to track staked tokens, bullets, cash & helper credits",
+          "Race XP added to worth",
+          "Shop owner profits reduced from 20% to 10% of sales.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.828",
+    date: "09/09/2025",
+    sections: [
+      {
+        title: "Bodyguard training balance",
+        items: ["Reduced cost of training with 75%"],
+      },
+    ],
+  },
+  {
+    version: "0.827",
+    date: "05/09/2025",
+    sections: [
+      {
+        title: "MAFIA Update",
+        items: [
+          "Added on-site email communication system",
+          "Added real-time chat sidebar",
+          "Added bodyguard training ability",
+          "Bodyguards added to shop",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.826",
+    date: "29/08/2025",
+    sections: [
+      {
+        title: "MAFIA Shop",
+        items: [
+          "Added shop business",
+          "Users can now buy guns, transport, armor and more.",
+          "Owners get 20% of sales price",
+          "8 hour re-stock cooldown",
+          "Limited stock amount per shop item",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.825",
+    date: "22/08/2025",
+    sections: [
+      {
+        title: "Jail update",
+        items: [
+          "Changed ability to navigate more pages while in jail",
+          "Users can now navigate and use all functions not related to earning XP",
+        ],
+      },
+      {
+        title: "Jackpot Hall update",
+        items: [
+          "Added Jackpot casino",
+          "Added ability to wager in-game assets against other players",
+          "Items eligible: Cash, Helper credits, Shop items, Mafia token, keys & perk boxes",
+          "3% fee goes to owner",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.824",
+    date: "19/08/2025",
+    sections: [
+      {
+        title: "Helper bot balancing",
+        items: [
+          "Increased upper limit to 5000 credits",
+          "Increased kill skill bot average success chance from 4% to 12%",
+          "Decreased average bullet price on bullet bot from 650 to 200",
+          "Added cash bonus ability to car helper bot for every car stolen above 13 cars",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.823",
+    date: "14/08/2025",
+    sections: [
+      {
+        title: "Added perk features to Helper bots",
+        items: [
+          "You can now combine up to 4 perks per helper bot",
+          "Perks greatly impact the outcome rewards of helper bots",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.822",
+    date: "09/08/2025",
+    sections: [
+      {
+        title: "Perk update",
+        items: [
+          "Added perk boxes",
+          "Added more than 100 unique perks that you can use to impact your gameplay",
+          "Added free-claim converter of perk boxes",
+          "Added MAFIA staking together with Perk activation",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.821",
+    date: "25/07/2025",
+    sections: [
+      {
+        title: "Worth balance",
+        items: [
+          "Added Kill skill to worth",
+          "Added Bust out skill to worth",
+          "Fixed issue with cars to returning to garage after race",
+          "Fixed bidding issue on XP market auction",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.820",
+    date: "16/06/2025",
+    sections: [
+      {
+        title: "Race update",
+        items: [
+          "Added ability to Create or join races",
+          "Added new XP type Race XP",
+          "Added ability to lose health",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.819",
+    date: "7/06/2025",
+    sections: [
+      {
+        title: "Hospital business",
+        items: [
+          "Added hospital business",
+          "Purchase health units up to 1000 max.",
+          "Added ability to convert health bulk items to liquid units.",
+          "Hospital owners get 10% of health cash purchases",
+          "All accounts gets 50 health as starting point",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.818",
+    date: "7/06/2025",
+    sections: [
+      {
+        title: "Hospital business",
+        items: [
+          "Added hospital business",
+          "Purchase health units up to 1000 max.",
+          "Added ability to convert health bulk items to liquid units.",
+          "Hospital owners get 10% of health cash purchases",
+          "All accounts gets 50 health as starting point",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.817",
+    date: "3/06/2025",
+    sections: [
+      {
+        title: "XP Market update",
+        items: [
+          "Added XP marketplace",
+          "Ability to list Rank XP, Kill XP, Race XP and Bust out XP for sale",
+          "All sales function as auctions",
+          "All successful sales pay a 30% fee",
+          "Each new bid adds 60 minutes to the timer",
+          "Each new bid requires a 5% increase",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.816",
+    date: "25/05/2025",
+    sections: [
+      {
+        title: "Casino balance update",
+        items: [
+          "Removed ability to keep a casino closed",
+          "Casinos will have 1 hour closing time after ownership transfer",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.815",
+    date: "23/05/2025",
+    sections: [
+      {
+        title: "Misc. updates",
+        items: [
+          "Added bust out XP",
+          "Bulk sell option added to garage",
+          "To activate player+ you will use 1 key",
+          "Key claim has been removed from player+",
+          "Removed bullets from crates",
+          "Added MAFIA tokens to crates",
+          "Added keys to crates",
+          "Added OG NFTs to crates",
+          "Added Shop items to crates",
+          "Added Noti credits to crates",
+          "Added bodyguards to crates",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.814",
+    date: "21/05/2025",
+    sections: [
+      {
+        title: "Balance update",
+        items: [
+          "Map building yield reduced with 30%",
+          "Bullet prices reduced with 40%",
+          "Removed failed option for buying bullets",
+          "Bulletfactory owners fee increased from 1% to 2%",
+          "Bank business owners fee increased from 2% to 3%",
+          "Failed smuggling attempts now only give 20 min cooldown",
+          "Smuggling business owners fee increased from 1% to 2%",
+          "Updated all helperbots to reflect changes",
+          "Increased cash reward on regular crimes by 300%",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.813",
+    date: "15/05/2025",
+    sections: [
+      {
+        title: "Worth page",
+        items: ["Added ability to see what assets give you worth points"],
+      },
+    ],
+  },
+  {
+    version: "0.812",
+    date: "7/05/2025",
+    sections: [
+      {
+        title: "Bank business",
+        items: [
+          "Added bank business",
+          "Users are now able to transfer cash between accounts",
+          "Cash transfer fee 10%",
+          "Bank owners get 2% of the fee",
+          "15 min cooldown between cash transfers",
+          "Travel XP added",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.811",
+    date: "5/04/2025",
+    sections: [
+      {
+        title: "Bullet factory",
+        items: [
+          "Produce bullet stock every 120 min",
+          "Bullet price moves randomly per generation within a range",
+          "Amount of bullets produced per generation is also random within a range",
+          "Purchase cooldown is 2 hours",
+          "Bullet factory owners get 1% cash fee and 1% bullet fee.",
+          "Added ability to deposit bullet bulk items into liquid units",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.810",
+    date: "2/04/2025",
+    sections: [
+      {
+        title: "Rank balancing",
+        items: [
+          "Added ability to still manual rank while having active helper bots",
+          "Ranking while having helper bots activated now gives 20% of normal XP",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.809",
+    date: "17/03/2025",
+    sections: [
+      {
+        title: "Ranking is now live!",
+        items: [
+          "Updated main website design frame to left side menu",
+          "Added ability to perform crimes",
+          "Added ability to earn Rank XP",
+          "Added ability to travel",
+          "Added ability to go to jail",
+          "Added garage",
+          "Added ability to train kill skill xp",
+          "Added ability to smuggle booze or narcotics",
+          "Added helper bots",
+          "Added ability to bust other players out of jail",
+          "Added ranking leaderboard",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.808",
+    date: "06/02/2025",
+    sections: [
+      {
+        title: "Slot machines are live",
+        items: [
+          "Slotmachine casino business now available",
+          "RTP 95%",
+          "3 wheels and 1 line",
+          "Up to 10 auto spins",
+          "Max win 500x",
+          "Owners can set their own min and max bets.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.807",
+    date: "06/02/2025",
+    sections: [
+      {
+        title: "Misc. updates",
+        items: [
+          "Increased roulette fee from 0.5% to 1%",
+          "Added cancellation fee of 1.5% to liquidity positions on Exchange",
+          "Added Helper credits to Exchange converter",
+          "Updated rank structure to contain 30 ranks",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.806",
+    date: "26/01/2025",
+    sections: [
+      {
+        title: "Roulette casino live",
+        items: [
+          "Double zero american roulette style",
+          "RTP 95%",
+          "Owners can manage min and max bets",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.805",
+    date: "21/01/2025",
+    sections: [
+      {
+        title: "Cash history page",
+        items: [
+          "Latest 20 balance changes to your cash is logged",
+          "Track all your income and expenses",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.804",
+    date: "21/01/2025",
+    sections: [
+      {
+        title: "Misc. updates",
+        items: [
+          "Re-enabled converter feature in Exchange",
+          "Implemented dynamics price offers to converter based on exchange listings",
+          "Deployed Marketing DAO",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.803",
+    date: "14/01/2025",
+    sections: [
+      {
+        title: "OTC Exchange update",
+        items: [
+          "Added ability for users to create and accept OTC offers",
+          "Added compatibility with any game item",
+          "Added dynamic cash fee based on traded item",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.802",
+    date: "26/12/2024",
+    sections: [
+      {
+        title: "Metaverse map live",
+        items: [
+          "7,000 unique metaverse tiles available across 11 cities",
+          "Claim a metaverse tile by using a key",
+          "Upgrade your buildings to earn defense, offense and yield.",
+          "Added city developer role",
+          "Added vault suspension feature",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.801",
+    date: "10/12/2024",
+    sections: [
+      {
+        title: "Exchange is now live",
+        items: [
+          "Deposit feature. Buy cash directly from other users",
+          "Withdraw feature. Sell your cash as limit sells to the protocol or other users",
+          "All cash sales are done in MAFIA tokens. Sellers receive tokens.",
+          "Sellers manage their own liquidity positions and ratio prices.",
+          "Added city developer role",
+          "Added vault suspension feature",
+          "Update to vault splitter. 70% to vault, 28% to Exchange buys and 2% to DAO",
+        ],
+      },
+    ],
+  },
+];
+
+export const UPDATES_FOOTER_TEXT = {
+  description:
+    "Stay up to date with the latest changes and improvements to PlayMafia. Follow us on our social channels for real-time updates.",
+  nextUpdate: "Coming soon with enhanced gameplay features and new content.",
+} as const;

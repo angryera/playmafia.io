@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { XMarkIcon, CheckIcon } from '@heroicons/react/24/outline';
-import { CDN_BASE_URL, CHAIN_LOGOS_URL } from '../../configs/Link';
 import { FaRegHourglass } from "react-icons/fa";
+import { ROADMAP_ITEMS } from '../../consts/Roadmap';
 
 
 interface RoadmapProps {
@@ -35,197 +35,6 @@ export default function Roadmap({ isOpen, onClose }: RoadmapProps) {
 
   if (!isOpen) return null;
 
-  const roadmapItems = [
-    {
-      id: 1,
-      title: "MAFIA Announcement",
-      date: "14/05/2024",
-      quarter: "",
-      status: "completed",
-      side: "center"
-    },
-    {
-      id: 2,
-      title: "BNB Deployment",
-      date: "",
-      quarter: "Q2 2024",
-      status: "completed",
-      icon: `${CHAIN_LOGOS_URL}/bnb.png`,
-      side: "left"
-    },
-    {
-      id: 3,
-      title: "PLS Deployment",
-      date: "",
-      quarter: "Q2 2024",
-      status: "completed",
-      icon: `${CHAIN_LOGOS_URL}/pls.png`,
-      side: "right"
-    },
-    {
-      id: 4,
-      title: "Players & family creation",
-      date: "",
-      quarter: "Q2 2024",
-      status: "completed",
-      icon: `/assets/imgs/logo.png`,
-      side: "left"
-    },
-    {
-      id: 5,
-      title: "Inventory & Marketplace",
-      date: "",
-      quarter: "Q2 2024",
-      status: "completed",
-      icon: `/assets/imgs/logo.png`,
-      side: "right"
-    },
-    {
-      id: 6,
-      title: "PLS Vault requirement met",
-      date: "",
-      quarter: "Q3 2024",
-      status: "completed",
-      icon: `${CHAIN_LOGOS_URL}/pls.png`,
-      side: "left"
-    },
-    {
-      id: 7,
-      title: "Exchange & Metaverse",
-      date: "",
-      quarter: "Q4 2024",
-      status: "completed",
-      icon: `/assets/imgs/logo.png`,
-      side: "right"
-    },
-    {
-      id: 8,
-      title: "Businesses & Ranking",
-      date: "",
-      quarter: "Q1 2025",
-      status: "completed",
-      icon: `/assets/imgs/logo.png`,
-      side: "left"
-    },
-    {
-      id: 9,
-      title: "Equipment & XP Market",
-      date: "",
-      quarter: "Q2 2025",
-      status: "completed",
-      icon: `/assets/imgs/logo.png`,
-      side: "right"
-    },
-    {
-      id: 10,
-      title: "Perks & Communication",
-      date: "",
-      quarter: "Q3 2025",
-      status: "completed",
-      icon: `/assets/imgs/logo.png`,
-      side: "left"
-    },
-    {
-      id: 11,
-      title: "Story mode & missions",
-      date: "",
-      quarter: "Q4 2025",
-      status: "completed",
-      icon: `/assets/imgs/logo.png`,
-      side: "right"
-    },
-    {
-      id: 12,
-      title: "Playmafia.io Rebrand",
-      date: "",
-      quarter: "Q4 2025",
-      status: "completed",
-      icon: `/assets/imgs/logo.png`,
-      side: "left"
-    },
-    {
-      id: 13,
-      title: "Marketing campaign",
-      date: "",
-      quarter: "Q4 2025",
-      status: "pending",
-      icon: `/assets/imgs/logo.png`,
-      side: "right"
-    },
-    {
-      id: 14,
-      title: "Group crimes",
-      date: "",
-      quarter: "Q4 2025",
-      status: "pending",
-      icon: `/assets/imgs/logo.png`,
-      side: "left"
-    },
-    {
-      id: 15,
-      title: "BASE Chain Deployment",
-      date: "",
-      quarter: "Q4 2025",
-      status: "pending",
-      icon: `${CHAIN_LOGOS_URL}/base.png`,
-      side: "right"
-    },
-    {
-      id: 16,
-      title: "Monad Chain Deployment",
-      date: "",
-      quarter: "Q4 2025",
-      status: "pending",
-      icon: `${CHAIN_LOGOS_URL}/monad.png`,
-      side: "left"
-    },
-    {
-      id: 17,
-      title: "Tokenomics change",
-      date: "",
-      quarter: "Q1 2026",
-      status: "pending",
-      icon: `/assets/imgs/icons/currency.png`,
-      side: "right"
-    },
-    {
-      id: 18,
-      title: "Killing & Vault enabled",
-      date: "",
-      quarter: "Q1 2026",
-      status: "pending",
-      icon: `/assets/imgs/logo.png`,
-      side: "left"
-    },
-    {
-      id: 19,
-      title: "Exchange listings",
-      date: "",
-      quarter: "Q2 2026",
-      status: "pending",
-      icon: `/assets/imgs/icons/currency.png`,
-      side: "right"
-    },
-    {
-      id: 20,
-      title: "Chainlink CCIP integration",
-      date: "",
-      quarter: "Q2 2026",
-      status: "pending",
-      icon: `${CDN_BASE_URL}/3rd-brandings/chainlink.png`,
-      side: "left"
-    },
-    {
-      id: 21,
-      title: "Protocol decentralization",
-      date: "",
-      quarter: "Q3 2026",
-      status: "pending",
-      icon: `/assets/imgs/logo.png`,
-      side: "right"
-    }
-  ];
-
   return (
     <div className="z-[9999] fixed inset-0 overflow-hidden">
       <div className="flex justify-center items-start sm:items-center p-2 sm:p-4 min-h-full">
@@ -258,7 +67,7 @@ export default function Roadmap({ isOpen, onClose }: RoadmapProps) {
 
               {/* Timeline Items */}
               <div className="space-y-6 md:space-y-12">
-                {roadmapItems.map((item) => (
+                {ROADMAP_ITEMS.map((item) => (
                   <div key={item.id} className="relative">
                     {/* Hide separate quarter labels on mobile, show only on desktop */}
                     {item.side === 'left' && (
