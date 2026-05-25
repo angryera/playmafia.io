@@ -12,9 +12,84 @@ export interface UpdateEntry {
 
 export const CHANGE_LOG: UpdateEntry[] = [
   {
+    version: "0.846",
+    date: "25/05/2026",
+    latest: true,
+    sections: [
+      {
+        title: "Family Bank update",
+        items: [
+          "Added Family game cash deposit and withdrawal with full UI integration.",
+          "Added USD balance retrieval, withdrawal, and swap features in Family Bank.",
+          "Added FamilyBankHistoryPopup to log all family treasury transactions.",
+          "Added family tax calculations and native balance handling.",
+          "Added treasury display to the family detail header.",
+          "Added Seed log type with new user protocol styling for seeded entries.",
+        ],
+      },
+      {
+        title: "Family Tax integration",
+        items: [
+          "Crime success and garage sell popups now display family tax calculations.",
+          "Added new family tax styling across affected popups.",
+        ],
+      },
+      {
+        title: "Improvements & fixes",
+        items: [
+          "Simplified Leader dropdown member selection flow.",
+          "Updated Family promotion styling with refreshed detail value design.",
+          "Optimized top-three calculation in the Family page for better performance.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.845",
+    date: "20/05/2026",
+    sections: [
+      {
+        title: "XP Market update",
+        items: [
+          "Added dynamic next-bid pricing in the XP market item detail panel.",
+          "Added wei-precision token approvals for more accurate bidding.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.844",
+    date: "09/05/2026",
+    sections: [
+      {
+        title: "Lottery Hall update",
+        items: [
+          "Added new Lottery Hall game mode with entry, history, and status panels.",
+          "Added ticket purchase flow with cash balance display, max button, and ticket asset.",
+          "Added participant display and real-time sidebar info with updated ticket/cash formatting.",
+          "Added round finish info and owner profit tracking to the history panel.",
+          "Improved HistoryPanel layout with clearer status labels and refined typography.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.843",
+    date: "23/04/2026",
+    sections: [
+      {
+        title: "Bullet management update",
+        items: [
+          "Added bullet deposit and withdrawal flow in the Bullet panel.",
+          "Added bullet token routing and contract interactions with decimals handling.",
+          "Added trading integration in the Bullet panel and landing token info with chain-aware URLs and dynamic icons.",
+        ],
+      },
+    ],
+  },
+  {
     version: "0.842",
     date: "17/04/2026",
-    latest: true,
     sections: [
       {
         title: "Economy & management update",
