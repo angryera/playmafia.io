@@ -12,9 +12,59 @@ export interface UpdateEntry {
 
 export const CHANGE_LOG: UpdateEntry[] = [
   {
+    version: "0.847",
+    date: "21/09/2026",
+    latest: true,
+    sections: [
+      {
+        title: "Family systems",
+        items: [
+          "Players can now end Family Share staking even after leaving the family connected to the stake, making locked shares easier to recover.",
+          "Improved the Family Bank layout on smaller screens.",
+        ],
+      },
+      {
+        title: "Story Mode & rewards",
+        items: [
+          "Mystery Boxes and Story Mode now hide rewards that are not currently available.",
+          "Reward names have been standardized as Perk Boxes throughout the game.",
+          "Improved Story Mode reward information, progress timing, and speed-bonus calculations.",
+        ],
+      },
+      {
+        title: "XP Market",
+        items: [
+          "Improved XP Market price accuracy so large and precise values remain correct when listings are created, sorted, and displayed.",
+          "Updated market sorting and item details to present prices more consistently.",
+        ],
+      },
+      {
+        title: "Founders Table Shares",
+        items: [
+          "Added Founders Table Shares (FTS), allowing players to discover supported deployments, own shares, and view supply, holders, and activity.",
+          "Players can trade shares through timed auctions, place bids, filter listings by status, and cancel or settle eligible auctions.",
+          "Listings show bid totals, countdowns, per-share prices, estimated USD values, and applicable fees before confirmation.",
+          "Players can subscribe to eligible deployments and check their subscription status.",
+          "Added portfolio tracking, holder rankings, daily FTS/USD price history, and validated share transfers between wallets.",
+        ],
+      },
+      {
+        title: "Gameplay reliability & interface",
+        items: [
+          "Jail status now refreshes during crimes, car theft, smuggling, and jail actions so restrictions and available actions stay current.",
+          "Transaction failures now provide clearer messages to help players understand what went wrong.",
+          "Improved profile city loading to reduce incomplete player information.",
+          "Introduced refreshed in-game notifications, clearer validation messages, and more consistent confirmation prompts.",
+          "Updated the interface with Philosopher typography, improved scrolling, and broader responsive behavior.",
+          "Fixed Helper Bot perk actions so their enabled or disabled state is displayed consistently.",
+        ],
+      },
+    ],
+  },
+
+  {
     version: "0.846",
     date: "25/05/2026",
-    latest: true,
     sections: [
       {
         title: "Family Bank update",
