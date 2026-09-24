@@ -25,6 +25,35 @@ import TermsOfService from './TermsOfService';
 // Configuration constants
 const MAX_PROFILE_NAME_LEN = 14;
 const DEAD_ADDRESS = '0x0000000000000000000000000000000000000000';
+const REFERRAL_CODE_SESSION_KEY = 'playmafia.referralCode';
+
+const normalizeReferralCode = (value: string) => value.trim().toUpperCase().slice(0, 10);
+
+const getStoredReferralCode = () => {
+  if (typeof window === 'undefined') return '';
+
+  try {
+    return normalizeReferralCode(window.sessionStorage.getItem(REFERRAL_CODE_SESSION_KEY) ?? '');
+  } catch {
+    return '';
+  }
+};
+
+const storeReferralCode = (value: string) => {
+  if (typeof window === 'undefined') return;
+
+  try {
+    const normalizedCode = normalizeReferralCode(value);
+
+    if (normalizedCode) {
+      window.sessionStorage.setItem(REFERRAL_CODE_SESSION_KEY, normalizedCode);
+    } else {
+      window.sessionStorage.removeItem(REFERRAL_CODE_SESSION_KEY);
+    }
+  } catch {
+    // Continue without persistence when browser storage is unavailable.
+  }
+};
 
 interface NewPlayerProps {
   isOpen: boolean;
@@ -50,7 +79,7 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
   const [selectedGender, setSelectedGender] = useState<{ id: number, name: string, icon: React.ComponentType<{ className?: string }>, iconColor: string } | null>(null);
   const [avatarNumber, setAvatarNumber] = useState<number>(0);
   const [isAvatarLoading, setIsAvatarLoading] = useState(false);
-  const [referralCode, setReferralCode] = useState('');
+  const [referralCode, setReferralCode] = useState(getStoredReferralCode);
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
 
@@ -170,6 +199,9 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
 
       toast.success('Profile created successfully');
 
+      storeReferralCode('');
+      setReferralCode('');
+
       if (selectedBlockchain) {
         window.open(`${MAFIA_SITE_URLS[selectedBlockchain.id]}/profile/${characterName}`, '_blank');
       }
@@ -245,12 +277,19 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
     }
   }, [existingProfile])
 
-  // Extract referral code from URL query parameter
+  // Capture the URL referral for this tab and restore it when the popup reopens.
   useEffect(() => {
     if (isOpen) {
       const refParam = searchParams.get('ref');
       if (refParam) {
-        setReferralCode(refParam.toUpperCase());
+        const normalizedCode = normalizeReferralCode(refParam);
+        setReferralCode(normalizedCode);
+        storeReferralCode(normalizedCode);
+      } else {
+        const storedCode = getStoredReferralCode();
+        if (storedCode) {
+          setReferralCode(storedCode);
+        }
       }
     }
   }, [isOpen, searchParams]);
@@ -590,7 +629,11 @@ export default function NewPlayer({ isOpen, onClose }: NewPlayerProps) {
                             <Input
                               type="text"
                               value={referralCode}
-                              onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
+                              onChange={(e) => {
+                                const normalizedCode = normalizeReferralCode(e.target.value);
+                                setReferralCode(normalizedCode);
+                                storeReferralCode(normalizedCode);
+                              }}
                               placeholder="Enter referral code"
                               className="bg-[#020202] px-4 py-3 pl-10 rounded-lg focus:outline-none w-full text-white text-sm transition-colors placeholder-gray-500"
                               maxLength={10}
