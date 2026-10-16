@@ -10,7 +10,7 @@ import { useNavigate } from 'react-router-dom';
 import { CHAIN_LOGOS_URL } from '../configs/Link';
 import '../types/analytics';
 import GameSupport from './modals/GameSupport';
-import NewPlayer from './modals/NewPlayer';
+import ChooseChain from './modals/ChooseChain';
 import PressKit from './modals/PressKit';
 import Roadmap from './modals/Roadmap';
 import TermsOfService from './modals/TermsOfService';
@@ -25,7 +25,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
   const [isUpdatesModalOpen, setIsUpdatesModalOpen] = useState(false);
   const [isGameSupportModalOpen, setIsGameSupportModalOpen] = useState(false);
   const [isPressKitModalOpen, setIsPressKitModalOpen] = useState(false);
-  const [isNewPlayerModalOpen, setIsNewPlayerModalOpen] = useState(false);
+  const [isChooseChainOpen, setIsChooseChainOpen] = useState(false);
   const [isRoadmapModalOpen, setIsRoadmapModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -97,10 +97,9 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
         onClose={() => setIsPressKitModalOpen(false)}
       />
 
-      {/* New Player Modal */}
-      <NewPlayer
-        isOpen={isNewPlayerModalOpen}
-        onClose={() => setIsNewPlayerModalOpen(false)}
+      <ChooseChain
+        isOpen={isChooseChainOpen}
+        onClose={() => setIsChooseChainOpen(false)}
       />
 
       {/* Roadmap Modal */}
@@ -397,7 +396,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
           {/* Desktop Action Buttons */}
           <div className="hidden md:flex items-center gap-4">
             <Button
-              onClick={() => setIsNewPlayerModalOpen(true)}
+              onClick={() => setIsChooseChainOpen(true)}
               className="flex items-center gap-2 bg-gradient-to-b from-[#47a87d] hover:from-[#47a87d]/90 to-[#58d1c9] hover:to-[#58d1c9]/90 px-6 py-2 rounded-lg font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer"
             >
               <FaPlus className="w-4 h-4" />
@@ -452,7 +451,7 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                   <div className="space-y-3">
                     <Button
                       onClick={() => {
-                        setIsNewPlayerModalOpen(true);
+                        setIsChooseChainOpen(true);
                         setIsMobileMenuOpen(false);
                       }}
                       className="flex justify-center items-center gap-2 bg-gradient-to-b from-[#47a87d] hover:from-[#47a87d]/90 to-[#58d1c9] hover:to-[#58d1c9]/90 px-4 py-3 rounded-lg w-full font-semibold transition-all duration-200"

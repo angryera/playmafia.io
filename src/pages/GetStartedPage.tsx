@@ -1,21 +1,22 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import NewPlayer from '../components/modals/NewPlayer';
+import { useLocation, useNavigate } from 'react-router-dom';
+import ChooseChain from '../components/modals/ChooseChain';
 import HomePage from './HomePage';
 
 export default function GetStartedPage() {
-  const [isNewPlayerModalOpen, setIsNewPlayerModalOpen] = useState(false);
+  const [isChooseChainOpen, setIsChooseChainOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
-  // Auto-open the New Player modal when this page loads
+  // Open chain selection for visitors using the get-started link.
   useEffect(() => {
-    setIsNewPlayerModalOpen(true);
+    setIsChooseChainOpen(true);
   }, []);
 
   const handleModalClose = () => {
-    setIsNewPlayerModalOpen(false);
+    setIsChooseChainOpen(false);
     // Navigate back to home page when modal is closed
-    navigate('/');
+    navigate({ pathname: '/', search: location.search });
   };
 
   return (
@@ -23,9 +24,8 @@ export default function GetStartedPage() {
       {/* Render the regular home page as background */}
       <HomePage />
 
-      {/* New Player Modal */}
-      <NewPlayer
-        isOpen={isNewPlayerModalOpen}
+      <ChooseChain
+        isOpen={isChooseChainOpen}
         onClose={handleModalClose}
       />
     </>

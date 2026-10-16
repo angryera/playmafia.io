@@ -12,9 +12,36 @@ export interface UpdateEntry {
 
 export const CHANGE_LOG: UpdateEntry[] = [
   {
+    version: "0.849",
+    date: "16/10/2026",
+    latest: true,
+    sections: [
+      {
+        title: "Profile creation & unboxing",
+        items: [
+          "Existing players can choose a paid profile tier and unbox it. New wallets sign up first, then create a profile and unbox in one flow.",
+          "The purchase uses the wallet's token balance and the contract price, followed by a second confirmation to open the box.",
+          "Unbox rewards are read from the blockchain, and Roll Again starts another paid unbox.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.848",
+    date: "02/10/2026",
+    sections: [
+      {
+        title: "Equipment",
+        items: [
+          "Added an available-items panel that groups equipment by type and includes filters.",
+          "Added an interactive city-stats panel.",
+        ],
+      },
+    ],
+  },
+  {
     version: "0.847",
     date: "21/09/2026",
-    latest: true,
     sections: [
       {
         title: "Family systems",

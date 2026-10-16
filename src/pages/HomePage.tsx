@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import AnimatedText from '../components/AnimatedText'
 import Header from '../components/Header'
 import PressLogos from '../components/PressLogos'
-import NewPlayer from '../components/modals/NewPlayer'
+import ChooseChain from '../components/modals/ChooseChain'
 import VideoPopup from '../components/modals/VideoPopup'
 import { BUTTON_GRADIENTS, SLIDES_DATA } from '../consts/Slides'
 
@@ -18,7 +18,7 @@ export default function HomePage() {
   const [randomSlideMapping, setRandomSlideMapping] = useState<number[]>([]) // Maps dots to random slides
   const [imageLoaded, setImageLoaded] = useState<Record<number, boolean>>({})
   const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false)
-  const [isNewPlayerOpen, setIsNewPlayerOpen] = useState(false)
+  const [isChooseChainOpen, setIsChooseChainOpen] = useState(false)
 
   // Use the extracted slides data
   const slides = useMemo(() => SLIDES_DATA, [])
@@ -48,13 +48,13 @@ export default function HomePage() {
     setIsVideoPopupOpen(false)
   }, [])
 
-  // New player modal handlers
-  const openNewPlayerModal = useCallback(() => {
-    setIsNewPlayerOpen(true)
+  // Chain selection handlers
+  const openChooseChain = useCallback(() => {
+    setIsChooseChainOpen(true)
   }, [])
 
-  const closeNewPlayerModal = useCallback(() => {
-    setIsNewPlayerOpen(false)
+  const closeChooseChain = useCallback(() => {
+    setIsChooseChainOpen(false)
   }, [])
 
 
@@ -181,7 +181,7 @@ export default function HomePage() {
                 trigger={animationTrigger}
               />
               <Button 
-                onClick={openNewPlayerModal}
+                onClick={openChooseChain}
                 className={`${getButtonGradient(slides[currentSlideIndex]?.buttonColor || 'red')} shadow-2xl px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-lg font-bold text-sm sm:text-base md:text-lg transition-all duration-200 transform cursor-pointer hover:scale-105 active:scale-95`}
               >
                 {slides[currentSlideIndex]?.buttonText}
@@ -237,9 +237,9 @@ export default function HomePage() {
         title="Mafia Game Trailer"
       />
 
-      <NewPlayer
-        isOpen={isNewPlayerOpen}
-        onClose={closeNewPlayerModal}
+      <ChooseChain
+        isOpen={isChooseChainOpen}
+        onClose={closeChooseChain}
       />
     </>
   )

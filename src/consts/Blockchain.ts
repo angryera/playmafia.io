@@ -15,13 +15,13 @@ export const BLOCKCHAIN_OPTIONS: BlockchainOption[] = [
     id: "bnb",
     chainId: 56,
     name: "BNB Chain",
-    logo: `${CHAIN_LOGOS_URL}/bnb.png`,
+    logo: "/assets/imgs/chain-logos/bnb.png",
   },
   {
     id: "pulsechain",
     chainId: 369,
     name: "Pulsechain",
-    logo: `${CHAIN_LOGOS_URL}/pls.png`,
+    logo: "/assets/imgs/chain-logos/pls.png",
   },
   {
     id: "base",

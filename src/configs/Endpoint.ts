@@ -3,6 +3,11 @@ export const MAFIA_SITE_URLS: Record<string, string> = {
   pulsechain: "https://pls.playmafia.io",
 };
 
+export const PROFILE_CREATION_URLS: Record<string, string> = {
+  bnb: `${MAFIA_SITE_URLS.bnb}/create-profile`,
+  pulsechain: `${MAFIA_SITE_URLS.pulsechain}/create-profile`,
+};
+
 // Backend URLs for different chains
 export const BACKEND_URLS: Record<string, string> = {
   bnb: "https://backendbnb.playmafia.io",

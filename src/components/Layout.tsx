@@ -8,7 +8,7 @@ import { useAppSelector } from '../store/hooks'
 import Footer from './Footer'
 import LoadingOverlay from './LoadingOverlay'
 import GameSupport from './modals/GameSupport'
-import NewPlayer from './modals/NewPlayer'
+import ChooseChain from './modals/ChooseChain'
 import PressKit from './modals/PressKit'
 import Roadmap from './modals/Roadmap'
 import TermsOfService from './modals/TermsOfService'
@@ -35,7 +35,7 @@ export default function Layout({ children }: LayoutProps) {
   
   // Modal states for Footer functionality
   const [isVideoPopupOpen, setIsVideoPopupOpen] = useState(false)
-  const [isNewPlayerOpen, setIsNewPlayerOpen] = useState(false)
+  const [isChooseChainOpen, setIsChooseChainOpen] = useState(false)
   
   // Get loading states from Redux
   const { loading, creatingProfile, registeringProfile, signingProfile } = useAppSelector(
@@ -63,12 +63,12 @@ export default function Layout({ children }: LayoutProps) {
     setIsVideoPopupOpen(false)
   }, [])
 
-  const openNewPlayerModal = useCallback(() => {
-    setIsNewPlayerOpen(true)
+  const openChooseChain = useCallback(() => {
+    setIsChooseChainOpen(true)
   }, [])
 
-  const closeNewPlayerModal = useCallback(() => {
-    setIsNewPlayerOpen(false)
+  const closeChooseChain = useCallback(() => {
+    setIsChooseChainOpen(false)
   }, [])
 
   // Track modal opening when route changes
@@ -143,7 +143,7 @@ export default function Layout({ children }: LayoutProps) {
       </main>
 
       {/* Footer - only show on non-modal routes */}
-      {!isModalRoute && <Footer onNewPlayerClick={openNewPlayerModal} onVideoClick={openVideoPopup} />}
+      {!isModalRoute && <Footer onNewPlayerClick={openChooseChain} onVideoClick={openVideoPopup} />}
 
       {/* Loading Overlay */}
       <LoadingOverlay isLoading={isLoading} message={getLoadingMessage()} />
@@ -162,9 +162,9 @@ export default function Layout({ children }: LayoutProps) {
         title="Mafia Game Trailer"
       />
 
-      <NewPlayer
-        isOpen={isNewPlayerOpen}
-        onClose={closeNewPlayerModal}
+      <ChooseChain
+        isOpen={isChooseChainOpen}
+        onClose={closeChooseChain}
       />
 
       <div><Toaster /></div>
