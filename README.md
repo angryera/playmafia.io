@@ -14,7 +14,7 @@ Frontend app for [playmafia.io](https://playmafia.io), built with React, TypeScr
 
 ## Prerequisites
 
-- Node.js 18+ (recommended: latest LTS)
+- Node.js 20.19+ or 22.12+ (required by Vite 7)
 - npm (this repo uses `package-lock.json`)
 
 ## Getting Started
@@ -92,3 +92,4 @@ This supports better sharing previews and SEO per route.
 
 - WalletConnect project id is optional in code, but required for proper wallet connection behavior in production.
 - Static content used by modal routes is centralized in constants files for easier maintenance.
+- GitLab build and automatic production deployment setup: [docs/CI_CD.md](docs/CI_CD.md).
