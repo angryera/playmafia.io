@@ -42,7 +42,6 @@ export default function TermsOfService({ isOpen, onClose }: TermsOfServiceProps)
               <p><strong>Version:</strong> 4.2</p>
               <p><strong>Platform:</strong> Playmafia.io</p>
               <p><strong>Website:</strong> <a className="underline" href="https://playmafia.io">https://playmafia.io</a></p>
-              <p><strong>Last Updated:</strong> October 22, 2026</p>
             </div>
 
             {termsSections.map((section) => (

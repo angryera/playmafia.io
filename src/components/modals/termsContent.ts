@@ -1258,14 +1258,12 @@ export const termsSections: TermsSection[] = [
         "items": [
           "Exploit vulnerabilities or unintended mechanics.",
           "Manipulate Bounty claims or combat outcomes through prohibited means.",
-          "Use unauthorized bots, scripts, or automation.",
           "Engage in collusion, fraudulent transfers, or artificial transaction activity.",
           "Use the Platform for money laundering or other unlawful financial activity.",
           "Circumvent legally required geographic or eligibility restrictions.",
           "Interfere with the Platform or other Players.",
           "Impersonate Playmafia.io or another Player.",
           "Engage in unlawful harassment or threats.",
-          "Abuse multiple Accounts or Wallets in violation of published rules.",
           "Misrepresent Account progression or ownership in XP Market listings.",
           "Attempt to reclaim an Account after transferring it through an authorized mechanism."
         ]
