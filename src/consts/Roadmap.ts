@@ -1,4 +1,5 @@
 import { CDN_BASE_URL, CHAIN_LOGOS_URL } from '../configs/Link';
+import { ROBINHOOD_CHAIN_LOGO } from './Blockchain';
 
 export type RoadmapStatus = 'completed' | 'pending';
 export type RoadmapSide = 'left' | 'right' | 'center';
@@ -141,11 +142,11 @@ export const ROADMAP_ITEMS: RoadmapItem[] = [
   },
   {
     id: 15,
-    title: 'BASE Chain Deployment',
+    title: 'Robinhood Chain Deployment',
     date: '',
     quarter: 'Q4 2025',
     status: 'pending',
-    icon: `${CHAIN_LOGOS_URL}/base.png`,
+    icon: ROBINHOOD_CHAIN_LOGO,
     side: 'right',
   },
   {

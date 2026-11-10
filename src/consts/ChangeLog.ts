@@ -12,9 +12,42 @@ export interface UpdateEntry {
 
 export const CHANGE_LOG: UpdateEntry[] = [
   {
+    version: "0.850",
+    date: "10/11/2026",
+    latest: true,
+    sections: [
+      {
+        title: "Kills & combat",
+        items: [
+          "Added kill initiation with chain-specific opening times and clearer attack restrictions and error messages.",
+          "Added cinematic attack results with damage details, claimable on-chain assets, and reminders for pending claims.",
+          "Kill and attempted-kill history now loads complete records, with result filters and pagination.",
+          "Added a kill leaderboard for confirmed kills, with profile badges for the top five players.",
+        ],
+      },
+      {
+        title: "Shop, families & equipment",
+        items: [
+          "Redesigned the city shop catalog with clearer item categories, live stock and prices, and restock controls and countdowns.",
+          "Improved the Family Bank history ledger and simplified the family management panel.",
+          "Family Vault payout estimates now follow families' eligible-member worth rankings.",
+          "Shortened the equipment re-equip cooldown to 30 minutes.",
+        ],
+      },
+      {
+        title: "Accounts & gameplay improvements",
+        items: [
+          "Added Terms of Service review and acceptance during profile creation and for existing players.",
+          "Refreshed activity pages, profile and rebirth screens, game backgrounds, and page-navigation feedback.",
+          "Detective search and found statuses now appear in navigation.",
+          "Improved race joining and results, capped XP Market percentages, and clarified MAFIA stake power.",
+        ],
+      },
+    ],
+  },
+  {
     version: "0.849",
     date: "16/10/2026",
-    latest: true,
     sections: [
       {
         title: "Profile creation & unboxing",

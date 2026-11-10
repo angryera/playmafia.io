@@ -8,6 +8,7 @@ import { SiGitbook, SiTelegram, SiX } from "react-icons/si";
 import { useNavigate } from 'react-router-dom';
 
 import { CHAIN_LOGOS_URL } from '../configs/Link';
+import { ROBINHOOD_CHAIN_LOGO } from '../consts/Blockchain';
 import '../types/analytics';
 import GameSupport from './modals/GameSupport';
 import ChooseChain from './modals/ChooseChain';
@@ -182,10 +183,10 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                     </a>
                     <div className="flex items-center hover:bg-gray-50 grayscale px-4 py-3 text-sm transition-colors cursor-not-allowed">
                       <div className="flex items-center">
-                        <img src={`${CHAIN_LOGOS_URL}/base.png`} className="mr-3 w-5 h-5" />
+                        <img src={ROBINHOOD_CHAIN_LOGO} className="mr-3 w-5 h-5" />
                       </div>
                       <div className="flex flex-col items-start">
-                        <div className="font-bold text-gray-900">BASE</div>
+                        <div className="font-bold text-gray-900">Robinhood Chain</div>
                         <div className="flex items-center">
                           <div className="bg-gray-400 mr-1 rounded-full w-2 h-2"></div>
                           <span className="text-gray-500 text-xs">Pending</span>
@@ -240,10 +241,10 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                     </a>
                     <div className="flex items-center hover:bg-gray-50 opacity-50 px-4 py-3 text-sm transition-colors cursor-not-allowed">
                       <div className="flex items-center">
-                        <img src={`${CHAIN_LOGOS_URL}/base.png`} className="mr-3 w-5 h-5" />
+                        <img src={ROBINHOOD_CHAIN_LOGO} className="grayscale mr-3 w-5 h-5" />
                       </div>
                       <div className="flex flex-col items-start">
-                        <div className="font-bold text-gray-900">BASE</div>
+                        <div className="font-bold text-gray-900">Robinhood Chain</div>
                         <div className="text-gray-500 text-xs">Dune Analytics</div>
                       </div>
                     </div>
@@ -522,9 +523,9 @@ export default function Header({ onWatchVideoClick }: HeaderProps) {
                         </div>
                       </a>
                       <div className="flex items-center opacity-50 p-3 rounded-lg cursor-not-allowed">
-                        <img src={`${CHAIN_LOGOS_URL}/base.png`} className="grayscale mr-3 w-5 h-5" />
+                        <img src={ROBINHOOD_CHAIN_LOGO} className="grayscale mr-3 w-5 h-5" />
                         <div className="flex-1">
-                          <div className="font-medium text-gray-500 text-sm">BASE</div>
+                          <div className="font-medium text-gray-500 text-sm">Robinhood Chain</div>
                           <div className="flex items-center">
                             <div className="bg-gray-400 mr-1 rounded-full w-2 h-2"></div>
                             <span className="text-gray-500 text-xs">Pending</span>

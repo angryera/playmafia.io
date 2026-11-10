@@ -1,5 +1,7 @@
 import { CHAIN_LOGOS_URL } from "../configs/Link";
 
+export const ROBINHOOD_CHAIN_LOGO = "/assets/imgs/chain-logos/robinhood-chain.jpg";
+
 // Blockchain types
 export type BlockchainOption = {
   id: string;
@@ -24,10 +26,10 @@ export const BLOCKCHAIN_OPTIONS: BlockchainOption[] = [
     logo: "/assets/imgs/chain-logos/pls.png",
   },
   {
-    id: "base",
-    chainId: 8453,
-    name: "BASE (Coming Soon)",
-    logo: `${CHAIN_LOGOS_URL}/base.png`,
+    id: "robinhood",
+    chainId: 4663,
+    name: "Robinhood Chain (Coming Soon)",
+    logo: ROBINHOOD_CHAIN_LOGO,
     disabled: true,
   },
   {

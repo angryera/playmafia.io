@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { XMarkIcon, CheckIcon } from '@heroicons/react/24/outline';
 import { FaRegHourglass } from "react-icons/fa";
 import { ROADMAP_ITEMS } from '../../consts/Roadmap';
+import { ROBINHOOD_CHAIN_LOGO } from '../../consts/Blockchain';
 
 
 interface RoadmapProps {
@@ -131,7 +132,7 @@ export default function Roadmap({ isOpen, onClose }: RoadmapProps) {
 
                           <div className={`p-4 rounded-b-xl rounded-br-xl sm:rounded-xl bg-[#2a2a2a]`}>
                             <div className="flex items-start gap-3">
-                              <img src={item.icon} alt={item.title} className="flex-shrink-0 w-10 h-10 object-contain" />
+                              <img src={item.icon} alt={item.title} className={`flex-shrink-0 w-10 h-10 object-contain ${item.status === 'pending' && item.icon === ROBINHOOD_CHAIN_LOGO ? 'grayscale' : ''}`} />
 
                               <div className="flex-1 min-w-0">
                                 <h3 className="mb-2 font-bold text-white text-sm">{item.title}</h3>
