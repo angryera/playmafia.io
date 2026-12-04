@@ -12,9 +12,68 @@ export interface UpdateEntry {
 
 export const CHANGE_LOG: UpdateEntry[] = [
   {
+    version: "0.901",
+    date: "04/12/2026",
+    latest: true,
+    sections: [
+      {
+        title: "Bookmaker",
+        items: [
+          "Added city Bookmaker markets with open events, bet slips, outcomes, and wallet bet history.",
+          "Bookmaker owners can manage events, branding, betting limits, liquidity, and settlement from an owner dashboard.",
+        ],
+      },
+      {
+        title: "Family Bank",
+        items: [
+          "Added MAFIA deposits and withdrawals to the Family Bank, with separate panels for each bank action and clearer history.",
+          "Family cards are fully clickable, and admin badges display more consistently on profiles.",
+        ],
+      },
+      {
+        title: "Gameplay improvements",
+        items: [
+          "Added Premium Detectives to kill initiation, with payment token selection and a quote before confirming.",
+          "Added a premium option to unstake all rank deposits at once, with a fee preview.",
+          "Added a dedicated Founders Table Share transfer page and clearer asset recovery for dead profiles.",
+          "The MAFIA buy page now shows current token tax rates.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "0.900",
+    date: "25/11/2026",
+    sections: [
+      {
+        title: "Hitlist & combat",
+        items: [
+          "Added a contract-backed Hitlist with bounty requests, listing status and expiry, and eligible refund or survivor claims.",
+          "Kill results and the Graveyard now include asset drain history.",
+        ],
+      },
+      {
+        title: "Family Bank & Vault",
+        items: [
+          "Added family admin deposits in native currency and clearer bank history.",
+          "Native withdrawals now show the payout fee, and native withdrawals and swaps use exact amounts.",
+          "Split the landing Vault into native and MAFIA cards with balances, USD values, and a payout schedule link.",
+        ],
+      },
+      {
+        title: "Gameplay & interface improvements",
+        items: [
+          "Rank standings now have URL-based pagination, highlight your position, and link to player and family profiles.",
+          "Mystery Boxes now reveal the reward confirmed by the transaction receipt; Perk Box opening and split confirmations were improved.",
+          "Improved Exchange, XP Market, and perk layouts, and updated the jail roster to read current prisoner data from the chain.",
+          "Added Robinhood Chain as an upcoming option in the chain switcher.",
+        ],
+      },
+    ],
+  },
+  {
     version: "0.850",
     date: "10/11/2026",
-    latest: true,
     sections: [
       {
         title: "Kills & combat",
