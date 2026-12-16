@@ -12,9 +12,29 @@ export interface UpdateEntry {
 
 export const CHANGE_LOG: UpdateEntry[] = [
   {
+    version: "0.902",
+    date: "16/12/2026",
+    latest: true,
+    sections: [
+      {
+        title: "Vault & Family Bank",
+        items: [
+          "The Vault and the site header now show your activated worth, and Family Vault payout estimates are based on it.",
+          "Redesigned the Family Bank popup with a cleaner layout for each bank panel, including native withdrawals.",
+          "The family link is back on player profile cards.",
+        ],
+      },
+      {
+        title: "Gameplay improvements",
+        items: [
+          "Manual actions (crimes, car nicking, jail and smuggling) now include a small rank gas payment, quoted live from the chain; any amount above the quote is refunded.",
+        ],
+      },
+    ],
+  },
+  {
     version: "0.901",
     date: "04/12/2026",
-    latest: true,
     sections: [
       {
         title: "Bookmaker",
