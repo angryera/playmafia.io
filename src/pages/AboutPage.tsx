@@ -20,7 +20,7 @@ export default function AboutPage() {
               <li>• Strategic gameplay across multiple continents</li>
               <li>• Real cryptocurrency rewards</li>
               <li>• Alliance system and family protection</li>
-              <li>• Weekly payouts for top players</li>
+              <li>• Monthly payouts for top players</li>
               <li>• Immersive metaverse experience</li>
             </ul>
           </div>

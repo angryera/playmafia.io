@@ -1,687 +1,568 @@
-import { Button } from '@headlessui/react';
-import { Bars3Icon, ChevronRightIcon, XMarkIcon } from '@heroicons/react/24/outline';
-import { useEffect, useState } from 'react';
-import { FaPlus } from "react-icons/fa6";
-import { FiRadio } from "react-icons/fi";
-import { LuLayoutGrid } from "react-icons/lu";
-import { SiGitbook, SiTelegram, SiX } from "react-icons/si";
+import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowRightIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
+import { FaPlay } from 'react-icons/fa6';
+import { SiGitbook, SiTelegram, SiX } from 'react-icons/si';
+import { LuChartLine, LuCompass, LuHistory, LuLifeBuoy, LuScrollText } from 'react-icons/lu';
 import { useNavigate } from 'react-router-dom';
 
-import { CHAIN_LOGOS_URL } from '../configs/Link';
-import { ROBINHOOD_CHAIN_LOGO } from '../consts/Blockchain';
-import '../types/analytics';
-import GameSupport from './modals/GameSupport';
+import { CHANGE_LOG } from '../consts/ChangeLog';
+import { GAME_IMAGES } from '../consts/Game';
+import { CHAIN_LINKS, EXTERNAL, MODAL_ROUTES, SECTION_LINKS } from '../consts/Nav';
+import { goToSection, trackClick } from '../helpers/track';
+import { formatVersion } from '../helpers/version';
 import ChooseChain from './modals/ChooseChain';
-import PressKit from './modals/PressKit';
-import Roadmap from './modals/Roadmap';
-import TermsOfService from './modals/TermsOfService';
-import Updates from './modals/Updates';
 
 interface HeaderProps {
   onWatchVideoClick: () => void;
 }
 
+const NAV_SECTIONS = SECTION_LINKS.filter((s) => s.id !== 'ranks' && s.id !== 'faq');
+const LIVE_CHAINS = CHAIN_LINKS.filter((c) => c.href);
+const LATEST = CHANGE_LOG[0];
+
 export default function Header({ onWatchVideoClick }: HeaderProps) {
-  const [isTermsModalOpen, setIsTermsModalOpen] = useState(false);
-  const [isUpdatesModalOpen, setIsUpdatesModalOpen] = useState(false);
-  const [isGameSupportModalOpen, setIsGameSupportModalOpen] = useState(false);
-  const [isPressKitModalOpen, setIsPressKitModalOpen] = useState(false);
-  const [isChooseChainOpen, setIsChooseChainOpen] = useState(false);
-  const [isRoadmapModalOpen, setIsRoadmapModalOpen] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  // Hover states for dropdowns
-  const [isBlockchainsHovered, setIsBlockchainsHovered] = useState(false);
-  const [isAnalyticsHovered, setIsAnalyticsHovered] = useState(false);
-  const [isSocialHovered, setIsSocialHovered] = useState(false);
-  const [isOtherHovered, setIsOtherHovered] = useState(false);
-
-  // Navigation
   const navigate = useNavigate();
+  const [isChooseChainOpen, setIsChooseChainOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
 
-  // Analytics tracking helper function
-  const trackModalNavigation = (modalType: string, source: string) => {
-    if (typeof window !== 'undefined' && window.gtag) {
-      window.gtag('event', 'modal_navigation_click', {
-        event_category: 'navigation',
-        event_label: `${modalType}_from_${source}`,
-        value: 1
-      });
-    }
-
-    if (typeof window !== 'undefined' && window.analytics) {
-      window.analytics.track('Modal Navigation Clicked', {
-        source: source,
-        modal_type: modalType,
-        target_route: `/${modalType.replace('_', '-')}`
-      });
-    }
-  };
-
-  // Handle body scroll lock when sidebar is open
+  // Scroll state: floating capsule, reading progress and scroll spy
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    const onScroll = () => {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setIsScrolled(y > 40);
+      setProgress(max > 0 ? Math.min(1, y / max) : 0);
 
-    // Cleanup on unmount
+      const line = window.innerHeight * 0.4;
+      let current: string | null = null;
+      for (const sec of SECTION_LINKS) {
+        const r = document.getElementById(sec.id)?.getBoundingClientRect();
+        if (r && r.top <= line && r.bottom > line) current = sec.id;
+      }
+      setActiveSection(current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Lock body scroll + close on Escape while the mobile menu is open
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setIsMobileMenuOpen(false);
+    window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
     };
   }, [isMobileMenuOpen]);
 
+  const compact = isScrolled || isMobileMenuOpen;
+
+  const openModalRoute = (route: string, name: string, source: string) => {
+    trackClick('modal_navigation_click', 'navigation', `${name}_from_${source}`, 'Modal Navigation Clicked', {
+      source,
+      modal_type: name,
+      target_route: route,
+    });
+    setIsMobileMenuOpen(false);
+    navigate(route);
+  };
+
+  const jump = (id: string) => {
+    setIsMobileMenuOpen(false);
+    goToSection(id);
+  };
+
+  const newPlayer = () => {
+    trackClick('header_click', 'conversion', 'new_player', 'New Player Clicked', { source: 'header' });
+    setIsMobileMenuOpen(false);
+    setIsChooseChainOpen(true);
+  };
+
+  const watchTrailer = () => {
+    setIsMobileMenuOpen(false);
+    onWatchVideoClick();
+  };
+
+  const resources = [
+    { label: 'Documentation', sub: 'Full game rules', icon: <SiGitbook className="w-4 h-4" />, href: EXTERNAL.docs },
+    { label: 'Analytics', sub: 'Live stats on Dune', icon: <LuChartLine className="w-4 h-4" />, href: EXTERNAL.dune },
+    { label: 'Updates', sub: 'Change log', icon: <LuHistory className="w-4 h-4" />, onClick: () => openModalRoute(MODAL_ROUTES.updates, 'updates', 'header') },
+    { label: 'Roadmap', sub: "What's next", icon: <LuCompass className="w-4 h-4" />, onClick: () => openModalRoute(MODAL_ROUTES.roadmap, 'roadmap', 'header') },
+    { label: 'Game support', sub: 'Get help', icon: <LuLifeBuoy className="w-4 h-4" />, onClick: () => openModalRoute(MODAL_ROUTES.support, 'game_support', 'header') },
+    { label: 'Terms of service', sub: 'The fine print', icon: <LuScrollText className="w-4 h-4" />, onClick: () => openModalRoute(MODAL_ROUTES.terms, 'terms_of_service', 'header') },
+  ];
+
   return (
     <>
-      {/* Terms of Service Modal */}
-      <TermsOfService
-        isOpen={isTermsModalOpen}
-        onClose={() => setIsTermsModalOpen(false)}
-      />
+      <ChooseChain isOpen={isChooseChainOpen} onClose={() => setIsChooseChainOpen(false)} />
 
-      {/* Updates Modal */}
-      <Updates
-        isOpen={isUpdatesModalOpen}
-        onClose={() => setIsUpdatesModalOpen(false)}
-      />
-
-      {/* Game Support Modal */}
-      <GameSupport
-        isOpen={isGameSupportModalOpen}
-        onClose={() => setIsGameSupportModalOpen(false)}
-      />
-
-      {/* Press Kit Modal */}
-      <PressKit
-        isOpen={isPressKitModalOpen}
-        onClose={() => setIsPressKitModalOpen(false)}
-      />
-
-      <ChooseChain
-        isOpen={isChooseChainOpen}
-        onClose={() => setIsChooseChainOpen(false)}
-      />
-
-      {/* Roadmap Modal */}
-      <Roadmap
-        isOpen={isRoadmapModalOpen}
-        onClose={() => setIsRoadmapModalOpen(false)}
-      />
-
-      <header className="top-0 right-0 left-0 z-100 fixed bg-gradient-to-b from-black via-black/80 to-transparent px-4 md:px-8 py-4">
-        <nav className="flex justify-between items-center mx-auto max-w-[1440px]">
-          {/* Logo */}
-          <div className="flex items-center space-x-2 md:space-x-3">
-            <img src={`/assets/imgs/logo.png`} alt="Logo" className="rounded-full w-12 md:w-20 h-12 md:h-20" />
-            <span className="font-bold text-3xl md:text-6xl tracking-wider">MAFIA</span>
-          </div>
-
-          {/* Navigation Menu */}
-          <div className="hidden md:flex items-center space-x-8">
-            <button
-              onClick={onWatchVideoClick}
-              className="flex items-center space-x-1 font-alata font-normal text-gray-300 hover:text-white transition-colors cursor-pointer"
-            >
-              <img src={`/assets/imgs/icons/youtube.png`} alt="Youtube" className="w-4 h-4" />
-              <span>Watch video</span>
-            </button>
-
-            <a href="https://docs.playmafia.io" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-1 font-alata font-normal text-gray-300 hover:text-white transition-colors">
-              <SiGitbook className="w-4 h-4 text-[#545454]" />
-              <span>Documentation</span>
-            </a>
-            <div
-              className="relative"
-              onMouseEnter={() => setIsBlockchainsHovered(true)}
-              onMouseLeave={() => setIsBlockchainsHovered(false)}
-            >
-              <div className="flex items-center space-x-1 outline-none focus:not-data-focus:outline-none font-alata font-normal text-gray-300 hover:text-white transition-colors cursor-pointer">
-                <LuLayoutGrid className="w-4 h-4" />
-                <span>Launch App</span>
-                <ChevronRightIcon className="w-4 h-4 rotate-90" />
+      <header className="fixed inset-x-0 top-0 z-100 font-body">
+        {/* ---------- Ticker strip (collapses on scroll) ---------- */}
+        <div className={`grid transition-[grid-template-rows,opacity] duration-500 ${compact ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr] opacity-100'}`}>
+          <div className="overflow-hidden">
+            <div className="bg-black/50 backdrop-blur-sm border-white/[0.06] border-b">
+              <div className="flex justify-between items-center gap-4 mx-auto px-5 sm:px-8 max-w-[1440px] h-9 text-[12px]">
+                <div className="flex items-center gap-2.5 min-w-0 text-bone/70">
+                  <span className="relative flex w-1.5 h-1.5 shrink-0">
+                    <span className="absolute inset-0 bg-emerald-400 rounded-full animate-ping" />
+                    <span className="relative bg-emerald-400 rounded-full w-1.5 h-1.5" />
+                  </span>
+                  <span className="truncate">
+                    Live on <span className="text-bone">BNB Chain</span> &amp; <span className="text-bone">Pulsechain</span>
+                    <span className="hidden md:inline text-smoke/70"> · Robinhood Chain &amp; Monad coming soon</span>
+                  </span>
+                </div>
+                {LATEST && (
+                  <button
+                    onClick={() => openModalRoute(MODAL_ROUTES.updates, 'updates', 'ticker')}
+                    className="group flex items-center gap-2 text-bone/70 hover:text-bone transition-colors cursor-pointer shrink-0"
+                  >
+                    <span className="bg-gold/15 px-2 py-0.5 border border-gold/30 rounded-full font-semibold text-[10px] text-gold uppercase tracking-[0.14em]">
+                      New
+                    </span>
+                    <span className="hidden sm:inline">v{formatVersion(LATEST.version)} · {LATEST.sections[0]?.title}</span>
+                    <span className="sm:hidden">v{formatVersion(LATEST.version)}</span>
+                    <ArrowRightIcon className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
+                  </button>
+                )}
               </div>
-
-              {isBlockchainsHovered && (
-                <>
-                  {/* Invisible bridge to prevent dropdown from disappearing */}
-                  <div className="top-full left-0 absolute w-48 h-2" />
-                  <div className="top-full left-0 z-50 absolute bg-white shadow-lg mt-2 py-2 border border-gray-200 rounded-lg focus:outline-none w-48">
-                    <a
-                      href="https://bnb.playmafia.io"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
-                    >
-                      <div className="flex items-center">
-                        <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="mr-3 w-5 h-5" />
-                      </div>
-                      <div className="flex flex-col items-start">
-                        <div className="font-bold text-gray-900">BNBChain</div>
-                        <div className="flex items-center">
-                          <div className="bg-green-500 mr-1 rounded-full w-2 h-2"></div>
-                          <span className="text-gray-500 text-xs">Live</span>
-                        </div>
-                      </div>
-                    </a>
-                    <a
-                      href="https://pls.playmafia.io"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
-                    >
-                      <div className="flex items-center">
-                        <img src={`${CHAIN_LOGOS_URL}/pls.png`} className="mr-3 w-5 h-5" />
-                      </div>
-                      <div className="flex flex-col items-start">
-                        <div className="font-bold text-gray-900">Pulsechain</div>
-                        <div className="flex items-center">
-                          <div className="bg-green-500 mr-1 rounded-full w-2 h-2"></div>
-                          <span className="text-gray-500 text-xs">Live</span>
-                        </div>
-                      </div>
-                    </a>
-                    <div className="flex items-center hover:bg-gray-50 grayscale px-4 py-3 text-sm transition-colors cursor-not-allowed">
-                      <div className="flex items-center">
-                        <img src={ROBINHOOD_CHAIN_LOGO} className="mr-3 w-5 h-5" />
-                      </div>
-                      <div className="flex flex-col items-start">
-                        <div className="font-bold text-gray-900">Robinhood Chain</div>
-                        <div className="flex items-center">
-                          <div className="bg-gray-400 mr-1 rounded-full w-2 h-2"></div>
-                          <span className="text-gray-500 text-xs">Pending</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex items-center hover:bg-gray-50 grayscale px-4 py-3 text-sm transition-colors cursor-not-allowed">
-                      <div className="flex items-center">
-                        <img src={`${CHAIN_LOGOS_URL}/monad.png`} className="mr-3 w-5 h-5" />
-                      </div>
-                      <div className="flex flex-col items-start">
-                        <div className="font-bold text-gray-600">Monad</div>
-                        <div className="flex items-center">
-                          <div className="bg-gray-400 mr-1 rounded-full w-2 h-2"></div>
-                          <span className="text-gray-500 text-xs">Pending</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </>
-              )}
-            </div>
-            <div
-              className="relative"
-              onMouseEnter={() => setIsAnalyticsHovered(true)}
-              onMouseLeave={() => setIsAnalyticsHovered(false)}
-            >
-              <div className="flex items-center space-x-1 outline-none focus:not-data-focus:outline-none font-alata font-normal text-gray-300 hover:text-white transition-colors cursor-pointer">
-                <img src={`/assets/imgs/icons/analytics.png`} alt="Analytics" className="w-4 h-4" />
-                <span>Analytics</span>
-                <ChevronRightIcon className="w-4 h-4 rotate-90" />
-              </div>
-
-              {isAnalyticsHovered && (
-                <>
-                  {/* Invisible bridge to prevent dropdown from disappearing */}
-                  <div className="top-full left-0 absolute w-48 h-2" />
-                  <div className="top-full left-0 z-50 absolute bg-white shadow-lg mt-2 py-2 border border-gray-200 rounded-lg focus:outline-none w-48">
-                    <a
-                      href="https://dune.com/playmafia_team/playmafia"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
-                    >
-                      <div className="flex items-center">
-                        <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="mr-3 w-5 h-5" />
-                      </div>
-                      <div className="flex flex-col items-start">
-                        <div className="font-bold text-gray-900">BNB chain</div>
-                        <div className="text-gray-500 text-xs">Dune Analytics</div>
-                      </div>
-                    </a>
-                    <div className="flex items-center hover:bg-gray-50 opacity-50 px-4 py-3 text-sm transition-colors cursor-not-allowed">
-                      <div className="flex items-center">
-                        <img src={ROBINHOOD_CHAIN_LOGO} className="grayscale mr-3 w-5 h-5" />
-                      </div>
-                      <div className="flex flex-col items-start">
-                        <div className="font-bold text-gray-900">Robinhood Chain</div>
-                        <div className="text-gray-500 text-xs">Dune Analytics</div>
-                      </div>
-                    </div>
-                    <div className="flex items-center hover:bg-gray-50 opacity-50 px-4 py-3 text-sm transition-colors cursor-not-allowed">
-                      <div className="flex items-center">
-                        <img src={`${CHAIN_LOGOS_URL}/monad.png`} className="mr-3 w-5 h-5" />
-                      </div>
-                      <div className="flex flex-col items-start">
-                        <div className="font-bold text-gray-900">Monad</div>
-                        <div className="text-gray-500 text-xs">Dune Analytics</div>
-                      </div>
-                    </div>
-                  </div>
-                </>
-              )}
-            </div>
-
-            <div
-              className="relative"
-              onMouseEnter={() => setIsSocialHovered(true)}
-              onMouseLeave={() => setIsSocialHovered(false)}
-            >
-              <div className="flex items-center space-x-1 outline-none focus:not-data-focus:outline-none font-alata font-normal text-gray-300 hover:text-white transition-colors cursor-pointer">
-                <FiRadio className="w-4 h-4 text-[#545454]" />
-                <span>Social</span>
-                <ChevronRightIcon className="w-4 h-4 rotate-90" />
-              </div>
-
-              {isSocialHovered && (
-                <>
-                  {/* Invisible bridge to prevent dropdown from disappearing */}
-                  <div className="top-full left-0 absolute w-56 h-2" />
-                  <div className="top-full left-0 z-50 absolute bg-white shadow-lg mt-2 py-2 border border-gray-200 rounded-lg focus:outline-none w-56">
-                    <a
-                      href="https://t.me/playmafiaio"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
-                    >
-                      <SiTelegram className="mr-3 w-5 h-5 text-[#0088CC]" />
-                      <div>
-                        <div className="font-semibold text-gray-900">Telegram</div>
-                        <div className="text-gray-500 text-xs">Official support</div>
-                      </div>
-                    </a>
-                    <a
-                      href="https://x.com/Playmafia_io"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center hover:bg-gray-50 px-4 py-3 text-sm transition-colors"
-                    >
-                      <SiX className="mr-3 w-5 h-5 text-[#000000]" />
-                      <div>
-                        <div className="font-semibold text-gray-900">X</div>
-                        <div className="text-gray-500 text-xs">Game updates</div>
-                      </div>
-                    </a>
-                  </div>
-                </>
-              )}
-            </div>
-
-            <div
-              className="relative"
-              onMouseEnter={() => setIsOtherHovered(true)}
-              onMouseLeave={() => setIsOtherHovered(false)}
-            >
-              <div className="flex items-center space-x-1 outline-none focus:not-data-focus:outline-none font-alata font-normal text-gray-300 hover:text-white transition-colors cursor-pointer">
-                <img src={`/assets/imgs/icons/info.png`} alt="Other" className="w-4 h-4" />
-                <span>Other</span>
-                <ChevronRightIcon className="w-4 h-4 rotate-90" />
-              </div>
-
-              {isOtherHovered && (
-                <>
-                  {/* Invisible bridge to prevent dropdown from disappearing */}
-                  <div className="top-full left-0 absolute w-50 h-2" />
-                  <div className="top-full left-0 z-50 absolute bg-white shadow-lg mt-2 py-2 border border-gray-200 rounded-lg focus:outline-none w-50">
-                    <button
-                      onClick={() => {
-                        trackModalNavigation('game_support', 'header_dropdown');
-                        navigate('/game-support');
-                      }}
-                      className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors cursor-pointer"
-                    >
-                      <img src={`/assets/imgs/icons/game_support.png`} alt="Game Support" className="mr-3 w-5 h-5 text-gray-600" />
-                      <div>
-                        <div className="font-bold text-gray-900">Game Support</div>
-                        <div className="text-gray-500 text-xs">Open portal</div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => {
-                        trackModalNavigation('updates', 'header_dropdown');
-                        navigate('/updates');
-                      }}
-                      className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors cursor-pointer"
-                    >
-                      <img src={`/assets/imgs/icons/updates.png`} alt="Updates" className="mr-3 w-5 h-5 text-gray-600" />
-                      <div>
-                        <div className="font-bold text-gray-900">Updates</div>
-                        <div className="text-gray-500 text-xs">Change log</div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => {
-                        trackModalNavigation('roadmap', 'header_dropdown');
-                        navigate('/roadmap');
-                      }}
-                      className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors cursor-pointer"
-                    >
-                      <img src={`/assets/imgs/icons/roadmap.png`} alt="Roadmap" className="mr-3 w-5 h-5 text-gray-600" />
-                      <div>
-                        <div className="font-bold text-gray-900">Road map</div>
-                        <div className="text-gray-500 text-xs">Future</div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => {
-                        // trackModalNavigation('press_kit', 'header_dropdown');
-                        // navigate('/press-kit');
-                      }}
-                      className="flex items-center hover:bg-gray-50 opacity-50 px-4 py-3 w-full text-sm text-left transition-colors cursor-not-allowed"
-                    >
-                      <img src={`/assets/imgs/icons/presskit.png`} alt="Press kit" className="mr-3 w-5 h-5 text-gray-600" />
-                      <div>
-                        <div className="font-bold text-gray-900">Press kit</div>
-                        <div className="text-gray-500 text-xs">Marketing</div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => {
-                        trackModalNavigation('terms_of_service', 'header_dropdown');
-                        navigate('/terms-of-service');
-                      }}
-                      className="flex items-center hover:bg-gray-50 px-4 py-3 w-full text-sm text-left transition-colors cursor-pointer"
-                    >
-                      <img src={`/assets/imgs/icons/tos.png`} alt="Terms of service" className="mr-3 w-5 h-5 text-gray-600" />
-                      <div>
-                        <div className="font-bold text-gray-900">Terms of service</div>
-                        <div className="text-gray-500 text-xs">Sign up</div>
-                      </div>
-                    </button>
-                  </div>
-                </>
-              )}
             </div>
           </div>
+        </div>
 
-          {/* Desktop Action Buttons */}
-          <div className="hidden md:flex items-center gap-4">
-            <Button
-              onClick={() => setIsChooseChainOpen(true)}
-              className="flex items-center gap-2 bg-gradient-to-b from-[#47a87d] hover:from-[#47a87d]/90 to-[#58d1c9] hover:to-[#58d1c9]/90 px-6 py-2 rounded-lg font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer"
-            >
-              <FaPlus className="w-4 h-4" />
-              New Player
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 text-gray-300 hover:text-white transition-colors"
+        {/* ---------- Main bar: full width at top, floating capsule on scroll ---------- */}
+        <div className={`transition-all duration-500 ${compact ? 'px-3 sm:px-5 pt-3' : 'px-0 pt-0'}`}>
+          <nav
+            className={`relative mx-auto flex items-center justify-between gap-4 transition-all duration-500 ease-out ${compact
+              ? 'h-14 max-w-6xl rounded-full border border-white/10 bg-ink/75 pl-2.5 pr-2 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-xl'
+              : 'h-20 lg:h-[88px] max-w-[1440px] border border-transparent px-5 sm:px-8'
+              }`}
           >
-            {isMobileMenuOpen ? (
-              <XMarkIcon className="w-6 h-6" />
-            ) : (
-              <Bars3Icon className="w-6 h-6" />
-            )}
-          </button>
-        </nav>
+            {/* Gold edge + reading progress (capsule only) */}
+            <span className={`pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent transition-opacity duration-500 ${compact ? 'opacity-100' : 'opacity-0'}`} />
+            <span className={`pointer-events-none absolute inset-x-8 -bottom-px h-px overflow-hidden transition-opacity duration-500 ${compact && !isMobileMenuOpen ? 'opacity-100' : 'opacity-0'}`}>
+              <span
+                className="block bg-gradient-to-r from-gold/0 via-gold to-gold-2 h-full origin-left"
+                style={{ transform: `scaleX(${progress})` }}
+              />
+            </span>
 
-        {/* Mobile Sidebar Drawer */}
-        {isMobileMenuOpen && (
-          <>
-            {/* Backdrop */}
-            <div
-              className="md:hidden z-40 fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300"
-              onClick={() => setIsMobileMenuOpen(false)}
-            />
+            {/* Brand */}
+            <a
+              href="/"
+              onClick={(e) => {
+                if (window.location.pathname === '/') {
+                  e.preventDefault();
+                  setIsMobileMenuOpen(false);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
+              className="group flex items-center gap-3 shrink-0"
+              aria-label="PlayMafia home"
+            >
+              <span className="relative">
+                <span className="absolute -inset-1.5 bg-gold/25 opacity-0 group-hover:opacity-100 blur-md rounded-full transition-opacity" />
+                <img
+                  src="/assets/imgs/logo.png"
+                  alt=""
+                  className={`relative rounded-full ring-1 ring-gold/50 transition-all duration-500 ${compact ? 'h-9 w-9' : 'h-11 w-11 lg:h-12 lg:w-12'}`}
+                />
+              </span>
+              <span className="flex flex-col leading-none">
+                <span className={`font-primary font-bold tracking-[0.2em] text-bone transition-all duration-500 ${compact ? 'text-lg' : 'text-2xl lg:text-[1.7rem]'}`}>
+                  MAFIA
+                </span>
+                <span className={`wordmark-tag text-gold/80 transition-all duration-500 ${compact ? 'mt-0 h-0 opacity-0' : 'mt-1.5 h-2.5 opacity-100'}`}>
+                  playmafia.io
+                </span>
+              </span>
+            </a>
 
-            {/* Sidebar */}
-            <div className={`md:hidden fixed top-0 right-0 h-full w-80 bg-[#0f0f0f] border-l border-[#262626] z-50 transform transition-transform duration-300 ease-in-out flex flex-col ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
-              }`}>
-              {/* Sidebar Header */}
-              <div className="flex flex-shrink-0 justify-between items-center bg-[#0f0f0f] p-6 border-[#262626] border-b">
-                <div className="flex items-center space-x-3">
-                  <img src={`/assets/imgs/logo.png`} alt="Logo" className="border border-[#262626] rounded-full w-8 h-8" />
-                  <span className="font-bold text-white text-xl tracking-wider">MAFIA</span>
-                </div>
-                <button
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="hover:bg-gray-800 p-2 rounded-lg text-gray-400 hover:text-white transition-colors"
-                >
-                  <XMarkIcon className="w-6 h-6" />
-                </button>
-              </div>
-
-              {/* Sidebar Content */}
-              <div className="flex flex-col flex-1 min-h-0">
-                <div className="flex-1 space-y-6 p-6 overflow-y-auto">
-
-                  {/* Quick Actions */}
-                  <div className="space-y-3">
-                    <Button
-                      onClick={() => {
-                        setIsChooseChainOpen(true);
-                        setIsMobileMenuOpen(false);
-                      }}
-                      className="flex justify-center items-center gap-2 bg-gradient-to-b from-[#47a87d] hover:from-[#47a87d]/90 to-[#58d1c9] hover:to-[#58d1c9]/90 px-4 py-3 rounded-lg w-full font-semibold transition-all duration-200"
-                    >
-                      <FaPlus className="w-4 h-4" />
-                      New Player
-                    </Button>
-                  </div>
-
-                  {/* Navigation Menu */}
-                  <div className="space-y-1">
-                    <h3 className="mb-3 font-semibold text-gray-300 text-xs uppercase tracking-wider">Navigation</h3>
-
+            {/* Center: section links with sliding indicator */}
+            <div className="hidden lg:flex items-center gap-1">
+              <SlidingNav items={NAV_SECTIONS} active={activeSection} onSelect={jump} subtle={!compact} />
+              <Dropdown
+                align="center"
+                trigger={(open) => (
+                  <span className={`flex items-center gap-1 rounded-full px-4 py-2 text-sm transition-colors ${open ? 'text-gold' : 'text-bone/75 hover:text-bone'}`}>
+                    More
+                    <ChevronDownIcon className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
+                  </span>
+                )}
+              >
+                {(close) => (
+                  <div className="flex w-[680px]">
+                    <div className="flex-1 p-2">
+                      <div className="gap-1 grid grid-cols-2">
+                        {resources.map((r) => (
+                          <MenuItem key={r.label} {...r} onDone={close} />
+                        ))}
+                      </div>
+                      <div className="flex justify-between items-center mt-2 px-3 pt-3 pb-1 border-white/10 border-t">
+                        <span className="caps text-smoke">Join the family</span>
+                        <div className="flex items-center gap-2">
+                          <SocialIcon href={EXTERNAL.telegram} label="Telegram"><SiTelegram className="w-4 h-4" /></SocialIcon>
+                          <SocialIcon href={EXTERNAL.x} label="X"><SiX className="w-3.5 h-3.5" /></SocialIcon>
+                        </div>
+                      </div>
+                    </div>
+                    {/* Featured trailer card */}
                     <button
-                      onClick={() => {
-                        onWatchVideoClick();
-                        setIsMobileMenuOpen(false);
-                      }}
-                      className="flex items-center space-x-3 hover:bg-gray-700/70 p-3 rounded-lg w-full text-gray-200 hover:text-white transition-colors"
+                      onClick={() => { close(); watchTrailer(); }}
+                      className="group relative m-2 ml-0 rounded-xl w-52 overflow-hidden text-left cursor-pointer"
                     >
-                      <img src={`/assets/imgs/icons/youtube.png`} alt="Youtube" className="w-5 h-5" />
-                      <span>Watch video</span>
+                      <img src={GAME_IMAGES.planning} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                      <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/10" />
+                      <span className="top-1/2 left-1/2 absolute flex justify-center items-center bg-gold shadow-[0_0_40px_rgba(212,166,74,0.6)] rounded-full w-12 h-12 text-ink transition-transform -translate-x-1/2 -translate-y-1/2 group-hover:scale-110">
+                        <FaPlay className="ml-0.5 w-4 h-4" />
+                      </span>
+                      <span className="right-4 bottom-4 left-4 absolute">
+                        <span className="block caps text-gold">Trailer · 2:06</span>
+                        <span className="block mt-1 font-display font-bold text-bone text-lg leading-tight">See the game in action</span>
+                      </span>
                     </button>
-
-                    <a
-                      href="https://docs.playmafia.io"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center space-x-3 hover:bg-gray-700/70 p-3 rounded-lg w-full text-gray-200 hover:text-white transition-colors"
-                    >
-                      <SiGitbook className="w-5 h-5 text-[#8a8a8a]" />
-                      <span>Documentation</span>
-                    </a>
                   </div>
-
-                  {/* Launch App */}
-                  <div className="space-y-1">
-                    <h3 className="mb-3 font-semibold text-gray-300 text-xs uppercase tracking-wider">Launch App</h3>
-                    <div className="space-y-1">
-                      <a
-                        href="https://bnb.playmafia.io"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
-                      >
-                        <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="mr-3 w-5 h-5" />
-                        <div className="flex-1">
-                          <div className="font-medium text-white text-sm">BNBChain</div>
-                          <div className="flex items-center">
-                            <div className="bg-green-500 mr-1 rounded-full w-2 h-2"></div>
-                            <span className="text-gray-400 text-xs">Live</span>
-                          </div>
-                        </div>
-                      </a>
-                      <a
-                        href="https://pls.playmafia.io"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
-                      >
-                        <img src={`${CHAIN_LOGOS_URL}/pls.png`} className="mr-3 w-5 h-5" />
-                        <div className="flex-1">
-                          <div className="font-medium text-white text-sm">Pulsechain</div>
-                          <div className="flex items-center">
-                            <div className="bg-green-500 mr-1 rounded-full w-2 h-2"></div>
-                            <span className="text-gray-400 text-xs">Live</span>
-                          </div>
-                        </div>
-                      </a>
-                      <div className="flex items-center opacity-50 p-3 rounded-lg cursor-not-allowed">
-                        <img src={ROBINHOOD_CHAIN_LOGO} className="grayscale mr-3 w-5 h-5" />
-                        <div className="flex-1">
-                          <div className="font-medium text-gray-500 text-sm">Robinhood Chain</div>
-                          <div className="flex items-center">
-                            <div className="bg-gray-400 mr-1 rounded-full w-2 h-2"></div>
-                            <span className="text-gray-500 text-xs">Pending</span>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="flex items-center opacity-50 p-3 rounded-lg cursor-not-allowed">
-                        <img src={`${CHAIN_LOGOS_URL}/monad.png`} className="grayscale mr-3 w-5 h-5" />
-                        <div className="flex-1">
-                          <div className="font-medium text-gray-500 text-sm">Monad</div>
-                          <div className="flex items-center">
-                            <div className="bg-gray-400 mr-1 rounded-full w-2 h-2"></div>
-                            <span className="text-gray-500 text-xs">Pending</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Analytics */}
-                  <div className="space-y-1">
-                    <h3 className="mb-3 font-semibold text-gray-300 text-xs uppercase tracking-wider">Analytics</h3>
-                    <a
-                      href="https://dune.com/playmafia_team/playmafia"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
-                    >
-                      <img src={`${CHAIN_LOGOS_URL}/bnb.png`} className="mr-3 w-5 h-5" />
-                      <div className="flex-1">
-                        <div className="font-medium text-white text-sm">BNB Chain</div>
-                        <div className="text-gray-300 text-xs">Dune Analytics</div>
-                      </div>
-                    </a>
-                  </div>
-
-                  {/* Social */}
-                  <div className="space-y-1">
-                    <h3 className="mb-3 font-semibold text-gray-300 text-xs uppercase tracking-wider">Social</h3>
-                    <div className="space-y-1">
-                      <a
-                        href="https://t.me/playmafiaio"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
-                      >
-                        <SiTelegram className="mr-3 w-5 h-5 text-[#0088CC]" />
-                        <div className="flex-1">
-                          <div className="font-medium text-white text-sm">Telegram</div>
-                          <div className="text-gray-300 text-xs">Official support</div>
-                        </div>
-                      </a>
-                      <a
-                        href="https://x.com/Playmafia_io"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg transition-colors"
-                      >
-                        <SiX className="mr-3 w-5 h-5 text-white" />
-                        <div className="flex-1">
-                          <div className="font-medium text-white text-sm">X</div>
-                          <div className="text-gray-300 text-xs">Game updates</div>
-                        </div>
-                      </a>
-                    </div>
-                  </div>
-
-                  {/* Other */}
-                  <div className="space-y-1">
-                    <h3 className="mb-3 font-semibold text-gray-300 text-xs uppercase tracking-wider">Other</h3>
-                    <div className="space-y-1">
-                      <button
-                        onClick={() => {
-                          trackModalNavigation('game_support', 'mobile_sidebar');
-                          navigate('/game-support');
-                          setIsMobileMenuOpen(false);
-                        }}
-                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors cursor-pointer"
-                      >
-                        <img src={`/assets/imgs/icons/game_support.png`} alt="Game Support" className="brightness-0 invert mr-3 w-5 h-5" />
-                        <div className="flex-1">
-                          <div className="font-medium text-white text-sm">Game Support</div>
-                          <div className="text-gray-300 text-xs">Open portal</div>
-                        </div>
-                      </button>
-                      <button
-                        onClick={() => {
-                          trackModalNavigation('updates', 'mobile_sidebar');
-                          navigate('/updates');
-                          setIsMobileMenuOpen(false);
-                        }}
-                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors cursor-pointer"
-                      >
-                        <img src={`/assets/imgs/icons/updates.png`} alt="Updates" className="brightness-0 invert mr-3 w-5 h-5" />
-                        <div className="flex-1">
-                          <div className="font-medium text-white text-sm">Updates</div>
-                          <div className="text-gray-300 text-xs">Change log</div>
-                        </div>
-                      </button>
-                      <button
-                        onClick={() => {
-                          trackModalNavigation('roadmap', 'mobile_sidebar');
-                          navigate('/roadmap');
-                          setIsMobileMenuOpen(false);
-                        }}
-                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors cursor-pointer"
-                      >
-                        <img src={`/assets/imgs/icons/roadmap.png`} alt="Roadmap" className="brightness-0 invert mr-3 w-5 h-5" />
-                        <div className="flex-1">
-                          <div className="font-medium text-white text-sm">Road map</div>
-                          <div className="text-gray-300 text-xs">Future</div>
-                        </div>
-                      </button>
-                      <button
-                        onClick={() => {
-                          // trackModalNavigation('press_kit', 'mobile_sidebar');
-                          // navigate('/press-kit');
-                          // setIsMobileMenuOpen(false);
-                        }}
-                        className="flex items-center hover:bg-gray-700/70 p-3 rounded-lg w-full text-left transition-colors cursor-pointer"
-                      >
-                        <img src={`/assets/imgs/icons/presskit.png`} alt="Press kit" className="opacity-50 brightness-0 invert mr-3 w-5 h-5" />
-                        <div className="flex-1">
-                          <div className="font-medium text-white text-sm">Press kit</div>
-                          <div className="text-gray-300 text-xs">Marketing</div>
-                        </div>
-                      </button>
-                      <button
-                        onClick={() => {
-                          trackModalNavigation('terms_of_service', 'mobile_sidebar');
-                          navigate('/terms-of-service');
-                          setIsMobileMenuOpen(false);
-                        }}
-                        className="flex items-center hover:bg-gray-700/70 opacity-50 p-3 rounded-lg w-full text-left transition-colors cursor-pointer"
-                      >
-                        <img src={`/assets/imgs/icons/tos.png`} alt="Terms of service" className="brightness-0 invert mr-3 w-5 h-5" />
-                        <div className="flex-1">
-                          <div className="font-medium text-white text-sm">Terms of service</div>
-                          <div className="text-gray-300 text-xs">Sign up</div>
-                        </div>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Sidebar Footer */}
-                <div className="flex-shrink-0 bg-[#0f0f0f] p-6 border-[#262626] border-t">
-                  <div className="text-gray-400 text-xs text-center">
-                    © 2024 PlayMafia. All rights reserved.
-                  </div>
-                </div>
-              </div>
+                )}
+              </Dropdown>
             </div>
-          </>
-        )}
+
+            {/* Right: actions */}
+            <div className="flex items-center gap-2">
+              <div className="hidden md:block">
+                <Dropdown
+                  align="right"
+                  trigger={(open) => (
+                    <span className={`flex items-center gap-2.5 rounded-full border py-1.5 pl-1.5 pr-3.5 text-sm font-medium transition-colors ${open ? 'border-gold/60 bg-white/5 text-bone' : 'border-white/15 text-bone/85 hover:border-white/30 hover:text-bone'}`}>
+                      <span className="flex -space-x-2">
+                        {LIVE_CHAINS.map((c) => (
+                          <img key={c.id} src={c.logo} alt="" className="bg-ink rounded-full ring-2 ring-ink w-7 h-7 object-cover" />
+                        ))}
+                      </span>
+                      Launch app
+                      <ChevronDownIcon className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
+                    </span>
+                  )}
+                >
+                  {() => (
+                    <div className="p-2 w-72">
+                      <p className="px-3 pt-2 pb-2 caps text-smoke">Choose your territory</p>
+                      {CHAIN_LINKS.map((c) => (
+                        <ChainRow key={c.id} chain={c} />
+                      ))}
+                    </div>
+                  )}
+                </Dropdown>
+              </div>
+
+              <button
+                onClick={newPlayer}
+                className="hidden sm:inline-flex relative items-center gap-2 bg-gradient-to-b from-gold-2 to-gold shadow-[0_8px_30px_-8px_rgba(212,166,74,0.75),inset_0_1px_0_rgba(255,255,255,0.45)] px-5 py-2.5 rounded-full overflow-hidden font-semibold text-ink text-sm transition-all hover:-translate-y-px cursor-pointer btn-shine"
+              >
+                New player
+                <ArrowRightIcon className="w-3.5 h-3.5" strokeWidth={2.5} />
+              </button>
+
+              {/* Mobile toggle */}
+              <button
+                onClick={() => setIsMobileMenuOpen((o) => !o)}
+                aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={isMobileMenuOpen}
+                className={`lg:hidden relative flex justify-center items-center rounded-full border transition-colors cursor-pointer ${compact ? 'h-10 w-10' : 'h-11 w-11'} ${isMobileMenuOpen ? 'border-gold/60' : 'border-white/15 hover:border-white/30'}`}
+              >
+                <span className={`absolute h-px w-5 transition-all duration-300 ${isMobileMenuOpen ? 'rotate-45 bg-gold' : '-translate-y-[4px] bg-bone'}`} />
+                <span className={`absolute h-px w-5 transition-all duration-300 ${isMobileMenuOpen ? '-rotate-45 bg-gold' : 'translate-y-[4px] bg-bone'}`} />
+              </button>
+            </div>
+          </nav>
+        </div>
       </header>
+
+      {/* ---------- Mobile menu ---------- */}
+      <div
+        className={`lg:hidden fixed inset-0 z-90 bg-ink/97 backdrop-blur-xl font-body transition-all duration-500 ${isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}
+        aria-hidden={!isMobileMenuOpen}
+      >
+        <div className="-top-40 -right-40 absolute bg-gold/10 blur-[120px] rounded-full w-[500px] h-[500px] pointer-events-none" />
+        <div className="relative flex flex-col mx-auto px-6 sm:px-8 pt-24 pb-8 max-w-xl h-full overflow-y-auto">
+          <ol className="space-y-1">
+            {SECTION_LINKS.map((s, i) => (
+              <li
+                key={s.id}
+                className="transition-all duration-500"
+                style={{
+                  transitionDelay: isMobileMenuOpen ? `${80 + i * 50}ms` : '0ms',
+                  opacity: isMobileMenuOpen ? 1 : 0,
+                  transform: isMobileMenuOpen ? 'none' : 'translateY(16px)',
+                }}
+              >
+                <button onClick={() => jump(s.id)} className="group flex items-baseline gap-4 py-2 w-full text-left cursor-pointer">
+                  <span className="w-6 text-gold/70 text-xs tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                  <span className={`font-display text-4xl font-bold transition-colors ${activeSection === s.id ? 'text-gold' : 'text-bone group-hover:text-gold'}`}>
+                    {s.label}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+
+          <div className="gap-3 grid grid-cols-[1fr_auto] mt-10">
+            <button
+              onClick={newPlayer}
+              className="relative bg-gradient-to-b from-gold-2 to-gold py-4 rounded-full overflow-hidden font-semibold text-ink cursor-pointer btn-shine"
+            >
+              Create your mobster
+            </button>
+            <button
+              onClick={watchTrailer}
+              aria-label="Watch the trailer"
+              className="flex justify-center items-center border border-white/15 hover:border-gold/60 rounded-full w-14 text-bone hover:text-gold transition-colors cursor-pointer"
+            >
+              <FaPlay className="ml-0.5 w-4 h-4" />
+            </button>
+          </div>
+
+          <p className="mt-10 mb-3 caps text-smoke">Launch app</p>
+          <div className="gap-2 grid grid-cols-2">
+            {CHAIN_LINKS.map((c) => (
+              <ChainRow key={c.id} chain={c} compact />
+            ))}
+          </div>
+
+          <p className="mt-10 mb-3 caps text-smoke">Resources</p>
+          <div className="gap-1 grid grid-cols-2">
+            {resources.map((r) => (
+              <MenuItem key={r.label} {...r} compact onDone={() => setIsMobileMenuOpen(false)} />
+            ))}
+          </div>
+
+          <div className="flex justify-between items-center mt-auto pt-10">
+            <span className="text-smoke/60 text-xs">© {new Date().getFullYear()} PlayMafia.io</span>
+            <div className="flex gap-2">
+              <SocialIcon href={EXTERNAL.telegram} label="Telegram"><SiTelegram className="w-4 h-4" /></SocialIcon>
+              <SocialIcon href={EXTERNAL.x} label="X"><SiX className="w-3.5 h-3.5" /></SocialIcon>
+            </div>
+          </div>
+        </div>
+      </div>
     </>
-  )
+  );
+}
+
+/* ---------- Pieces ---------- */
+
+/** Section links with a gold pill that glides to the hovered / active item. */
+function SlidingNav({
+  items,
+  active,
+  onSelect,
+  subtle,
+}: {
+  items: readonly { id: string; label: string }[];
+  active: string | null;
+  onSelect: (id: string) => void;
+  subtle: boolean;
+}) {
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [rect, setRect] = useState<{ left: number; width: number } | null>(null);
+  const refs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const target = hovered ?? active;
+
+  const measure = useCallback(() => {
+    const el = target ? refs.current[target] : null;
+    setRect(el ? { left: el.offsetLeft, width: el.offsetWidth } : null);
+  }, [target]);
+
+  useLayoutEffect(() => {
+    measure();
+  }, [measure]);
+
+  useEffect(() => {
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [measure]);
+
+  return (
+    <div
+      onMouseLeave={() => setHovered(null)}
+      className={`relative flex items-center rounded-full p-1 transition-colors duration-500 ${subtle ? 'border border-white/10 bg-black/25 backdrop-blur' : 'border border-transparent'}`}
+    >
+      <span
+        aria-hidden
+        className={`absolute top-1 bottom-1 rounded-full bg-gold/15 ring-1 ring-gold/35 transition-all duration-300 ease-out ${rect ? 'opacity-100' : 'opacity-0'}`}
+        style={rect ? { left: rect.left, width: rect.width } : undefined}
+      />
+      {items.map((s) => (
+        <button
+          key={s.id}
+          ref={(el) => { refs.current[s.id] = el; }}
+          onMouseEnter={() => setHovered(s.id)}
+          onClick={() => onSelect(s.id)}
+          className={`relative rounded-full px-4 py-2 text-sm transition-colors cursor-pointer ${target === s.id ? 'text-gold' : 'text-bone/75 hover:text-bone'}`}
+        >
+          {s.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Dropdown({
+  trigger,
+  children,
+  align = 'left',
+}: {
+  trigger: (open: boolean) => ReactNode;
+  children: (close: () => void) => ReactNode;
+  align?: 'left' | 'right' | 'center';
+}) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const openedAt = useRef(0);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const enter = () => {
+    window.clearTimeout(timer.current);
+    if (!open) openedAt.current = Date.now();
+    setOpen(true);
+  };
+  const leave = () => {
+    timer.current = window.setTimeout(() => setOpen(false), 140);
+  };
+
+  const pos = align === 'right' ? 'right-0' : align === 'center' ? 'left-1/2 -translate-x-1/2' : 'left-0';
+
+  return (
+    <div ref={ref} className="relative" onMouseEnter={enter} onMouseLeave={leave}>
+      <button
+        // A click right after hover-open should keep it open, not toggle it shut
+        onClick={() => setOpen((o) => (o && Date.now() - openedAt.current < 500 ? true : !o))}
+        aria-expanded={open}
+        className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold outline-none cursor-pointer"
+      >
+        {trigger(open)}
+      </button>
+      <div
+        className={`absolute top-full pt-4 ${pos} transition-all duration-200 ${open ? 'visible opacity-100 translate-y-0' : 'invisible opacity-0 -translate-y-1'}`}
+      >
+        <div className="relative bg-ink-2/95 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.95)] backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden">
+          <span className="top-0 absolute inset-x-8 bg-gradient-to-r from-transparent via-gold/50 to-transparent h-px" />
+          {children(() => setOpen(false))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MenuItem({
+  label,
+  sub,
+  icon,
+  href,
+  onClick,
+  onDone,
+  compact,
+}: {
+  label: string;
+  sub: string;
+  icon: ReactNode;
+  href?: string;
+  onClick?: () => void;
+  onDone?: () => void;
+  compact?: boolean;
+}) {
+  const body = (
+    <>
+      <span className="flex justify-center items-center bg-white/5 group-hover:bg-gold/15 border border-white/10 group-hover:border-gold/40 rounded-xl w-9 h-9 text-bone/80 group-hover:text-gold transition-colors shrink-0">
+        {icon}
+      </span>
+      <span className="min-w-0">
+        <span className="block font-medium text-bone text-sm">{label}</span>
+        {!compact && <span className="block text-smoke text-xs">{sub}</span>}
+      </span>
+    </>
+  );
+  const cls = 'group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-white/5 cursor-pointer';
+  if (href) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={cls} onClick={onDone}>
+        {body}
+      </a>
+    );
+  }
+  return (
+    <button
+      className={cls}
+      onClick={() => {
+        onDone?.();
+        onClick?.();
+      }}
+    >
+      {body}
+    </button>
+  );
+}
+
+function ChainRow({ chain, compact }: { chain: (typeof CHAIN_LINKS)[number]; compact?: boolean }) {
+  const live = Boolean(chain.href);
+  const inner = (
+    <>
+      <img src={chain.logo} alt="" className={`h-8 w-8 rounded-full object-cover ${live ? '' : 'grayscale opacity-50'}`} />
+      <span className="flex-1 min-w-0">
+        <span className={`block text-sm font-medium truncate ${live ? 'text-bone' : 'text-smoke'}`}>{chain.name}</span>
+        <span className="flex items-center gap-1.5 text-xs">
+          <span className={`h-1.5 w-1.5 rounded-full ${live ? 'bg-emerald-400' : 'bg-smoke/50'}`} />
+          <span className={live ? 'text-emerald-300/90' : 'text-smoke/70'}>{live ? 'Live' : 'Coming soon'}</span>
+        </span>
+      </span>
+      {live && !compact && <span className="text-gold text-sm transition-transform group-hover:translate-x-0.5">→</span>}
+    </>
+  );
+  const cls = `group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${compact ? 'border border-white/10' : ''} ${live ? 'hover:bg-white/5' : 'cursor-not-allowed'}`;
+  return live ? (
+    <a
+      href={chain.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cls}
+      onClick={() => trackClick('header_click', 'launch_app', chain.id, 'Launch App Clicked', { chain: chain.id })}
+    >
+      {inner}
+    </a>
+  ) : (
+    <div className={cls}>{inner}</div>
+  );
+}
+
+function SocialIcon({ href, label, children }: { href: string; label: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="flex justify-center items-center border border-white/15 hover:border-gold/60 rounded-full w-9 h-9 text-bone/80 hover:text-gold transition-colors"
+    >
+      {children}
+    </a>
+  );
 }

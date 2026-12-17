@@ -67,11 +67,11 @@ export default function VideoPopup({
     if (isOpen) {
       document.body.style.overflow = 'hidden'
     } else {
-      document.body.style.overflow = 'unset'
+      document.body.style.overflow = ''
     }
 
     return () => {
-      document.body.style.overflow = 'unset'
+      document.body.style.overflow = ''
     }
   }, [isOpen])
 
@@ -116,36 +116,43 @@ export default function VideoPopup({
     }
   }
 
-  const overlayClass = `absolute inset-0 bg-black/${overlayOpacity} ${enableBlur ? 'backdrop-blur-sm' : ''}`
+  const overlayStyle = { backgroundColor: `rgba(5,4,3,${overlayOpacity / 100})` }
 
   return (
-    <div className="z-50 fixed inset-0 flex justify-center items-center">
-      {/* Dark overlay */}
+    <div className="z-[9999] fixed inset-0 flex justify-center items-center p-4 sm:p-8 font-body" role="dialog" aria-modal="true" aria-label={title}>
+      {/* Overlay */}
       <div
-        className={overlayClass}
+        className={`absolute inset-0 pop-in ${enableBlur ? 'backdrop-blur-md' : ''}`}
+        style={overlayStyle}
         onClick={closeOnOverlayClick ? onClose : undefined}
-        role="button"
-        tabIndex={-1}
-        aria-label="Close video overlay"
+        aria-hidden="true"
       />
 
-      {/* Video container */}
-      <div className={`z-10 relative mx-4 w-full ${SIZE_CLASSES[size]} ${className}`}>
-        {/* Close button */}
-        {showCloseButton && (
-          <button
-            onClick={onClose}
-            className="-top-2 left-full z-20 absolute p-1 rounded-full focus:outline-none focus:ring-2 focus:ring-white/20 text-white hover:text-gray-300 transition-colors"
-            aria-label="Close video"
-          >
-            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        )}
+      <div className={`relative w-full pop-in ${SIZE_CLASSES[size]} ${className}`}>
+        {/* Top bar */}
+        <div className="flex justify-between items-center mb-3">
+          <div className="flex items-center gap-3">
+            <img src="/assets/imgs/logo.png" alt="" className="rounded-full ring-1 ring-gold/50 w-8 h-8" />
+            <div className="leading-tight">
+              <p className="eyebrow text-gold">Now playing</p>
+              <p className="font-display font-bold text-bone text-lg">{title}</p>
+            </div>
+          </div>
+          {showCloseButton && (
+            <button
+              onClick={onClose}
+              aria-label="Close video"
+              className="flex justify-center items-center bg-ink/60 border border-white/15 hover:border-gold/60 rounded-full w-10 h-10 text-bone/80 hover:text-gold transition-colors cursor-pointer"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          )}
+        </div>
 
-        {/* Video container */}
-        <div className="relative bg-black shadow-2xl rounded-lg aspect-video overflow-hidden">
+        {/* Player */}
+        <div className="relative bg-black shadow-[0_40px_140px_-20px_rgba(0,0,0,1),0_0_0_1px_rgba(212,166,74,0.25)] rounded-2xl sm:rounded-3xl aspect-video overflow-hidden">
           {video.provider === 'direct' ? (
             <video
               src={generateVideoSrc()}
@@ -167,6 +174,7 @@ export default function VideoPopup({
             />
           )}
         </div>
+        <p className="hidden sm:block mt-3 text-smoke/60 text-xs text-center">Press Esc or click outside to close</p>
       </div>
     </div>
   )

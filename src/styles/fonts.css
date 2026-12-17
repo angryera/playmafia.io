@@ -1,20 +1,70 @@
-/* Font imports */
-@import url("https://fonts.googleapis.com/css2?family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Alata&display=swap");
+/*
+ * Typography system
+ * - Inter            body & UI (400/500/600/700)
+ * - Playfair Display headlines & figures (700/900, roman + italic)
+ * - Philosopher      the "MAFIA" wordmark only (font-primary)
+ * Fonts are loaded with <link> tags in index.html (faster than @import).
+ */
 
-/* TailwindCSS v4 theme configuration */
 @theme {
-  --font-primary: "Philosopher", ui-sans-serif, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
-    sans-serif;
-  --font-alata: "Alata", ui-sans-serif, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
-    sans-serif;
+  --font-primary: "Philosopher", Georgia, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+
+  /* Landing palette */
+  --color-ink: #0b0a09;
+  --color-ink-2: #141210;
+  --color-ink-3: #1d1a17;
+  --color-bone: #f2ebdd;
+  --color-smoke: #a39b8e;
+  --color-gold: #d4a64a;
+  --color-gold-2: #f0cd7d;
+  --color-blood: #b3261e;
 }
 
-/* Global font application */
 body {
-  font-family: "Philosopher", ui-sans-serif, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
-    sans-serif;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Playfair ships old-style figures; use lining ones so stats sit on the line */
+.font-display {
+  font-variant-numeric: lining-nums proportional-nums;
+  font-kerning: normal;
+}
+
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* Gold section kicker: "HOW THE GAME WORKS" */
+@utility eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Small grey label: stat captions, menu group titles, badges */
+@utility caps {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* "PLAYMAFIA.IO" under the wordmark */
+@utility wordmark-tag {
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
 }

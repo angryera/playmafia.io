@@ -1,79 +1,86 @@
-import { XMarkIcon } from '@heroicons/react/24/outline';
+import { type ReactNode } from 'react';
+import { ArrowTopRightOnSquareIcon, BugAntIcon, ClockIcon } from '@heroicons/react/24/outline';
+import { SiTelegram } from 'react-icons/si';
+import { EXTERNAL } from '../../consts/Nav';
+import ModalShell from './ModalShell';
 
 interface GameSupportProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
+const FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSfsYw7dWUQ_hDEszFu7VlRyj2ObguclUlqF2pCJ-2uL_j6Yew/viewform';
+
 export default function GameSupport({ isOpen, onClose }: GameSupportProps) {
-  if (!isOpen) return null;
-
   return (
-    <div className="z-[9999] fixed inset-0 overflow-y-auto">
-      <div className="flex justify-center items-start sm:items-center p-2 sm:p-4 min-h-full">
-        {/* Backdrop */}
-        <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm"
-          onClick={onClose}
-        />
+    <ModalShell
+      isOpen={isOpen}
+      onClose={onClose}
+      size="xl"
+      eyebrow="Game support"
+      title="How can we help?"
+      subtitle="Submit a ticket below and the team will get back to you."
+    >
+      <div className="gap-6 grid lg:grid-cols-[280px_1fr] p-6 sm:p-8">
+        {/* Info column */}
+        <aside className="space-y-3">
+          <InfoCard icon={<ClockIcon className="w-5 h-5" />} title="Response time">
+            <span className="flex items-center gap-2">
+              <span className="bg-emerald-400 rounded-full w-1.5 h-1.5" /> Typically 24–48 hours
+            </span>
+          </InfoCard>
+          <InfoCard icon={<SiTelegram className="w-4 h-4" />} title="Urgent issue?">
+            Ask the community on Telegram for immediate help.
+            <a
+              href={EXTERNAL.telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 mt-3 text-gold hover:text-gold-2 text-xs"
+            >
+              Open Telegram <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
+            </a>
+          </InfoCard>
+          <InfoCard icon={<BugAntIcon className="w-5 h-5" />} title="Reporting a bug">
+            Include your chain, wallet address and the exact steps to reproduce it.
+          </InfoCard>
+          <a
+            href={FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex justify-center items-center gap-2 px-4 py-3 border border-white/15 hover:border-gold/60 rounded-full text-bone/80 hover:text-gold text-sm transition-colors"
+          >
+            Open form in a new tab <ArrowTopRightOnSquareIcon className="w-4 h-4" />
+          </a>
+        </aside>
 
-        {/* Modal Content */}
-        <div className="relative flex flex-col bg-[#191919] shadow-2xl mt-2 sm:mt-0 p-4 sm:p-6 md:p-8 rounded-lg sm:rounded-xl w-full max-w-lg sm:max-w-xl md:max-w-3xl max-h-[96vh] sm:max-h-[90vh]">
-          {/* Header */}
-          <div className="top-0 sticky bg-[#191919] px-2 sm:px-4 md:px-6 py-3 sm:py-4 border-gray-200/10 border-b rounded-t-lg sm:rounded-t-xl">
-            <div className="flex justify-between items-center">
-              <h2 className="font-bold text-white text-lg sm:text-xl md:text-2xl">Game Support</h2>
-              <button
-                onClick={onClose}
-                className="hover:bg-gray-700/50 p-1.5 sm:p-2 rounded-lg transition-colors"
-              >
-                <XMarkIcon className="w-5 sm:w-6 h-5 sm:h-6 text-gray-400 hover:text-white" />
-              </button>
-            </div>
-          </div>
-
-          {/* Content */}
-          <div className="px-2 sm:px-4 md:px-6 py-4 sm:py-6 overflow-y-auto">
-            <div className="space-y-3 sm:space-y-4 mb-4 sm:mb-6">
-              <p className="text-white/70 text-sm sm:text-base">
-                Need help with PlayMafia? Submit a support ticket using the form below and our team will get back to you as soon as possible.
-              </p>
-              <div className="flex items-center space-x-2 text-white/50 text-xs sm:text-sm">
-                <div className="bg-green-500 rounded-full w-2 h-2"></div>
-                <span>Typical response time: 24-48 hours</span>
-              </div>
-            </div>
-
-            {/* Embedded Google Form */}
-            <div className="bg-white rounded-lg overflow-hidden">
-              <iframe 
-                src="https://docs.google.com/forms/d/e/1FAIpQLSfsYw7dWUQ_hDEszFu7VlRyj2ObguclUlqF2pCJ-2uL_j6Yew/viewform?embedded=true" 
-                width="100%" 
-                height="500"
-                frameBorder="0" 
-                marginHeight={0} 
-                marginWidth={0}
-                title="Game Support Form"
-                className="w-full h-[400px] sm:h-[500px] md:h-[600px]"
-              >
-                Loading support form...
-              </iframe>
-            </div>
-
-            {/* Footer */}
-            <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-gray-700 border-t">
-              <div className="space-y-1.5 sm:space-y-2 text-white/50 text-xs sm:text-sm">
-                <p>
-                  <strong>For urgent issues:</strong> Join our Telegram group for immediate community support.
-                </p>
-                <p>
-                  <strong>Bug reports:</strong> Please include detailed steps to reproduce the issue.
-                </p>
-              </div>
-            </div>
-          </div>
+        {/* Form */}
+        <div className="bg-white shadow-inner border border-white/10 rounded-2xl overflow-hidden">
+          <iframe
+            src={`${FORM_URL}?embedded=true`}
+            width="100%"
+            frameBorder="0"
+            marginHeight={0}
+            marginWidth={0}
+            title="Game Support Form"
+            className="w-full h-[480px] sm:h-[560px]"
+          >
+            Loading support form…
+          </iframe>
         </div>
       </div>
+    </ModalShell>
+  );
+}
+
+function InfoCard({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
+  return (
+    <div className="bg-white/[0.03] p-4 border border-white/10 rounded-2xl">
+      <div className="flex items-center gap-3">
+        <span className="flex justify-center items-center bg-gold/10 border border-gold/30 rounded-xl w-9 h-9 text-gold">{icon}</span>
+        <span className="font-semibold text-bone text-sm">{title}</span>
+      </div>
+      <div className="flex flex-col items-start mt-3 text-smoke text-sm leading-relaxed">{children}</div>
     </div>
   );
 }
