@@ -49,7 +49,7 @@ const FEATURES = [
 
 export default function Features() {
   return (
-    <section id="features" className="bg-ink py-24 lg:py-36 scroll-mt-20">
+    <section id="features" className="bg-ink py-16 lg:py-24 scroll-mt-20">
       <div className="mx-auto px-5 sm:px-8 max-w-[1440px]">
         <div className="flex lg:flex-row flex-col justify-between lg:items-end gap-8">
           <SectionHeading
@@ -63,9 +63,9 @@ export default function Features() {
           </Reveal>
         </div>
 
-        <div className="gap-4 lg:gap-5 grid sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[260px] mt-14 lg:mt-20">
+        <div className="gap-4 lg:gap-5 grid sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[230px] mt-10 lg:mt-12">
           {FEATURES.map((f, i) => (
-            <Reveal key={f.title} delay={i * 70} className={`${f.span} min-h-[260px]`}>
+            <Reveal key={f.title} delay={i * 70} className={`${f.span} min-h-[230px]`}>
               <article className="group relative border border-white/10 hover:border-gold/40 rounded-3xl h-full overflow-hidden transition-colors">
                 <img
                   src={f.image}

@@ -97,3 +97,9 @@
 }
 .btn-shine:hover::after { transform: translateX(130%); }
 @media (prefers-reduced-motion: reduce) { .btn-shine::after { display: none; } }
+
+/* Step timer in the How-it-works rail */
+@keyframes step-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

@@ -83,22 +83,22 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
             {/* Ambient glow */}
             <div className="-top-40 left-1/2 absolute bg-gold/10 blur-[120px] rounded-full w-[900px] h-[400px] -translate-x-1/2 pointer-events-none" />
 
-            <div className="relative mx-auto px-5 sm:px-8 pt-20 lg:pt-24 max-w-[1440px]">
-                <div className="gap-14 lg:gap-10 grid lg:grid-cols-[1.1fr_2fr]">
+            <div className="relative mx-auto px-5 sm:px-8 pt-12 lg:pt-14 max-w-[1440px]">
+                <div className="gap-10 lg:gap-10 grid lg:grid-cols-[1.1fr_2fr]">
                     {/* Brand block */}
                     <div className="max-w-sm">
                         <div className="flex items-center gap-3">
-                            <img src="/assets/imgs/logo.png" alt="" className="rounded-full ring-1 ring-gold/40 w-12 h-12" />
+                            <img src="/assets/imgs/logo.png" alt="" className="rounded-full ring-1 ring-gold/40 w-10 h-10" />
                             <div className="leading-none">
                                 <div className="font-primary font-bold text-bone text-2xl tracking-[0.18em]">MAFIA</div>
                                 <div className="mt-1 wordmark-tag text-gold/80">playmafia.io</div>
                             </div>
                         </div>
-                        <p className="mt-6 text-smoke leading-relaxed">
+                        <p className="mt-4 text-smoke text-sm leading-relaxed">
                             A social strategy game on the blockchain where only the strongest survive. Start as a Nobody. Leave as a legend.
                         </p>
 
-                        <div className="flex flex-wrap gap-2 mt-6">
+                        <div className="flex flex-wrap gap-2 mt-4">
                             {CHAIN_LINKS.map((c) => (
                                 <span
                                     key={c.id}
@@ -111,7 +111,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                             ))}
                         </div>
 
-                        <div className="flex gap-2 mt-8">
+                        <div className="flex gap-2 mt-5">
                             <Social href={EXTERNAL.telegram} label="Telegram" onClick={() => track('external', 'telegram', EXTERNAL.telegram)}>
                                 <SiTelegram className="w-[18px] h-[18px]" />
                             </Social>
@@ -125,11 +125,11 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                     </div>
 
                     {/* Link columns */}
-                    <div className="gap-x-6 gap-y-10 grid grid-cols-2 sm:grid-cols-4">
+                    <div className="gap-x-6 gap-y-8 grid grid-cols-2 sm:grid-cols-4">
                         {columns.map((col) => (
                             <div key={col.title}>
                                 <h4 className="eyebrow text-gold">{col.title}</h4>
-                                <ul className="space-y-3 mt-5">
+                                <ul className="space-y-2.5 mt-4">
                                     {col.links.map((l) => (
                                         <li key={l.label}>
                                             <FooterItem link={l} />
@@ -144,7 +144,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
                 {/* Oversized wordmark */}
                 <div
                     aria-hidden
-                    className="mt-20 lg:mt-24 font-display font-black text-[18vw] lg:text-[15rem] text-transparent leading-[0.8] tracking-tight text-center whitespace-nowrap select-none"
+                    className="mt-10 lg:mt-12 font-display font-black text-[16vw] lg:text-[8.5rem] text-transparent leading-[0.8] tracking-tight text-center whitespace-nowrap select-none"
                     style={{
                         WebkitTextStroke: '1px rgba(212,166,74,0.35)',
                         maskImage: 'linear-gradient(180deg, black 30%, transparent 95%)',
@@ -157,7 +157,7 @@ export default function Footer({ onNewPlayerClick, onVideoClick }: FooterProps) 
 
             {/* Bottom bar */}
             <div className="relative border-white/10 border-t">
-                <div className="flex sm:flex-row flex-col justify-between items-center gap-4 mx-auto px-5 sm:px-8 py-6 max-w-[1440px] text-smoke/70 text-xs">
+                <div className="flex sm:flex-row flex-col justify-between items-center gap-4 mx-auto px-5 sm:px-8 py-4 max-w-[1440px] text-smoke/70 text-xs">
                     <span>© {new Date().getFullYear()} PlayMafia.io. All rights reserved.</span>
                     <span className="hidden md:inline">Play responsibly. In-game assets carry real value.</span>
                     <button

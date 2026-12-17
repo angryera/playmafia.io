@@ -3,7 +3,7 @@ import Reveal, { SectionHeading } from './Reveal'
 
 export function World() {
   return (
-    <section id="world" className="relative bg-ink-2 py-24 lg:py-36 overflow-hidden scroll-mt-20">
+    <section id="world" className="relative bg-ink-2 py-16 lg:py-24 overflow-hidden scroll-mt-20">
       <img src={GAME_IMAGES.travel2} alt="" className="absolute inset-0 opacity-15 w-full h-full object-cover" loading="lazy" />
       <div className="absolute inset-0 bg-gradient-to-b from-ink-2 via-ink-2/80 to-ink-2" />
 
@@ -14,7 +14,7 @@ export function World() {
           lead="Where you stand matters. You can only hit players in your city, prices differ by location, and each family picks a home city it can never move."
         />
 
-        <div className="gap-5 grid md:grid-cols-3 mt-14 lg:mt-20">
+        <div className="gap-5 grid md:grid-cols-3 mt-10 lg:mt-12">
           {REGIONS.map((r, i) => (
             <Reveal key={r.name} delay={i * 100}>
               <div className="bg-ink/70 backdrop-blur p-8 border border-white/10 rounded-3xl h-full">
@@ -57,7 +57,7 @@ export function World() {
 
 export function RankLadder() {
   return (
-    <section id="ranks" className="bg-ink py-24 lg:py-32 overflow-hidden scroll-mt-20">
+    <section id="ranks" className="bg-ink py-16 lg:py-20 overflow-hidden scroll-mt-20">
       <div className="mx-auto px-5 sm:px-8 max-w-[1440px]">
         <SectionHeading
           eyebrow="The ladder"
@@ -67,7 +67,7 @@ export function RankLadder() {
       </div>
 
       <Reveal delay={100}>
-        <p className="mx-auto mt-10 px-5 sm:px-8 max-w-[1440px] caps text-smoke/60">Scroll the ladder →</p>
+        <p className="mx-auto mt-8 px-5 sm:px-8 max-w-[1440px] caps text-smoke/60">Scroll the ladder →</p>
         <div className="mt-4 overflow-x-auto [scrollbar-width:none] [mask-image:linear-gradient(90deg,black_85%,transparent)]">
           <ol className="flex items-end gap-2 px-5 sm:px-8 xl:pl-[max(2rem,calc((100vw-1440px)/2+2rem))] pr-24 pb-4 w-max">
             {RANKS.map((r, i) => {

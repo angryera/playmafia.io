@@ -11,7 +11,7 @@ const LOWER_ROLES = ['Capo', 'Caporegime member', 'Family member']
 
 export default function FamilyVault() {
   return (
-    <section id="vault" className="bg-ink-2 py-24 lg:py-36 scroll-mt-20">
+    <section id="vault" className="bg-ink-2 py-16 lg:py-24 scroll-mt-20">
       <div className="mx-auto px-5 sm:px-8 max-w-[1440px]">
         <SectionHeading
           eyebrow="Families & the Vault"
@@ -19,7 +19,7 @@ export default function FamilyVault() {
           lead="Nobody makes it alone. Families pool their worth, protect their members and fight for a spot on the leaderboard, because that’s where the Vault pays out."
         />
 
-        <div className="gap-5 grid lg:grid-cols-2 mt-14 lg:mt-20">
+        <div className="gap-5 grid lg:grid-cols-2 mt-10 lg:mt-12">
           {/* Vault flow */}
           <Reveal>
             <div className="relative p-8 lg:p-10 border border-white/10 rounded-3xl h-full overflow-hidden">

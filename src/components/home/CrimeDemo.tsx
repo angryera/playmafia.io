@@ -75,10 +75,10 @@ export default function CrimeDemo({ onPlay }: CrimeDemoProps) {
   }
 
   return (
-    <section id="try-it" className="relative bg-ink-2 py-24 lg:py-36 overflow-hidden scroll-mt-20">
+    <section id="try-it" className="relative bg-ink-2 py-16 lg:py-24 overflow-hidden scroll-mt-20">
       <div className="top-1/2 left-1/2 absolute bg-gold/10 blur-[140px] rounded-full w-[900px] h-[600px] -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
 
-      <div className="relative items-center gap-14 lg:gap-20 grid lg:grid-cols-[1fr_1.15fr] mx-auto px-5 sm:px-8 max-w-[1440px]">
+      <div className="relative items-center gap-10 lg:gap-16 grid lg:grid-cols-[1fr_1.15fr] mx-auto px-5 sm:px-8 max-w-[1440px]">
         <div>
           <SectionHeading
             eyebrow="Try it, right here"
@@ -86,7 +86,7 @@ export default function CrimeDemo({ onPlay }: CrimeDemoProps) {
             lead="This is the core loop in miniature. Pick a crime, roll the dice, collect cash and XP, and try to stay out of jail. In the real game every attempt is an on-chain transaction."
           />
           <Reveal delay={150}>
-            <ul className="space-y-3 mt-10 font-body text-smoke text-sm">
+            <ul className="space-y-3 mt-8 font-body text-smoke text-sm">
               <li className="flex gap-3"><span className="text-gold">→</span> Riskier crimes pay more, but fail more often.</li>
               <li className="flex gap-3"><span className="text-gold">→</span> Failure means jail time. Wait it out or bribe your way out.</li>
               <li className="flex gap-3"><span className="text-gold">→</span> XP ranks you up and unlocks new ways to earn.</li>
